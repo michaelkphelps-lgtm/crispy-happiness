@@ -152,6 +152,105 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MASS MUSIC & PDF MODAL (VIEW & ADMIN INLINE EDIT FOR 7 MUSIC FIELDS)  -->
+  <!-- ===================================================================== -->
+  <div id="mass-music-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden fade-in max-h-[92vh] flex flex-col">
+      <div class="liturgical-header px-6 py-4 text-white flex items-start justify-between gap-3 border-b-4 border-amber-500 shrink-0">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider mb-1">Mass Music Order &amp; PDF</span>
+          <h2 id="mm-modal-title" class="text-base sm:text-lg font-extrabold"></h2>
+          <p id="mm-modal-subtitle" class="text-xs text-slate-300 mt-0.5"></p>
+        </div>
+        <button id="mm-modal-close" type="button" class="text-slate-300 hover:text-white text-2xl leading-none font-bold cursor-pointer">&times;</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- Quick PDF & Resource Links -->
+        <div class="rounded-xl bg-amber-50/90 border border-amber-200 p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="text-xs text-slate-700">
+            <strong class="text-slate-900">Liturgy Music Packet &amp; Scores:</strong>
+            <span id="mm-pdf-status" class="text-slate-600">Standard Breaking Bread &amp; Choral Packet</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a id="mm-custom-pdf-link" href="#" target="_blank" rel="noopener noreferrer"
+              class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+              &#128196; Open Mass Music PDF &#8599;
+            </a>
+            <a href="https://docs.google.com/spreadsheets/d/1DCktEICqsnftYXaptlF9rW3nNpqBeKGmn-3GJxTWpCo/edit" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition">
+              &#128214; Music Database &amp; OCP Binder &#8599;
+            </a>
+            <button id="mm-print-btn" type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs font-bold transition cursor-pointer">
+              &#128424; Print Music Sheet
+            </button>
+          </div>
+        </div>
+
+        <!-- 7 Standardized Music Planning Fields Display -->
+        <div id="mm-fields-display" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Admin Quick-Edit Section inside the Music & PDF Modal -->
+        <form id="mm-admin-edit-form" class="hidden pt-4 border-t-2 border-slate-200 space-y-3">
+          <input type="hidden" id="mm-slot-id" />
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Administrator: Edit Mass Music Order &amp; PDF Link</h3>
+            <span class="text-[11px] text-slate-500">Syncs automatically to Google Sheet</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="mm-in-propers" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">1. Mass Propers</label>
+              <input id="mm-in-propers" type="text" placeholder="e.g., Entrance &amp; Communion Antiphons (Graduale)"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none" />
+            </div>
+            <div>
+              <label for="mm-in-opening" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">2. Opening Hymn</label>
+              <input id="mm-in-opening" type="text" placeholder="e.g., O Come, O Come, Emmanuel (BB #39)"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none" />
+            </div>
+            <div>
+              <label for="mm-in-psalm" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">3. Responsorial Psalm</label>
+              <input id="mm-in-psalm" type="text" placeholder="e.g., Psalm 72: Justice Shall Flourish (R&amp;A)"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none" />
+            </div>
+            <div>
+              <label for="mm-in-alleluia" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">4. Alleluia / Gospel Acclamation</label>
+              <input id="mm-in-alleluia" type="text" placeholder="e.g., Mass of Christ the Savior Alleluia (BB #916)"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none" />
+            </div>
+            <div>
+              <label for="mm-in-offertory" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">5. Offertory Hymn</label>
+              <input id="mm-in-offertory" type="text" placeholder="e.g., Creator of the Stars of Night (BB #59)"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none" />
+            </div>
+            <div>
+              <label for="mm-in-communion" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">6. Communion Hymn</label>
+              <input id="mm-in-communion" type="text" placeholder="e.g., Waiting in Silence (BB #41)"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none" />
+            </div>
+            <div>
+              <label for="mm-in-closing" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">7. Closing Hymn</label>
+              <input id="mm-in-closing" type="text" placeholder="e.g., Come, Thou Long-Expected Jesus (BB #40)"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none" />
+            </div>
+            <div>
+              <label for="mm-in-pdf" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Direct PDF Score URL (Optional)</label>
+              <input id="mm-in-pdf" type="url" placeholder="https://drive.google.com/file/d/..."
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none" />
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+              Save Music Order &amp; Sync
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- ADMIN MODAL: ADD / EDIT MASS SCHEDULE SLOT                            -->
   <!-- ===================================================================== -->
   <div id="admin-schedule-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
@@ -218,6 +317,43 @@
           </div>
         </div>
         <datalist id="musician-datalist"></datalist>
+        <div class="pt-3 border-t border-slate-200 space-y-2.5">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Music Planning &amp; PDF Link (Optional)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="edit-sched-propers" class="block text-[11px] font-bold text-slate-600 mb-0.5">Mass Propers</label>
+              <input id="edit-sched-propers" type="text" placeholder="Entrance / Communion Antiphons" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label for="edit-sched-opening" class="block text-[11px] font-bold text-slate-600 mb-0.5">Opening Hymn</label>
+              <input id="edit-sched-opening" type="text" placeholder="Hymn Title &amp; BB #" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label for="edit-sched-psalm" class="block text-[11px] font-bold text-slate-600 mb-0.5">Responsorial Psalm</label>
+              <input id="edit-sched-psalm" type="text" placeholder="Psalm # &amp; Refrain" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label for="edit-sched-alleluia" class="block text-[11px] font-bold text-slate-600 mb-0.5">Alleluia</label>
+              <input id="edit-sched-alleluia" type="text" placeholder="Gospel Acclamation / Verse" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label for="edit-sched-offertory" class="block text-[11px] font-bold text-slate-600 mb-0.5">Offertory Hymn</label>
+              <input id="edit-sched-offertory" type="text" placeholder="Hymn Title &amp; BB #" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label for="edit-sched-communion" class="block text-[11px] font-bold text-slate-600 mb-0.5">Communion Hymn</label>
+              <input id="edit-sched-communion" type="text" placeholder="Hymn Title &amp; BB #" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label for="edit-sched-closing" class="block text-[11px] font-bold text-slate-600 mb-0.5">Closing Hymn</label>
+              <input id="edit-sched-closing" type="text" placeholder="Hymn Title &amp; BB #" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label for="edit-sched-pdf" class="block text-[11px] font-bold text-slate-600 mb-0.5">PDF Score URL</label>
+              <input id="edit-sched-pdf" type="url" placeholder="https://..." class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs" />
+            </div>
+          </div>
+        </div>
         <div class="flex items-center justify-between pt-3 border-t border-slate-200">
           <button id="delete-sched-btn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">Delete Mass Slot</button>
           <div class="flex gap-2">
@@ -591,7 +727,7 @@
   <script>
     const ADMIN_EMAIL = 'michaelkphelps@mac.com';
     const DEFAULT_PASSWORD = 'Ststan';
-    const STORAGE_KEY = 'st_stanislaus_portal_complete_v9';
+    const STORAGE_KEY = 'st_stanislaus_portal_complete_v10';
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwE9N7N2MiBu-rAfVk13rqvwehbEOqVWa2ZMOms1s9uj7ZzYDJT6E2aCznLeSmPc1oe/exec';
 
     const SEED_MUSICIANS = [
@@ -841,7 +977,7 @@
           if (parsed && parsed.credentials && parsed.musicians && parsed.schedule && parsed.music) {
             if (!Array.isArray(parsed.logs)) parsed.logs = [];
             const todayIso = getTodayIsoDate();
-            parsed.schedule = parsed.schedule.filter(s => (s.date || '') >= todayIso);
+            parsed.schedule = parsed.schedule.filter(s => (s.date || '') >= todayIso).map(normalizeSlotMusicFields);
             return parsed;
           }
         }
@@ -977,7 +1113,7 @@
 
           // Upgrade Saturday Vigil times >= 2026-12-05 from 4:30 PM to 4:30 PM & preserve confirmed assignments
           const updatedRemoteSchedule = remote.schedule.map(s => {
-            const copy = { ...s };
+            const copy = normalizeSlotMusicFields({ ...s });
             if (copy.date >= '2026-12-05' && copy.massTime === '4:30 PM Vigil') {
               copy.massTime = '4:30 PM Vigil';
               if (copy.callTime === '3:45 PM') copy.callTime = '3:15 PM';
@@ -1192,6 +1328,113 @@
     // =====================================================================
     // TAB 1: RENDER CANTOR & ORGANIST SIGN-UP HUB
     // =====================================================================
+    function normalizeSlotMusicFields(slot) {
+      if (!slot || typeof slot !== 'object') return slot;
+      slot.massPropers = slot.massPropers ?? slot['Mass Propers'] ?? '';
+      slot.openingHymn = slot.openingHymn ?? slot['Opening Hymn'] ?? '';
+      slot.responsorialPsalm = slot.responsorialPsalm ?? slot['Responsorial Psalm'] ?? '';
+      slot.alleluia = slot.alleluia ?? slot['Alleluia'] ?? '';
+      slot.offertoryHymn = slot.offertoryHymn ?? slot['Offertory Hymn'] ?? '';
+      slot.communionHymn = slot.communionHymn ?? slot['Communion Hymn'] ?? '';
+      slot.closingHymn = slot.closingHymn ?? slot['Closing Hymn'] ?? '';
+      slot.pdfUrl = slot.pdfUrl ?? slot['PDF URL'] ?? slot['Music PDF'] ?? '';
+      return slot;
+    }
+
+    function hasMusicAssigned(slot) {
+      if (!slot) return false;
+      normalizeSlotMusicFields(slot);
+      return Boolean(
+        slot.massPropers || slot.openingHymn || slot.responsorialPsalm ||
+        slot.alleluia || slot.offertoryHymn || slot.communionHymn ||
+        slot.closingHymn || slot.pdfUrl
+      );
+    }
+
+    function getCatalogFallbackForOccasion(occasion) {
+      const occ = (occasion || '').toLowerCase();
+      if (!occ) return [];
+      const keyPart = occ.split('(')[0].trim();
+      return state.music.filter(m => {
+        const lit = (m.liturgy || '').toLowerCase();
+        return keyPart && lit.includes(keyPart);
+      });
+    }
+
+    function openMassMusicModal(slot) {
+      normalizeSlotMusicFields(slot);
+      const admin = isAdmin();
+      document.getElementById('mm-modal-title').textContent = `${slot.dateLabel || slot.date} — ${slot.massTime}`;
+      document.getElementById('mm-modal-subtitle').textContent = `${slot.occasion} • ${slot.ensemble || 'Standard Liturgy'}`;
+
+      const pdfLink = document.getElementById('mm-custom-pdf-link');
+      const pdfStatus = document.getElementById('mm-pdf-status');
+      if (slot.pdfUrl && slot.pdfUrl.trim()) {
+        pdfLink.href = slot.pdfUrl.trim();
+        pdfLink.classList.remove('hidden');
+        pdfStatus.textContent = 'Direct Mass Music PDF Ready';
+      } else {
+        pdfLink.classList.add('hidden');
+        pdfStatus.textContent = 'Standard Breaking Bread & Choral Packet';
+      }
+
+      const items = [
+        { num: '1', label: 'Mass Propers', val: slot.massPropers },
+        { num: '2', label: 'Opening Hymn', val: slot.openingHymn },
+        { num: '3', label: 'Responsorial Psalm', val: slot.responsorialPsalm },
+        { num: '4', label: 'Alleluia / Gospel Acclamation', val: slot.alleluia },
+        { num: '5', label: 'Offertory Hymn', val: slot.offertoryHymn },
+        { num: '6', label: 'Communion Hymn', val: slot.communionHymn },
+        { num: '7', label: 'Closing Hymn', val: slot.closingHymn }
+      ];
+
+      let cardsHtml = items.map(item => `
+        <div class="rounded-xl border ${item.val ? 'border-slate-200 bg-slate-50/75' : 'border-dashed border-slate-200 bg-white'} p-3">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">${item.num}. ${item.label}</div>
+          <div class="text-xs sm:text-sm font-bold ${item.val ? 'text-slate-900' : 'text-slate-400 italic'} mt-1">
+            ${item.val ? escapeHtml(item.val) : 'To be posted / see Breaking Bread'}
+          </div>
+        </div>
+      `).join('');
+
+      const fallbackMatches = getCatalogFallbackForOccasion(slot.occasion);
+      if (fallbackMatches.length > 0) {
+        cardsHtml += `
+          <div class="sm:col-span-2 rounded-xl border border-amber-200 bg-amber-50/60 p-3 space-y-1.5">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-900">Indexed Breaking Bread Repertoire for ${escapeHtml(slot.occasion)}</div>
+            <div class="divide-y divide-amber-200/60 text-xs">
+              ${fallbackMatches.map(m => `
+                <div class="py-1 flex flex-wrap items-center justify-between gap-2">
+                  <span><strong class="text-slate-800">${escapeHtml(m.part)}:</strong> ${escapeHtml(m.title)}</span>
+                  <span class="px-2 py-0.5 rounded bg-white border border-amber-300 text-[11px] font-extrabold text-amber-950">${escapeHtml(m.bb)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('mm-fields-display').innerHTML = cardsHtml;
+
+      const adminForm = document.getElementById('mm-admin-edit-form');
+      if (admin) {
+        adminForm.classList.remove('hidden');
+        document.getElementById('mm-slot-id').value = slot.id;
+        document.getElementById('mm-in-propers').value = slot.massPropers || '';
+        document.getElementById('mm-in-opening').value = slot.openingHymn || '';
+        document.getElementById('mm-in-psalm').value = slot.responsorialPsalm || '';
+        document.getElementById('mm-in-alleluia').value = slot.alleluia || '';
+        document.getElementById('mm-in-offertory').value = slot.offertoryHymn || '';
+        document.getElementById('mm-in-communion').value = slot.communionHymn || '';
+        document.getElementById('mm-in-closing').value = slot.closingHymn || '';
+        document.getElementById('mm-in-pdf').value = slot.pdfUrl || '';
+      } else {
+        adminForm.classList.add('hidden');
+      }
+
+      document.getElementById('mass-music-modal').classList.remove('hidden');
+    }
+
     function buildMusicianOptionsHtml(selectedName) {
       const names = state.musicians
         .filter(m => !m.role.toLowerCase().includes('pastor') && !m.role.toLowerCase().includes('staff'))
@@ -1329,10 +1572,16 @@
                   <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">${escapeHtml(s.dateLabel || s.date)}</div>
                   <h3 class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(s.massTime)}</h3>
                 </div>
-                ${admin ? `<button type="button" data-slot-action="admin-edit" data-slot-id="${s.id}"
-                  class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold shrink-0 cursor-pointer">
-                  Admin Edit
-                </button>` : ''}
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-slot-action="open-music" data-slot-id="${s.id}"
+                    class="px-2.5 py-1 rounded-lg ${hasMusicAssigned(s) ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950' : 'bg-white/15 hover:bg-white/25 text-amber-200 border border-amber-400/40'} text-[11px] font-extrabold transition cursor-pointer">
+                    &#127925; Music &amp; PDF
+                  </button>
+                  ${admin ? `<button type="button" data-slot-action="admin-edit" data-slot-id="${s.id}"
+                    class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">
+                    Admin Edit
+                  </button>` : ''}
+                </div>
               </div>
 
               <div class="px-4 py-3 ${bothFilled ? 'bg-slate-300/60 border-slate-300' : 'bg-slate-50 border-slate-100'} border-b space-y-1">
@@ -1766,6 +2015,11 @@
       const me = getCurrentUser();
       if (!slot || !me) return;
 
+      if (action === 'open-music') {
+        openMassMusicModal(slot);
+        return;
+      }
+
       if (action === 'admin-edit') {
         if (!isAdmin()) return;
         openScheduleModal(slot);
@@ -1899,8 +2153,17 @@
         document.getElementById('edit-sched-ensemble').value = slot.ensemble || '';
         document.getElementById('edit-sched-cantor').value = slot.cantor;
         document.getElementById('edit-sched-cantor-status').value = slot.cantorStatus;
+        normalizeSlotMusicFields(slot);
         document.getElementById('edit-sched-organist').value = slot.organist;
         document.getElementById('edit-sched-organist-status').value = slot.organistStatus;
+        document.getElementById('edit-sched-propers').value = slot.massPropers || '';
+        document.getElementById('edit-sched-opening').value = slot.openingHymn || '';
+        document.getElementById('edit-sched-psalm').value = slot.responsorialPsalm || '';
+        document.getElementById('edit-sched-alleluia').value = slot.alleluia || '';
+        document.getElementById('edit-sched-offertory').value = slot.offertoryHymn || '';
+        document.getElementById('edit-sched-communion').value = slot.communionHymn || '';
+        document.getElementById('edit-sched-closing').value = slot.closingHymn || '';
+        document.getElementById('edit-sched-pdf').value = slot.pdfUrl || '';
         document.getElementById('delete-sched-btn').classList.remove('hidden');
       } else {
         document.getElementById('sched-modal-title').textContent = 'Admin: Add Mass Slot';
@@ -1915,10 +2178,50 @@
         document.getElementById('edit-sched-cantor-status').value = 'Open';
         document.getElementById('edit-sched-organist').value = 'OPEN (Self-Schedule)';
         document.getElementById('edit-sched-organist-status').value = 'Open';
+        document.getElementById('edit-sched-propers').value = '';
+        document.getElementById('edit-sched-opening').value = '';
+        document.getElementById('edit-sched-psalm').value = '';
+        document.getElementById('edit-sched-alleluia').value = '';
+        document.getElementById('edit-sched-offertory').value = '';
+        document.getElementById('edit-sched-communion').value = '';
+        document.getElementById('edit-sched-closing').value = '';
+        document.getElementById('edit-sched-pdf').value = '';
         document.getElementById('delete-sched-btn').classList.add('hidden');
       }
       document.getElementById('admin-schedule-modal').classList.remove('hidden');
     }
+
+    // Mass Music & PDF Modal Handlers
+    document.getElementById('mm-modal-close').addEventListener('click', () => {
+      document.getElementById('mass-music-modal').classList.add('hidden');
+    });
+    document.getElementById('mass-music-modal').addEventListener('click', e => {
+      if (e.target.id === 'mass-music-modal') {
+        document.getElementById('mass-music-modal').classList.add('hidden');
+      }
+    });
+    document.getElementById('mm-print-btn').addEventListener('click', () => {
+      window.print();
+    });
+    document.getElementById('mm-admin-edit-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!isAdmin()) return;
+      const id = Number(document.getElementById('mm-slot-id').value);
+      const slot = state.schedule.find(s => s.id === id);
+      if (!slot) return;
+      slot.massPropers = document.getElementById('mm-in-propers').value.trim();
+      slot.openingHymn = document.getElementById('mm-in-opening').value.trim();
+      slot.responsorialPsalm = document.getElementById('mm-in-psalm').value.trim();
+      slot.alleluia = document.getElementById('mm-in-alleluia').value.trim();
+      slot.offertoryHymn = document.getElementById('mm-in-offertory').value.trim();
+      slot.communionHymn = document.getElementById('mm-in-communion').value.trim();
+      slot.closingHymn = document.getElementById('mm-in-closing').value.trim();
+      slot.pdfUrl = document.getElementById('mm-in-pdf').value.trim();
+      logAuditEvent('Admin Modification', `Updated Music & PDF order for ${slot.dateLabel} — ${slot.massTime} (${slot.occasion}).`, 'Synced to Google Sheet');
+      showToast(`Saved Music & PDF order for ${slot.dateLabel} (${slot.massTime}).`);
+      openMassMusicModal(slot);
+      renderSignupHub();
+    });
 
     document.getElementById('btn-admin-add-mass').addEventListener('click', () => {
       if (isAdmin()) openScheduleModal(null);
@@ -1953,7 +2256,15 @@
         cantor: document.getElementById('edit-sched-cantor').value.trim() || 'OPEN (Self-Schedule)',
         cantorStatus: document.getElementById('edit-sched-cantor-status').value,
         organist: document.getElementById('edit-sched-organist').value.trim() || 'OPEN (Self-Schedule)',
-        organistStatus: document.getElementById('edit-sched-organist-status').value
+        organistStatus: document.getElementById('edit-sched-organist-status').value,
+        massPropers: document.getElementById('edit-sched-propers').value.trim(),
+        openingHymn: document.getElementById('edit-sched-opening').value.trim(),
+        responsorialPsalm: document.getElementById('edit-sched-psalm').value.trim(),
+        alleluia: document.getElementById('edit-sched-alleluia').value.trim(),
+        offertoryHymn: document.getElementById('edit-sched-offertory').value.trim(),
+        communionHymn: document.getElementById('edit-sched-communion').value.trim(),
+        closingHymn: document.getElementById('edit-sched-closing').value.trim(),
+        pdfUrl: document.getElementById('edit-sched-pdf').value.trim()
       };
 
       if (idVal) {
