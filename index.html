@@ -198,6 +198,15 @@
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Administrator: Edit Mass Music Order &amp; PDF Link</h3>
             <span class="text-[11px] text-slate-500">Syncs automatically to Google Sheet</span>
           </div>
+          <div class="rounded-xl bg-slate-100 border border-slate-200 p-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <label for="mm-copy-source" class="text-[11px] font-bold text-slate-700 shrink-0">Copy Music From:</label>
+            <select id="mm-copy-source" class="flex-1 min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-amber-600 focus:outline-none">
+              <option value="">-- Select Saturday Vigil or Another Mass --</option>
+            </select>
+            <button id="mm-copy-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold shrink-0 transition cursor-pointer">
+              Copy List
+            </button>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="mm-in-propers" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">1. Mass Propers</label>
@@ -727,7 +736,7 @@
   <script>
     const ADMIN_EMAIL = 'michaelkphelps@mac.com';
     const DEFAULT_PASSWORD = 'Ststan';
-    const STORAGE_KEY = 'st_stanislaus_portal_complete_v10';
+    const STORAGE_KEY = 'st_stanislaus_portal_complete_v11';
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwE9N7N2MiBu-rAfVk13rqvwehbEOqVWa2ZMOms1s9uj7ZzYDJT6E2aCznLeSmPc1oe/exec';
 
     const SEED_MUSICIANS = [
@@ -1428,6 +1437,23 @@
         document.getElementById('mm-in-communion').value = slot.communionHymn || '';
         document.getElementById('mm-in-closing').value = slot.closingHymn || '';
         document.getElementById('mm-in-pdf').value = slot.pdfUrl || '';
+        const copySel = document.getElementById('mm-copy-source');
+        const otherSlots = state.schedule.filter(other => other.id !== slot.id);
+        copySel.innerHTML = '<option value="">-- Select Saturday Vigil or Another Mass --</option>' +
+          otherSlots.map(other => {
+            normalizeSlotMusicFields(other);
+            const tag = hasMusicAssigned(other) ? ' [Music Saved]' : '';
+            return `<option value="${other.id}">${escapeHtml(other.dateLabel || other.date)} — ${escapeHtml(other.massTime)} (${escapeHtml(other.occasion)})${tag}</option>`;
+          }).join('');
+        // Pre-select the matching weekend Saturday Vigil if one exists
+        const slotDateObj = new Date(slot.date + 'T12:00:00');
+        if (!isNaN(slotDateObj.getTime()) && slotDateObj.getDay() === 0) {
+          const satObj = new Date(slotDateObj);
+          satObj.setDate(slotDateObj.getDate() - 1);
+          const satIso = satObj.toISOString().slice(0, 10);
+          const satMatch = otherSlots.find(o => o.date === satIso && o.massTime.toLowerCase().includes('vigil'));
+          if (satMatch) copySel.value = String(satMatch.id);
+        }
       } else {
         adminForm.classList.add('hidden');
       }
@@ -2200,6 +2226,27 @@
         document.getElementById('mass-music-modal').classList.add('hidden');
       }
     });
+    document.getElementById('mm-copy-btn').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      const srcId = Number(document.getElementById('mm-copy-source').value);
+      if (!srcId) {
+        showToast('Select a Mass from the "Copy Music From" dropdown first.', { type: 'error' });
+        return;
+      }
+      const srcSlot = state.schedule.find(s => s.id === srcId);
+      if (!srcSlot) return;
+      normalizeSlotMusicFields(srcSlot);
+      document.getElementById('mm-in-propers').value = srcSlot.massPropers || '';
+      document.getElementById('mm-in-opening').value = srcSlot.openingHymn || '';
+      document.getElementById('mm-in-psalm').value = srcSlot.responsorialPsalm || '';
+      document.getElementById('mm-in-alleluia').value = srcSlot.alleluia || '';
+      document.getElementById('mm-in-offertory').value = srcSlot.offertoryHymn || '';
+      document.getElementById('mm-in-communion').value = srcSlot.communionHymn || '';
+      document.getElementById('mm-in-closing').value = srcSlot.closingHymn || '';
+      document.getElementById('mm-in-pdf').value = srcSlot.pdfUrl || '';
+      showToast(`Copied music list from ${srcSlot.dateLabel} (${srcSlot.massTime}). Click "Save Music Order & Sync" to apply.`);
+    });
+
     document.getElementById('mm-print-btn').addEventListener('click', () => {
       window.print();
     });
