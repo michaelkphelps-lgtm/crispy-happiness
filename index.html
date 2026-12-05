@@ -263,7 +263,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="mus-perms" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Mass Permissions</label>
-            <input id="mus-perms" type="text" placeholder="4:00pm, 9:00am, 11:00am" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="mus-perms" type="text" placeholder="4:30pm, 9:00am, 11:00am" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <div>
             <label for="mus-voice" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Voice Part / Instrument</label>
@@ -431,8 +431,7 @@
             </select>
             <select id="filter-signup-mass" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white font-medium text-slate-700 focus:border-amber-600 focus:outline-none">
               <option value="all">All Mass Times</option>
-              <option value="4:00 PM">Saturday 4:00 PM Vigil</option>
-              <option value="4:30 PM">Saturday 4:30 PM Vigil (Nov 2026)</option>
+              <option value="4:30 PM">Saturday 4:30 PM Vigil</option>
               <option value="9:00 AM">Sunday 9:00 AM Choral</option>
               <option value="11:00 AM">Sunday 11:00 AM Mass</option>
             </select>
@@ -592,7 +591,7 @@
   <script>
     const ADMIN_EMAIL = 'michaelkphelps@mac.com';
     const DEFAULT_PASSWORD = 'Ststan';
-    const STORAGE_KEY = 'st_stanislaus_portal_complete_v5';
+    const STORAGE_KEY = 'st_stanislaus_portal_complete_v7';
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwE9N7N2MiBu-rAfVk13rqvwehbEOqVWa2ZMOms1s9uj7ZzYDJT6E2aCznLeSmPc1oe/exec';
 
     const SEED_MUSICIANS = [
@@ -600,13 +599,13 @@
       { name: "Lori O'Donnell", role: "Parish Staff / Website Admin", permissions: "Parish Office", email: "lorio@ststanislaus.com", phone: "(215) 855-3133", voicePart: "Staff", approvalStatus: "Approved", notes: "Parish Website & Communications Coordinator" },
       { name: "Phil Ricciardi", role: "Parish Staff / Music Admin", permissions: "Music Office", email: "philr@ststanislaus.com", phone: "(215) 855-3133", voicePart: "Staff", approvalStatus: "Approved", notes: "Music Office & Breaking Bread Coordinator" },
       { name: "Fran Fiordimondo", role: "Organist / Pianist", permissions: "9:00am, special_liturgies, funerals", email: "franfiordimondo@yahoo.com", phone: "215-555-0188", voicePart: "Organ / Piano", approvalStatus: "Approved", notes: "9:00 AM Choral Mass Organist & Special Liturgies" },
-      { name: "Elaine Phillips", role: "Organist / Pianist", permissions: "4:00pm, 11:00am, 9:00am_sub, funerals", email: "ephillipsnyb@comcast.net", phone: "215-555-0190", voicePart: "Organ / Piano", approvalStatus: "Approved", notes: "4:00 PM & 11:00 AM Organist; 9:00 AM Sub" },
-      { name: "Mary Beth Butler", role: "Pianist / Accompanist", permissions: "4:00pm, 11:00am", email: "mbcb323@gmail.com", phone: "215-555-0374", voicePart: "Piano", approvalStatus: "Approved", notes: "4:00 PM Vigil & 11:00 AM Sanctuary Piano" },
+      { name: "Elaine Phillips", role: "Organist / Pianist", permissions: "4:30pm, 11:00am, 9:00am_sub, funerals", email: "ephillipsnyb@comcast.net", phone: "215-555-0190", voicePart: "Organ / Piano", approvalStatus: "Approved", notes: "4:30 PM & 11:00 AM Organist; 9:00 AM Sub" },
+      { name: "Mary Beth Butler", role: "Pianist / Accompanist", permissions: "4:30pm, 11:00am", email: "mbcb323@gmail.com", phone: "215-555-0374", voicePart: "Piano", approvalStatus: "Approved", notes: "4:30 PM Vigil & 11:00 AM Sanctuary Piano" },
       { name: "Mark Thomas", role: "Pianist / Keys (CMG)", permissions: "11:00am Contemporary", email: "mthomas@st-stanislaus.org", phone: "215-555-0923", voicePart: "Piano / Keys", approvalStatus: "Approved", notes: "Contemporary Music Group (CMG) Keys" },
-      { name: "Anne Lewis", role: "Cantor", permissions: "4:00pm, 11:00am", email: "aml111@comcast.net", phone: "215-555-0219", voicePart: "Soprano", approvalStatus: "Approved", notes: "Cantor 4:00 PM Vigil & 11:00 AM Mass" },
-      { name: "Katie Vaccarelli", role: "Cantor", permissions: "11:00am, 4:00pm", email: "kvaccarelli@materdeicatholic.com", phone: "215-555-0452", voicePart: "Soprano", approvalStatus: "Approved", notes: "Cantor 11:00 AM & 4:00 PM Vigil" },
+      { name: "Anne Lewis", role: "Cantor", permissions: "4:30pm, 11:00am", email: "aml111@comcast.net", phone: "215-555-0219", voicePart: "Soprano", approvalStatus: "Approved", notes: "Cantor 4:30 PM Vigil & 11:00 AM Mass" },
+      { name: "Katie Vaccarelli", role: "Cantor", permissions: "11:00am, 4:30pm", email: "kvaccarelli@materdeicatholic.com", phone: "215-555-0452", voicePart: "Soprano", approvalStatus: "Approved", notes: "Cantor 11:00 AM & 4:30 PM Vigil" },
       { name: "Dianne Spotts", role: "Ensemble Director / Cantor (CMG)", permissions: "11:00am Contemporary", email: "dianspot@gmail.com", phone: "215-555-0741", voicePart: "Soprano", approvalStatus: "Approved", notes: "Contemporary Music Group Director & Lead Vocal" },
-      { name: "Marie Hoffman", role: "Cantor / Acoustic Guitar Duo", permissions: "4:00pm Vigil", email: "mwhoffman30@gmail.com", phone: "215-555-0832", voicePart: "Mezzo-Soprano", approvalStatus: "Approved", notes: "4:00 PM Vigil Cantor & Acoustic Guitar Duo" },
+      { name: "Marie Hoffman", role: "Cantor / Acoustic Guitar Duo", permissions: "4:30pm Vigil", email: "mwhoffman30@gmail.com", phone: "215-555-0832", voicePart: "Mezzo-Soprano", approvalStatus: "Approved", notes: "4:30 PM Vigil Cantor & Acoustic Guitar Duo" },
       { name: "Harry Herman", role: "Cantor", permissions: "9:00am, 11:00am", email: "skyhawk04@hotmail.com", phone: "215-555-0511", voicePart: "Tenor/Baritone", approvalStatus: "Approved", notes: "Cantor 9:00 AM & 11:00 AM; Adult Choir" },
       { name: "Norm Berger", role: "Cantor", permissions: "9:00am", email: "No Email", phone: "215-555-0628", voicePart: "Tenor", approvalStatus: "Approved", notes: "Cantor 9:00 AM Choral Mass (Phone Contact)" },
       { name: "Jim Flinchbaugh", role: "Cantor", permissions: "9:00am", email: "No Email", phone: "215-555-0143", voicePart: "Baritone", approvalStatus: "Approved", notes: "Cantor 9:00 AM Solemn Choral Mass (Phone Contact)" },
@@ -623,7 +622,7 @@
       { name: "M. Kaemmer", role: "Music Minister", permissions: "all", email: "mckaemmer@gmail.com", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
       { name: "Cindy Y.", role: "Music Minister", permissions: "all", email: "ycindy001@yahoo.com", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
       { name: "Terri Hesley", role: "Music Minister", permissions: "all", email: "terrihesley@gmail.com", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
-      { name: "Mary Gaus", role: "Cantor (Soprano)", permissions: "4:00pm, 11:00am", email: "tgmg8@yahoo.com", phone: "—", voicePart: "Soprano", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
+      { name: "Mary Gaus", role: "Cantor (Soprano)", permissions: "4:30pm, 11:00am", email: "tgmg8@yahoo.com", phone: "—", voicePart: "Soprano", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
       { name: "E. M. R.", role: "Music Minister", permissions: "all", email: "emr2229@msn.com", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
       { name: "Sylvia D.", role: "Choir Minister", permissions: "9:00am", email: "syldonn22@gmail.com", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
       { name: "Anthony Sandone", role: "Music Minister", permissions: "all", email: "anthonysandone2674@comcast.net", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
@@ -632,7 +631,7 @@
       { name: "J. Du", role: "Music Minister", permissions: "all", email: "jdu001@yahoo.com", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
       { name: "Esme", role: "Music Minister", permissions: "all", email: "esme152112@gmail.com", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
       { name: "Judy Sherman", role: "Cantor / Contemporary / Funerals", permissions: "all", email: "judysherman737@gmail.com", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
-      { name: "Sean Wynne", role: "Cantor", permissions: "4:00pm, 11:00am", email: "sfwynne@gmail.com", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
+      { name: "Sean Wynne", role: "Cantor", permissions: "4:30pm, 11:00am", email: "sfwynne@gmail.com", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
       { name: "Nancy Boak", role: "Music Minister", permissions: "all", email: "nancyboak@gmail.com", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
       { name: "Theresa Miller", role: "Music Minister", permissions: "all", email: "theresamiller88@comcast.net", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
       { name: "Kathleen Groat", role: "Music Minister", permissions: "all", email: "kathleengroat1@gmail.com", phone: "—", voicePart: "—", approvalStatus: "Approved", notes: "St. Stanislaus Music Ministry" },
@@ -656,77 +655,77 @@
       { id: 14, date: "2026-11-29", dateLabel: "Sun Nov 29, 2026", massTime: "9:00 AM Choral Liturgy", occasion: "First Sunday of Advent", cantor: "Harry Herman", cantorStatus: "Confirmed", organist: "Elaine Phillips", organistStatus: "Confirmed", ensemble: "Parish Adult Choir (No Gloria during Advent)", callTime: "8:00 AM" },
       { id: 15, date: "2026-11-29", dateLabel: "Sun Nov 29, 2026", massTime: "11:00 AM Mass", occasion: "First Sunday of Advent", cantor: "Anne Lewis", cantorStatus: "Confirmed", organist: "Elaine Phillips", organistStatus: "Confirmed", ensemble: "Cantor & Pipe Organ (No Gloria during Advent)", callTime: "10:15 AM" },
 
-      // December 2026 through Easter Sunday (March 28, 2027) — Saturday 4:00 PM Vigil, Sunday 9:00 AM & 11:00 AM
-      { id: 16, date: "2026-12-05", dateLabel: "Sat Dec 5, 2026", massTime: "4:00 PM Vigil", occasion: "Second Sunday of Advent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:15 PM" },
+      // December 2026 through Easter Sunday (March 28, 2027) — Saturday 4:30 PM Vigil, Sunday 9:00 AM & 11:00 AM
+      { id: 16, date: "2026-12-05", dateLabel: "Sat Dec 5, 2026", massTime: "4:30 PM Vigil", occasion: "Second Sunday of Advent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:45 PM" },
       { id: 17, date: "2026-12-06", dateLabel: "Sun Dec 6, 2026", massTime: "9:00 AM Choral Mass", occasion: "Second Sunday of Advent", cantor: "Harry Herman", cantorStatus: "Confirmed", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir (No Gloria)", callTime: "8:00 AM" },
       { id: 18, date: "2026-12-06", dateLabel: "Sun Dec 6, 2026", massTime: "11:00 AM Mass", occasion: "Second Sunday of Advent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary (No Gloria)", callTime: "10:15 AM" },
       { id: 19, date: "2026-12-08", dateLabel: "Tue Dec 8, 2026", massTime: "7:00 PM Holy Day Mass", occasion: "Immaculate Conception of the Blessed Virgin Mary", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ", callTime: "6:15 PM" },
 
-      { id: 20, date: "2026-12-12", dateLabel: "Sat Dec 12, 2026", massTime: "4:00 PM Vigil", occasion: "Third Sunday of Advent (Gaudete Sunday)", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:15 PM" },
+      { id: 20, date: "2026-12-12", dateLabel: "Sat Dec 12, 2026", massTime: "4:30 PM Vigil", occasion: "Third Sunday of Advent (Gaudete Sunday)", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:45 PM" },
       { id: 21, date: "2026-12-13", dateLabel: "Sun Dec 13, 2026", massTime: "9:00 AM Choral Mass", occasion: "Third Sunday of Advent (Gaudete Sunday)", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir (No Gloria)", callTime: "8:00 AM" },
       { id: 22, date: "2026-12-13", dateLabel: "Sun Dec 13, 2026", massTime: "11:00 AM Mass", occasion: "Third Sunday of Advent (Gaudete Sunday)", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary (No Gloria)", callTime: "10:15 AM" },
 
-      { id: 23, date: "2026-12-19", dateLabel: "Sat Dec 19, 2026", massTime: "4:00 PM Vigil", occasion: "Fourth Sunday of Advent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:15 PM" },
+      { id: 23, date: "2026-12-19", dateLabel: "Sat Dec 19, 2026", massTime: "4:30 PM Vigil", occasion: "Fourth Sunday of Advent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:45 PM" },
       { id: 24, date: "2026-12-20", dateLabel: "Sun Dec 20, 2026", massTime: "9:00 AM Choral Mass", occasion: "Fourth Sunday of Advent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir (No Gloria)", callTime: "8:00 AM" },
       { id: 25, date: "2026-12-20", dateLabel: "Sun Dec 20, 2026", massTime: "11:00 AM Mass", occasion: "Fourth Sunday of Advent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary (No Gloria)", callTime: "10:15 AM" },
 
-      { id: 26, date: "2026-12-24", dateLabel: "Thu Dec 24, 2026", massTime: "4:00 PM Vigil Mass", occasion: "The Nativity of the Lord (Christmas Eve)", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Family Choir & Organ/Piano", callTime: "3:15 PM" },
+      { id: 26, date: "2026-12-24", dateLabel: "Thu Dec 24, 2026", massTime: "4:30 PM Vigil Mass", occasion: "The Nativity of the Lord (Christmas Eve)", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Family Choir & Organ/Piano", callTime: "3:45 PM" },
       { id: 27, date: "2026-12-24", dateLabel: "Thu Dec 24, 2026", massTime: "10:00 PM Solemn Mass", occasion: "The Nativity of the Lord (Christmas Eve)", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir & Brass/Strings", callTime: "9:00 PM" },
       { id: 28, date: "2026-12-25", dateLabel: "Fri Dec 25, 2026", massTime: "9:00 AM Solemn Mass", occasion: "The Nativity of the Lord (Christmas Day)", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir", callTime: "8:15 AM" },
       { id: 29, date: "2026-12-25", dateLabel: "Fri Dec 25, 2026", massTime: "11:00 AM Christmas Mass", occasion: "The Nativity of the Lord (Christmas Day)", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ", callTime: "10:15 AM" },
 
-      { id: 30, date: "2026-12-26", dateLabel: "Sat Dec 26, 2026", massTime: "4:00 PM Vigil", occasion: "The Holy Family of Jesus, Mary and Joseph", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:15 PM" },
+      { id: 30, date: "2026-12-26", dateLabel: "Sat Dec 26, 2026", massTime: "4:30 PM Vigil", occasion: "The Holy Family of Jesus, Mary and Joseph", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:45 PM" },
       { id: 31, date: "2026-12-27", dateLabel: "Sun Dec 27, 2026", massTime: "9:00 AM Choral Mass", occasion: "The Holy Family of Jesus, Mary and Joseph", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir", callTime: "8:00 AM" },
       { id: 32, date: "2026-12-27", dateLabel: "Sun Dec 27, 2026", massTime: "11:00 AM Mass", occasion: "The Holy Family of Jesus, Mary and Joseph", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary", callTime: "10:15 AM" },
 
       { id: 33, date: "2027-01-01", dateLabel: "Fri Jan 1, 2027", massTime: "9:00 AM Solemnity Mass", occasion: "Solemnity of Mary, the Holy Mother of God", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ", callTime: "8:15 AM" },
-      { id: 34, date: "2027-01-02", dateLabel: "Sat Jan 2, 2027", massTime: "4:00 PM Vigil", occasion: "The Epiphany of the Lord", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:15 PM" },
+      { id: 34, date: "2027-01-02", dateLabel: "Sat Jan 2, 2027", massTime: "4:30 PM Vigil", occasion: "The Epiphany of the Lord", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:45 PM" },
       { id: 35, date: "2027-01-03", dateLabel: "Sun Jan 3, 2027", massTime: "9:00 AM Choral Mass", occasion: "The Epiphany of the Lord", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir", callTime: "8:00 AM" },
       { id: 36, date: "2027-01-03", dateLabel: "Sun Jan 3, 2027", massTime: "11:00 AM Mass", occasion: "The Epiphany of the Lord", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary", callTime: "10:15 AM" },
 
-      { id: 37, date: "2027-01-09", dateLabel: "Sat Jan 9, 2027", massTime: "4:00 PM Vigil", occasion: "The Baptism of the Lord", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:15 PM" },
+      { id: 37, date: "2027-01-09", dateLabel: "Sat Jan 9, 2027", massTime: "4:30 PM Vigil", occasion: "The Baptism of the Lord", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:45 PM" },
       { id: 38, date: "2027-01-10", dateLabel: "Sun Jan 10, 2027", massTime: "9:00 AM Choral Mass", occasion: "The Baptism of the Lord", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir", callTime: "8:00 AM" },
       { id: 39, date: "2027-01-10", dateLabel: "Sun Jan 10, 2027", massTime: "11:00 AM Mass", occasion: "The Baptism of the Lord", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary", callTime: "10:15 AM" },
 
-      { id: 40, date: "2027-01-16", dateLabel: "Sat Jan 16, 2027", massTime: "4:00 PM Vigil", occasion: "Second Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:15 PM" },
+      { id: 40, date: "2027-01-16", dateLabel: "Sat Jan 16, 2027", massTime: "4:30 PM Vigil", occasion: "Second Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:45 PM" },
       { id: 41, date: "2027-01-17", dateLabel: "Sun Jan 17, 2027", massTime: "9:00 AM Choral Mass", occasion: "Second Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir", callTime: "8:00 AM" },
       { id: 42, date: "2027-01-17", dateLabel: "Sun Jan 17, 2027", massTime: "11:00 AM Mass", occasion: "Second Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary", callTime: "10:15 AM" },
 
-      { id: 43, date: "2027-01-23", dateLabel: "Sat Jan 23, 2027", massTime: "4:00 PM Vigil", occasion: "Third Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:15 PM" },
+      { id: 43, date: "2027-01-23", dateLabel: "Sat Jan 23, 2027", massTime: "4:30 PM Vigil", occasion: "Third Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:45 PM" },
       { id: 44, date: "2027-01-24", dateLabel: "Sun Jan 24, 2027", massTime: "9:00 AM Choral Mass", occasion: "Third Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir", callTime: "8:00 AM" },
       { id: 45, date: "2027-01-24", dateLabel: "Sun Jan 24, 2027", massTime: "11:00 AM Mass", occasion: "Third Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary", callTime: "10:15 AM" },
 
-      { id: 46, date: "2027-01-30", dateLabel: "Sat Jan 30, 2027", massTime: "4:00 PM Vigil", occasion: "Fourth Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:15 PM" },
+      { id: 46, date: "2027-01-30", dateLabel: "Sat Jan 30, 2027", massTime: "4:30 PM Vigil", occasion: "Fourth Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:45 PM" },
       { id: 47, date: "2027-01-31", dateLabel: "Sun Jan 31, 2027", massTime: "9:00 AM Choral Mass", occasion: "Fourth Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir", callTime: "8:00 AM" },
       { id: 48, date: "2027-01-31", dateLabel: "Sun Jan 31, 2027", massTime: "11:00 AM Mass", occasion: "Fourth Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary", callTime: "10:15 AM" },
 
-      { id: 49, date: "2027-02-06", dateLabel: "Sat Feb 6, 2027", massTime: "4:00 PM Vigil", occasion: "Fifth Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:15 PM" },
+      { id: 49, date: "2027-02-06", dateLabel: "Sat Feb 6, 2027", massTime: "4:30 PM Vigil", occasion: "Fifth Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:45 PM" },
       { id: 50, date: "2027-02-07", dateLabel: "Sun Feb 7, 2027", massTime: "9:00 AM Choral Mass", occasion: "Fifth Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir", callTime: "8:00 AM" },
       { id: 51, date: "2027-02-07", dateLabel: "Sun Feb 7, 2027", massTime: "11:00 AM Mass", occasion: "Fifth Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary", callTime: "10:15 AM" },
 
-      { id: 52, date: "2027-02-13", dateLabel: "Sat Feb 13, 2027", massTime: "4:00 PM Vigil", occasion: "Sixth Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:15 PM" },
+      { id: 52, date: "2027-02-13", dateLabel: "Sat Feb 13, 2027", massTime: "4:30 PM Vigil", occasion: "Sixth Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano", callTime: "3:45 PM" },
       { id: 53, date: "2027-02-14", dateLabel: "Sun Feb 14, 2027", massTime: "9:00 AM Choral Mass", occasion: "Sixth Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir", callTime: "8:00 AM" },
       { id: 54, date: "2027-02-14", dateLabel: "Sun Feb 14, 2027", massTime: "11:00 AM Mass", occasion: "Sixth Sunday in Ordinary Time", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary", callTime: "10:15 AM" },
 
       { id: 55, date: "2027-02-17", dateLabel: "Wed Feb 17, 2027", massTime: "7:00 PM Evening Mass", occasion: "Ash Wednesday", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir (No Gloria during Lent)", callTime: "6:15 PM" },
 
-      { id: 56, date: "2027-02-20", dateLabel: "Sat Feb 20, 2027", massTime: "4:00 PM Vigil", occasion: "First Sunday of Lent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:15 PM" },
+      { id: 56, date: "2027-02-20", dateLabel: "Sat Feb 20, 2027", massTime: "4:30 PM Vigil", occasion: "First Sunday of Lent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:45 PM" },
       { id: 57, date: "2027-02-21", dateLabel: "Sun Feb 21, 2027", massTime: "9:00 AM Choral Mass", occasion: "First Sunday of Lent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir (No Gloria)", callTime: "8:00 AM" },
       { id: 58, date: "2027-02-21", dateLabel: "Sun Feb 21, 2027", massTime: "11:00 AM Mass", occasion: "First Sunday of Lent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary (No Gloria)", callTime: "10:15 AM" },
 
-      { id: 59, date: "2027-02-27", dateLabel: "Sat Feb 27, 2027", massTime: "4:00 PM Vigil", occasion: "Second Sunday of Lent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:15 PM" },
+      { id: 59, date: "2027-02-27", dateLabel: "Sat Feb 27, 2027", massTime: "4:30 PM Vigil", occasion: "Second Sunday of Lent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:45 PM" },
       { id: 60, date: "2027-02-28", dateLabel: "Sun Feb 28, 2027", massTime: "9:00 AM Choral Mass", occasion: "Second Sunday of Lent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir (No Gloria)", callTime: "8:00 AM" },
       { id: 61, date: "2027-02-28", dateLabel: "Sun Feb 28, 2027", massTime: "11:00 AM Mass", occasion: "Second Sunday of Lent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary (No Gloria)", callTime: "10:15 AM" },
 
-      { id: 62, date: "2027-03-06", dateLabel: "Sat Mar 6, 2027", massTime: "4:00 PM Vigil", occasion: "Third Sunday of Lent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:15 PM" },
+      { id: 62, date: "2027-03-06", dateLabel: "Sat Mar 6, 2027", massTime: "4:30 PM Vigil", occasion: "Third Sunday of Lent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:45 PM" },
       { id: 63, date: "2027-03-07", dateLabel: "Sun Mar 7, 2027", massTime: "9:00 AM Choral Mass", occasion: "Third Sunday of Lent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir (No Gloria)", callTime: "8:00 AM" },
       { id: 64, date: "2027-03-07", dateLabel: "Sun Mar 7, 2027", massTime: "11:00 AM Mass", occasion: "Third Sunday of Lent", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary (No Gloria)", callTime: "10:15 AM" },
 
-      { id: 65, date: "2027-03-13", dateLabel: "Sat Mar 13, 2027", massTime: "4:00 PM Vigil", occasion: "Fourth Sunday of Lent (Laetare Sunday)", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:15 PM" },
+      { id: 65, date: "2027-03-13", dateLabel: "Sat Mar 13, 2027", massTime: "4:30 PM Vigil", occasion: "Fourth Sunday of Lent (Laetare Sunday)", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:45 PM" },
       { id: 66, date: "2027-03-14", dateLabel: "Sun Mar 14, 2027", massTime: "9:00 AM Choral Mass", occasion: "Fourth Sunday of Lent (Laetare Sunday)", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir (No Gloria)", callTime: "8:00 AM" },
       { id: 67, date: "2027-03-14", dateLabel: "Sun Mar 14, 2027", massTime: "11:00 AM Mass", occasion: "Fourth Sunday of Lent (Laetare Sunday)", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary (No Gloria)", callTime: "10:15 AM" },
 
-      { id: 68, date: "2027-03-20", dateLabel: "Sat Mar 20, 2027", massTime: "4:00 PM Vigil", occasion: "Palm Sunday of the Passion of the Lord", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:15 PM" },
+      { id: 68, date: "2027-03-20", dateLabel: "Sat Mar 20, 2027", massTime: "4:30 PM Vigil", occasion: "Palm Sunday of the Passion of the Lord", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Sanctuary Piano (No Gloria)", callTime: "3:45 PM" },
       { id: 69, date: "2027-03-21", dateLabel: "Sun Mar 21, 2027", massTime: "9:00 AM Choral Mass", occasion: "Palm Sunday of the Passion of the Lord", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Parish Adult Choir (No Gloria)", callTime: "8:00 AM" },
       { id: 70, date: "2027-03-21", dateLabel: "Sun Mar 21, 2027", massTime: "11:00 AM Mass", occasion: "Palm Sunday of the Passion of the Lord", cantor: "OPEN (Self-Schedule)", cantorStatus: "Open", organist: "OPEN (Self-Schedule)", organistStatus: "Open", ensemble: "Cantor & Pipe Organ / Contemporary (No Gloria)", callTime: "10:15 AM" },
 
@@ -823,10 +822,11 @@
         }
       });
 
+      const todayIso = getTodayIsoDate();
       return {
         credentials,
         musicians: JSON.parse(JSON.stringify(SEED_MUSICIANS)),
-        schedule: JSON.parse(JSON.stringify(SEED_SCHEDULE)),
+        schedule: JSON.parse(JSON.stringify(SEED_SCHEDULE)).filter(s => (s.date || '') >= todayIso),
         music: JSON.parse(JSON.stringify(SEED_MUSIC)),
         logs: [],
         currentUserEmail: null
@@ -840,6 +840,8 @@
           const parsed = JSON.parse(raw);
           if (parsed && parsed.credentials && parsed.musicians && parsed.schedule && parsed.music) {
             if (!Array.isArray(parsed.logs)) parsed.logs = [];
+            const todayIso = getTodayIsoDate();
+            parsed.schedule = parsed.schedule.filter(s => (s.date || '') >= todayIso);
             return parsed;
           }
         }
@@ -875,6 +877,35 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function getTodayIsoDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function prunePastMasses(syncSheet = false) {
+      if (!state || !Array.isArray(state.schedule)) return 0;
+      const todayIso = getTodayIsoDate();
+      const beforeCount = state.schedule.length;
+      state.schedule = state.schedule.filter(s => (s.date || '') >= todayIso);
+      const removedCount = beforeCount - state.schedule.length;
+      if (removedCount > 0) {
+        saveState();
+        if (syncSheet) {
+          pushStateToGoogleSheet(
+            'Auto-Prune Past Masses',
+            `Automatically removed ${removedCount} past Mass slot(s) prior to ${todayIso}.`,
+            'System',
+            ADMIN_EMAIL,
+            false
+          );
+        }
+      }
+      return removedCount;
     }
 
     function logAuditEvent(action, details, emailStatus = '—', overrideActor = null) {
@@ -944,11 +975,11 @@
           const seedById = new Map(SEED_SCHEDULE.map(s => [s.id, s]));
           const existingIds = new Set(remote.schedule.map(s => s.id));
 
-          // Upgrade Saturday Vigil times >= 2026-12-05 from 4:30 PM to 4:00 PM & preserve confirmed assignments
+          // Upgrade Saturday Vigil times >= 2026-12-05 from 4:30 PM to 4:30 PM & preserve confirmed assignments
           const updatedRemoteSchedule = remote.schedule.map(s => {
             const copy = { ...s };
             if (copy.date >= '2026-12-05' && copy.massTime === '4:30 PM Vigil') {
-              copy.massTime = '4:00 PM Vigil';
+              copy.massTime = '4:30 PM Vigil';
               if (copy.callTime === '3:45 PM') copy.callTime = '3:15 PM';
             }
             const seedMatch = seedById.get(copy.id);
@@ -959,8 +990,10 @@
             return copy;
           });
 
-          const missing = SEED_SCHEDULE.filter(s => !existingIds.has(s.id));
-          const mergedSchedule = missing.length > 0 ? [...updatedRemoteSchedule, ...missing] : updatedRemoteSchedule;
+          const todayIso = getTodayIsoDate();
+          const missing = SEED_SCHEDULE.filter(s => !existingIds.has(s.id) && (s.date || '') >= todayIso);
+          const mergedSchedule = (missing.length > 0 ? [...updatedRemoteSchedule, ...missing] : updatedRemoteSchedule)
+            .filter(s => (s.date || '') >= todayIso);
           mergedSchedule.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
 
           const mergedCreds = { ...remote.credentials };
@@ -989,6 +1022,15 @@
           };
           saveState();
           renderPortal();
+          if (mergedSchedule.length < remote.schedule.length) {
+            await pushStateToGoogleSheet(
+              'Auto-Prune Past Masses',
+              `Automatically removed ${remote.schedule.length - mergedSchedule.length} past Mass slot(s) prior to ${todayIso}.`,
+              'System',
+              ADMIN_EMAIL,
+              false
+            );
+          }
         }
       } catch (err) {
         console.warn('Could not load state from Google Sheet:', err);
@@ -1160,6 +1202,7 @@
     }
 
     function renderSignupHub() {
+      prunePastMasses(true);
       const total = state.schedule.length;
       const confCantors = state.schedule.filter(s => s.cantorStatus === 'Confirmed').length;
       const openCantors = state.schedule.filter(s => s.cantorStatus === 'Open' || s.cantorStatus === 'Sub Needed').length;
