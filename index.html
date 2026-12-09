@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saint Stanislaus Music &amp; Sign-Up Portal</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -27,12 +27,10 @@
 </head>
 <body class="text-slate-800 min-h-screen antialiased flex flex-col">
 
-  <!-- Toast Notification Stack -->
+  <!-- Toast Stack -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2.5 max-w-md w-full px-4 sm:px-0 pointer-events-none"></div>
 
-  <!-- ===================================================================== -->
-  <!-- 1. DEDICATED SIGN-IN PAGE -->
-  <!-- ===================================================================== -->
+  <!-- 1. SIGN-IN PAGE -->
   <div id="signin-page" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950/35">
     <div class="w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden fade-in">
       <div class="liturgical-header px-6 py-8 text-white text-center border-b-4 border-amber-500">
@@ -42,60 +40,46 @@
           </svg>
         </div>
         <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">Saint Stanislaus Roman Catholic Church</p>
-        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1.5">Saint Stanislaus Music Ministry — Cantor, Organist &amp; Choir Sign-Up Portal</h1>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1.5">Saint Stanislaus Music Ministry — Cantor, Organist, Instrumentalist &amp; Choir Sign-Up Portal</h1>
         <p class="text-xs text-slate-300 mt-2">51 Lansdale Ave, Lansdale, PA 19446 • Parish Office: (215) 855-3133</p>
       </div>
 
       <form id="signin-form" class="p-6 sm:p-7 space-y-4">
         <div id="signin-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700 font-medium"></div>
+
         <div>
           <label for="signin-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Directory Email Address (Username)</label>
           <input id="signin-email" type="email" required autocomplete="username" placeholder="yourname@st-stanislaus.org"
             class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500/25 transition" />
         </div>
+
         <div>
           <label for="signin-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
           <input id="signin-password" type="password" required autocomplete="current-password" placeholder="Default first-time password: Ststan"
             class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500/25 transition" />
         </div>
+
         <button type="submit"
           class="w-full rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 text-sm transition shadow-md cursor-pointer">
           Sign In to Portal
         </button>
 
-        <div class="rounded-xl bg-amber-50/85 border border-amber-200 p-4 text-xs text-slate-700 space-y-2.5">
+        <div class="rounded-xl bg-amber-50/85 border border-amber-200 p-4 text-xs text-slate-700 space-y-3">
           <p class="leading-relaxed">
             <strong class="text-slate-900">First-Time Sign-In:</strong> Use your directory email address and default password
             <code class="px-1.5 py-0.5 rounded bg-white border border-amber-300 font-mono font-bold text-slate-900">Ststan</code>.
-            You will be prompted to create a personal password on first sign-in.
+            You will immediately be required to create a personal password.
           </p>
-          <div class="pt-2 border-t border-amber-200/80">
-            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-900 mb-1.5">Quick-Fill Demo Accounts</span>
+          <div class="pt-2.5 border-t border-amber-200/80">
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-900 mb-2">Quick-Fill Accounts (Fills Directory Email)</span>
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" data-demo-email="michaelkphelps@mac.com"
-                class="demo-account-btn px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold shadow-sm transition cursor-pointer">
-                Michael Phelps (Admin)
-              </button>
-              <button type="button" data-demo-email="alewis@st-stanislaus.org"
-                class="demo-account-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-medium text-slate-800 transition cursor-pointer">
-                Anne Lewis
-              </button>
-              <button type="button" data-demo-email="franfiordimondo@yahoo.com"
-                class="demo-account-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-medium text-slate-800 transition cursor-pointer">
-                Fran Fiordimondo
-              </button>
-              <button type="button" data-demo-email="mbbutler@st-stanislaus.org"
-                class="demo-account-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-medium text-slate-800 transition cursor-pointer">
-                Mary Beth Butler
-              </button>
-              <button type="button" data-demo-email="kvaccarelli@st-stanislaus.org"
-                class="demo-account-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-medium text-slate-800 transition cursor-pointer">
-                Katie Vaccarelli
-              </button>
-              <button type="button" data-demo-email="ephillipsnyb@comcast.net"
-                class="demo-account-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-medium text-slate-800 transition cursor-pointer">
-                Elaine Phillips
-              </button>
+              <button type="button" data-demo-email="michaelkphelps@mac.com" class="demo-account-btn px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold shadow-sm transition cursor-pointer">Michael Phelps (Admin)</button>
+              <button type="button" data-demo-email="aml111@comcast.net" class="demo-account-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-medium text-slate-800 transition cursor-pointer">Anne Lewis</button>
+              <button type="button" data-demo-email="franfiordimondo@yahoo.com" class="demo-account-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-medium text-slate-800 transition cursor-pointer">Fran Fiordimondo</button>
+              <button type="button" data-demo-email="mbbutler@st-stanislaus.org" class="demo-account-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-medium text-slate-800 transition cursor-pointer">Mary Beth Butler</button>
+              <button type="button" data-demo-email="kvaccarelli@materdeicatholic.com" class="demo-account-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-medium text-slate-800 transition cursor-pointer">Katie Vaccarelli</button>
+              <button type="button" data-demo-email="ephillipsnyb@comcast.net" class="demo-account-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-medium text-slate-800 transition cursor-pointer">Elaine Phillips</button>
+              <button type="button" data-demo-email="Fr.brady@ststanislaus.com" class="demo-account-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-medium text-slate-800 transition cursor-pointer">Father Brady</button>
             </div>
           </div>
         </div>
@@ -103,542 +87,1013 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN PORTAL SHELL -->
-  <!-- ===================================================================== -->
-  <div id="portal-app" class="hidden min-h-screen flex flex-col">
-    <header class="liturgical-header text-white border-b-4 border-amber-500 shadow-lg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">Saint Stanislaus Roman Catholic Church • Lansdale, PA</p>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">Music Ministry Scheduling &amp; Liturgy Portal</h1>
+  <!-- 2. MANDATORY PASSWORD RESET MODAL -->
+  <div id="password-reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="liturgical-header px-6 py-5 text-white border-b-4 border-amber-500">
+        <span class="inline-block px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider mb-1">First Sign-In Security</span>
+        <h2 class="text-lg font-bold">Create Your Personal Password</h2>
+        <p class="text-xs text-slate-300 mt-1">
+          You signed in with the default password <code class="text-amber-300 font-bold">Ststan</code>. Set a new personal password (minimum 6 characters, cannot be <code>Ststan</code>) before entering the portal.
+        </p>
+      </div>
+      <form id="password-reset-form" class="p-6 space-y-4">
+        <div id="pw-reset-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-sm text-rose-700 font-medium"></div>
+        <div class="text-xs text-slate-700 bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+          <span>Account: <strong id="pw-reset-email" class="text-slate-900"></strong></span>
+          <span class="text-amber-700 font-bold">Required</span>
         </div>
-        <div class="flex items-center gap-3">
-          <div id="user-badge" class="text-right text-xs">
-            <div id="current-user-name" class="font-bold text-white"></div>
-            <div id="current-user-role" class="text-amber-300"></div>
+        <div>
+          <label for="pw-new" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">New Personal Password</label>
+          <input id="pw-new" type="password" required minlength="6" placeholder="Minimum 6 characters (not Ststan)"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500/20" />
+        </div>
+        <div>
+          <label for="pw-confirm" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Confirm New Password</label>
+          <input id="pw-confirm" type="password" required minlength="6" placeholder="Re-enter your new password"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500/20" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            Save Personal Password &amp; Enter Portal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. ADMIN SCHEDULE MODAL -->
+  <div id="admin-schedule-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden fade-in max-h-[92vh] overflow-y-auto">
+      <div class="liturgical-header px-6 py-4 text-white flex items-center justify-between border-b-2 border-amber-500">
+        <div>
+          <h2 id="sched-modal-title" class="text-base font-bold">Admin: Edit Mass Slot Assignment</h2>
+          <p id="sched-modal-subtitle" class="text-xs text-slate-300 mt-0.5"></p>
+        </div>
+        <button id="sched-modal-close" type="button" class="text-slate-300 hover:text-white text-2xl leading-none font-bold cursor-pointer">&times;</button>
+      </div>
+      <form id="admin-schedule-form" class="p-6 space-y-4">
+        <input type="hidden" id="edit-sched-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="edit-sched-date" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Date</label>
+            <input id="edit-sched-date" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
-          <button id="sign-out-btn" type="button"
-            class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition cursor-pointer">
+          <div>
+            <label for="edit-sched-time" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Mass Time &amp; Type</label>
+            <input id="edit-sched-time" type="text" required placeholder="9:00 AM Choral Mass" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="edit-sched-occasion" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Liturgical Occasion</label>
+            <input id="edit-sched-occasion" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label for="edit-sched-calltime" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Call Time</label>
+            <input id="edit-sched-calltime" type="text" placeholder="8:15 AM" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label for="edit-sched-ensemble" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Ensemble / Notes</label>
+          <input id="edit-sched-ensemble" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-100">
+          <div>
+            <label for="edit-sched-cantor" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Cantor / Vocal Lead</label>
+            <input id="edit-sched-cantor" type="text" list="musician-datalist" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label for="edit-sched-cantor-status" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Cantor Status</label>
+            <select id="edit-sched-cantor-status" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+              <option value="Confirmed">Confirmed</option>
+              <option value="Open">Open</option>
+              <option value="Sub Needed">Sub Needed</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="edit-sched-organist" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Organist / Accompanist</label>
+            <input id="edit-sched-organist" type="text" list="musician-datalist" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label for="edit-sched-organist-status" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Organist Status</label>
+            <select id="edit-sched-organist-status" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+              <option value="Confirmed">Confirmed</option>
+              <option value="Open">Open</option>
+              <option value="Sub Needed">Sub Needed</option>
+            </select>
+          </div>
+        </div>
+        <datalist id="musician-datalist"></datalist>
+        <div class="flex items-center justify-between pt-3 border-t border-slate-200">
+          <button id="delete-sched-btn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">Delete Mass Slot</button>
+          <div class="flex gap-2">
+            <button id="sched-cancel-btn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold cursor-pointer">Save Assignment</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. ADMIN MUSICIAN MODAL -->
+  <div id="admin-musician-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="liturgical-header px-6 py-4 text-white flex items-center justify-between border-b-2 border-amber-500">
+        <h2 id="mus-modal-title" class="text-base font-bold">Admin: Add Musician to Directory</h2>
+        <button id="mus-modal-close" type="button" class="text-slate-300 hover:text-white text-2xl leading-none font-bold cursor-pointer">&times;</button>
+      </div>
+      <form id="admin-musician-form" class="p-6 space-y-3.5">
+        <input type="hidden" id="edit-mus-idx" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="mus-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Full Name</label>
+            <input id="mus-name" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label for="mus-role" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Primary Role</label>
+            <input id="mus-role" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="mus-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Email (Sign-In Username)</label>
+            <input id="mus-email" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label for="mus-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Phone / SMS</label>
+            <input id="mus-phone" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="mus-perms" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Mass Permissions</label>
+            <input id="mus-perms" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label for="mus-voice" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Voice Part / Instrument</label>
+            <input id="mus-voice" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label for="mus-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Ministry Notes</label>
+          <input id="mus-notes" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+          <button id="mus-cancel-btn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold cursor-pointer">Save Musician</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. MAIN PORTAL SHELL -->
+  <div id="portal-shell" class="hidden min-h-screen flex flex-col">
+    <header class="liturgical-header text-white shadow-lg border-b-4 border-amber-500">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">Saint Stanislaus Music &amp; Sign-Up Portal</h1>
+              <span id="admin-role-pill" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 shadow-sm whitespace-nowrap">
+                Sole Administrator
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 mt-0.5">51 Lansdale Ave, Lansdale, PA 19446 • <span id="mass-count-label">All Masses Through Easter 2027</span></p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="text-right mr-1">
+            <p id="current-user-name" class="text-sm font-bold text-white leading-tight"></p>
+            <p id="current-user-role" class="text-[11px] text-amber-300 leading-tight"></p>
+          </div>
+          <button id="sync-sheet-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-100 transition cursor-pointer">
+            Sync Sheet
+          </button>
+          <button id="signout-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-xs font-bold text-white shadow-sm transition cursor-pointer">
             Sign Out
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Navigation Tabs -->
+    <!-- Nav Bar -->
     <nav class="bg-white border-b border-slate-200 sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 py-2">
-        <div id="nav-tabs" class="flex flex-wrap gap-1.5">
-          <button data-tab="schedule" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer">Weekend Mass Schedule</button>
-          <button data-tab="liturgy" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Liturgy &amp; Music</button>
-          <button data-tab="roster" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Musicians Roster</button>
-          <button data-tab="activity" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Activity Log</button>
+        <div class="flex flex-wrap items-center gap-1.5" id="portal-tabs">
+          <button type="button" data-tab="schedule" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white cursor-pointer">Weekend Mass Schedule</button>
+          <button type="button" data-tab="liturgy" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Liturgy &amp; Music</button>
+          <button type="button" data-tab="roster" class="tab-btn admin-only-tab hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Musicians Roster</button>
+          <button type="button" data-tab="logs" class="tab-btn admin-only-tab hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Activity Log</button>
         </div>
-        <div class="flex items-center gap-2 text-xs">
-          <span id="sync-status-pill" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
+        <div class="flex items-center gap-2">
+          <span id="sync-status-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
             Log Cap: Latest 100 in State • Full History in SignUpLog
           </span>
         </div>
       </div>
     </nav>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-      <!-- Tab 1: Schedule -->
-      <section id="tab-schedule" class="tab-panel space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+
+      <!-- TAB 1: WEEKEND MASS SCHEDULE -->
+      <section id="tab-schedule" class="space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Upcoming Masses &amp; Cantor / Organist Sign-Ups</h2>
-            <p class="text-xs text-slate-500">Past Masses are automatically hidden so only upcoming liturgies appear.</p>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Upcoming Masses Through Easter (March 28, 2027)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Past Masses are automatically hidden so only upcoming liturgies appear. Claim open slots or request a sub.</p>
           </div>
-          <div id="admin-schedule-controls" class="hidden flex items-center gap-2">
-            <button id="restore-log-from-seed-btn" type="button"
-              class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
-              Restore Recent Log Entries
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="schedule-filter" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold bg-white text-slate-700">
+              <option value="all">All Upcoming Masses</option>
+              <option value="open">Open Slots Only</option>
+              <option value="mine">My Scheduled Masses</option>
+            </select>
+            <button id="add-mass-btn" type="button" class="admin-only-btn hidden px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm cursor-pointer">
+              + Add Mass Slot
+            </button>
+            <button id="restore-seed-btn" type="button" class="admin-only-btn hidden px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold shadow-sm cursor-pointer">
+              Restore Dec 5 Schedule
             </button>
           </div>
         </div>
-        <div id="masses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="schedule-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- Tab 2: Liturgy & Music -->
-      <section id="tab-liturgy" class="tab-panel hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <h2 class="text-lg font-extrabold text-slate-900">Weekly Liturgy &amp; Music Selections</h2>
-          <p class="text-xs text-slate-500 mt-1">Advent &amp; Christmas 2026 music planning overview.</p>
-          <div id="liturgy-cards" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <!-- TAB 2: LITURGY & MUSIC -->
+      <section id="tab-liturgy" class="hidden space-y-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Liturgy &amp; Breaking Bread Music Selections</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Master hymnody, Mass ordinaries, and weekly liturgical music orders.</p>
+          </div>
+          <input id="music-search" type="search" placeholder="Filter by occasion, title, or BB #..." class="rounded-xl border border-slate-300 px-3.5 py-1.5 text-xs w-full sm:w-64" />
         </div>
-      </section>
-
-      <!-- Tab 3: Roster -->
-      <section id="tab-roster" class="tab-panel hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
-          <h2 class="text-lg font-extrabold text-slate-900 mb-3">Approved Music Ministry Roster</h2>
-          <table class="min-w-full text-left text-xs border-collapse">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider">
-                <th class="py-2 pr-4">Name</th>
-                <th class="py-2 pr-4">Role</th>
-                <th class="py-2 pr-4">Email</th>
-                <th class="py-2 pr-4">Phone</th>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
+                <th class="py-3 px-4 font-bold">Liturgy / Date</th>
+                <th class="py-3 px-4 font-bold">Part</th>
+                <th class="py-3 px-4 font-bold">Song Title</th>
+                <th class="py-3 px-4 font-bold">BB / Score #</th>
+                <th class="py-3 px-4 font-bold">Composer / Notes</th>
               </tr>
             </thead>
-            <tbody id="roster-tbody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="music-table-body" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- Tab 4: Activity Log -->
-      <section id="tab-activity" class="tab-panel hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div>
-              <h2 class="text-lg font-extrabold text-slate-900">Portal Activity Log</h2>
-              <p id="activity-log-summary" class="text-xs text-slate-500"></p>
-            </div>
-            <span class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">
-              Capped at 100 newest items in PortalState JSON to prevent 50,000-char cell truncation
-            </span>
+      <!-- TAB 3: MUSICIANS ROSTER (ADMIN ONLY) -->
+      <section id="tab-roster" class="hidden space-y-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Approved Music Ministry Roster</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Directory of cantors, organists, accompanists, choir members, and instrumentalists.</p>
           </div>
-          <div class="overflow-x-auto">
-            <table class="min-w-full text-left text-xs border-collapse">
-              <thead>
-                <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider">
-                  <th class="py-2 pr-4">Timestamp</th>
-                  <th class="py-2 pr-4">Musician</th>
-                  <th class="py-2 pr-4">Email</th>
-                  <th class="py-2 pr-4">Action</th>
-                  <th class="py-2">Details</th>
-                </tr>
-              </thead>
-              <tbody id="activity-log-tbody" class="divide-y divide-slate-100"></tbody>
-            </table>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="roster-search" type="search" placeholder="Search name, email, or role..." class="rounded-xl border border-slate-300 px-3.5 py-1.5 text-xs w-full sm:w-56" />
+            <button id="add-musician-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm cursor-pointer">
+              + Add Musician
+            </button>
           </div>
         </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
+                <th class="py-3 px-4 font-bold">Name</th>
+                <th class="py-3 px-4 font-bold">Role</th>
+                <th class="py-3 px-4 font-bold">Email</th>
+                <th class="py-3 px-4 font-bold">Phone</th>
+                <th class="py-3 px-4 font-bold">Permissions</th>
+                <th class="py-3 px-4 font-bold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="roster-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
       </section>
+
+      <!-- TAB 4: ACTIVITY LOG (ADMIN ONLY) -->
+      <section id="tab-logs" class="hidden space-y-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Portal Activity Log (Latest 100)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Full append-only history is stored in the SignUpLog tab of your Google Sheet.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
+                <th class="py-3 px-4 font-bold whitespace-nowrap">Timestamp</th>
+                <th class="py-3 px-4 font-bold">Actor</th>
+                <th class="py-3 px-4 font-bold">Action</th>
+                <th class="py-3 px-4 font-bold">Details</th>
+              </tr>
+            </thead>
+            <tbody id="logs-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
     </main>
   </div>
 
   <script>
-    // =========================================================================
-    // CONFIGURATION & SAFE STATE MANAGEMENT (50,000-CHAR CELL PROTECTION)
-    // =========================================================================
-    const MAX_PORTAL_STATE_LOG_ENTRIES = 100;
-    const STORAGE_KEY = 'st_stanislaus_portal_state_v2';
-    const ADMIN_EMAILS = ['michaelkphelps@mac.com', 'mkentphelps@gmail.com'];
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwE9N7N2MiBu-rAfVk13rqvwehbEOqVWa2ZMOms1s9uj7ZzYDJT6E2aCznLeSmPc1oe/exec";
+    const ADMIN_EMAIL = "michaelkphelps@mac.com";
+    const STORAGE_KEY = "st_stanislaus_portal_state_v2";
+    const DEFAULT_PASSWORD = "Ststan";
 
-    const DEFAULT_MUSICIANS = [
-      { name: 'Michael Phelps', role: 'Director of Music (Admin)', email: 'michaelkphelps@mac.com', phone: '(215) 855-3133', mustChangePassword: false },
-      { name: 'Anne Lewis', role: 'Cantor', email: 'alewis@st-stanislaus.org', phone: '215-555-0219', mustChangePassword: false },
-      { name: 'Fran Fiordimondo', role: 'Principal Organist', email: 'franfiordimondo@yahoo.com', phone: '215-555-0188', mustChangePassword: false },
-      { name: 'Mary Beth Butler', role: 'Accompanist / Pianist', email: 'mbbutler@st-stanislaus.org', phone: '215-555-0374', mustChangePassword: false },
-      { name: 'Katie Vaccarelli', role: 'Cantor', email: 'kvaccarelli@st-stanislaus.org', phone: '215-555-0452', mustChangePassword: false },
-      { name: 'Elaine Phillips', role: 'Organist / Pianist', email: 'ephillipsnyb@comcast.net', phone: '215-555-0190', mustChangePassword: false },
-      { name: 'Harry Herman', role: 'Cantor', email: 'skyhawk04@hotmail.com', phone: '215-555-0511', mustChangePassword: false },
-      { name: 'Mary Gaus', role: 'Cantor (Soprano)', email: 'tgmg8@yahoo.com', phone: '215-555-0144', mustChangePassword: false },
-      { name: 'Patricia Diehl', role: 'Choir Minister (Soprano)', email: 'patricia.diehl2008@comcast.net', phone: '215-555-0192', mustChangePassword: false },
-      { name: 'Ralph Kaye', role: 'Violinist', email: 'ralphkaye001@me.com', phone: '215-555-0177', mustChangePassword: false }
-    ];
+    const SEED_CREDENTIALS = {"michaelkphelps@mac.com": {"email": "michaelkphelps@mac.com", "password": "22Flos44", "mustChangePassword": false}, "lorio@ststanislaus.com": {"email": "lorio@ststanislaus.com", "password": "Ststan", "mustChangePassword": true}, "philr@ststanislaus.com": {"email": "philr@ststanislaus.com", "password": "Ststan", "mustChangePassword": true}, "franfiordimondo@yahoo.com": {"email": "franfiordimondo@yahoo.com", "password": "Music5678!", "mustChangePassword": false}, "ephilliipsnyb@comcast.net": {"email": "ephilliipsnyb@comcast.net", "password": "Ststan", "mustChangePassword": true}, "mbbutler@st-stanislaus.org": {"email": "mbbutler@st-stanislaus.org", "password": "Acrosonic23", "mustChangePassword": false}, "mthomas@st-stanislaus.org": {"email": "mthomas@st-stanislaus.org", "password": "Ststan", "mustChangePassword": true}, "alewis@st-stanislaus.org": {"email": "alewis@st-stanislaus.org", "password": "Ststan", "mustChangePassword": true}, "kvaccarelli@st-stanislaus.org": {"email": "kvaccarelli@st-stanislaus.org", "password": "Johanna123!", "mustChangePassword": false}, "dspotts@st-stanislaus.org": {"email": "dspotts@st-stanislaus.org", "password": "Ststan", "mustChangePassword": true}, "mhoffman@st-stanislaus.org": {"email": "mhoffman@st-stanislaus.org", "password": "Ststan", "mustChangePassword": true}, "hherman@st-stanislaus.org": {"email": "hherman@st-stanislaus.org", "password": "Ststan", "mustChangePassword": true}, "rkaye.violin@st-stanislaus.org": {"email": "rkaye.violin@st-stanislaus.org", "password": "Ststan", "mustChangePassword": true}, "cbunn.trumpet@st-stanislaus.org": {"email": "cbunn.trumpet@st-stanislaus.org", "password": "Ststan", "mustChangePassword": true}, "mgallagher@st-stanislaus.org": {"email": "mgallagher@st-stanislaus.org", "password": "Ststan", "mustChangePassword": true}, "tkowalski@st-stanislaus.org": {"email": "tkowalski@st-stanislaus.org", "password": "Ststan", "mustChangePassword": true}, "juanlansdale@aol.com": {"email": "juanlansdale@aol.com", "password": "Ststan", "mustChangePassword": true}, "rlastra@st-stanislaus.org": {"email": "rlastra@st-stanislaus.org", "password": "Ststan", "mustChangePassword": true}, "rbrennan@st-stanislaus.org": {"email": "rbrennan@st-stanislaus.org", "password": "Ststan", "mustChangePassword": true}, "ephillipsnyb@comcast.net": {"email": "ephillipsnyb@comcast.net", "password": "Music@StStan", "mustChangePassword": false}, "mbcb323@gmail.com": {"email": "mbcb323@gmail.com", "password": "Sazfeh-gecxaz-muxso8", "mustChangePassword": false}, "aml111@comcast.net": {"email": "aml111@comcast.net", "password": "L1llystsmusic", "mustChangePassword": false}, "kvaccarelli@materdeicatholic.com": {"email": "kvaccarelli@materdeicatholic.com", "password": "Johanna123!", "mustChangePassword": false}, "dianspot@gmail.com": {"email": "dianspot@gmail.com", "password": "contemporary", "mustChangePassword": false}, "mwhoffman30@gmail.com": {"email": "mwhoffman30@gmail.com", "password": "Myles#12", "mustChangePassword": false}, "skyhawk04@hotmail.com": {"email": "skyhawk04@hotmail.com", "password": "Sing26Song", "mustChangePassword": false}, "ralphkaye001@me.com": {"email": "ralphkaye001@me.com", "password": "Ststan", "mustChangePassword": true}, "christopherdavidbunn@gmail.com": {"email": "christopherdavidbunn@gmail.com", "password": "Ststan", "mustChangePassword": true}, "patricia.diehl2008@comcast.net": {"email": "patricia.diehl2008@comcast.net", "password": "Sunrise1", "mustChangePassword": false}, "york.rode5@gmail.com": {"email": "york.rode5@gmail.com", "password": "Liam2330", "mustChangePassword": false}, "seongangela@yahoo.com": {"email": "seongangela@yahoo.com", "password": "Ststan", "mustChangePassword": true}, "mckaemmer@gmail.com": {"email": "mckaemmer@gmail.com", "password": "Ststan", "mustChangePassword": true}, "ycindy001@yahoo.com": {"email": "ycindy001@yahoo.com", "password": "shi1245", "mustChangePassword": false}, "terrihesley@gmail.com": {"email": "terrihesley@gmail.com", "password": "Ststan", "mustChangePassword": true}, "tgmg8@yahoo.com": {"email": "tgmg8@yahoo.com", "password": "Nevada733!", "mustChangePassword": false}, "emr2229@msn.com": {"email": "emr2229@msn.com", "password": "Michael2289!", "mustChangePassword": false}, "syldonn22@gmail.com": {"email": "syldonn22@gmail.com", "password": "thRalI?v5z*mp", "mustChangePassword": false}, "anthonysandone2674@comcast.net": {"email": "anthonysandone2674@comcast.net", "password": "Ststan", "mustChangePassword": true}, "marbin8083@yahoo.com": {"email": "marbin8083@yahoo.com", "password": "NickBri#14", "mustChangePassword": false}, "anndespirito97@gmail.com": {"email": "anndespirito97@gmail.com", "password": "Ststan", "mustChangePassword": true}, "jdu001@yahoo.com": {"email": "jdu001@yahoo.com", "password": "Ststan", "mustChangePassword": true}, "esme152112@gmail.com": {"email": "esme152112@gmail.com", "password": "Ststan", "mustChangePassword": true}, "judysherman737@gmail.com": {"email": "judysherman737@gmail.com", "password": "Anderson1", "mustChangePassword": false}, "sfwynne@gmail.com": {"email": "sfwynne@gmail.com", "password": "Ststan", "mustChangePassword": true}, "nancyboak@gmail.com": {"email": "nancyboak@gmail.com", "password": "Ststan", "mustChangePassword": true}, "theresamiller88@comcast.net": {"email": "theresamiller88@comcast.net", "password": "Ststan", "mustChangePassword": true}, "kathleengroat1@gmail.com": {"email": "kathleengroat1@gmail.com", "password": "Ststan", "mustChangePassword": true}, "fr.brady@ststanislaus.com": {"email": "Fr.brady@ststanislaus.com", "password": "Ststan", "mustChangePassword": true}, "mailto:dianspot@gmail.com": {"email": "mailto:Dianspot@gmail.com", "password": "Ststan", "mustChangePassword": true}, "p": {"email": "P", "password": "Ststan", "mustChangePassword": true}, "trishc@ststanislaus.com": {"email": "trishc@ststanislaus.com", "password": "Spencer", "mustChangePassword": false}, "trishcunningham6@gmail.com": {"email": "Trishcunningham6@gmail.com", "password": "Ststan", "mustChangePassword": true}, "flinchbaughjames222@gmail.com": {"email": "flinchbaughjames222@gmail.com", "password": "tenor3", "mustChangePassword": false}};
+    const SEED_MUSICIANS = [{"name": "Michael Phelps", "role": "Director of Music / Sole Administrator", "permissions": "ALL Masses", "email": "michaelkphelps@mac.com", "phone": "(215) 855-3133", "voicePart": "Director / Admin", "approvalStatus": "Approved", "notes": "Sole Portal & Database Administrator"}, {"name": "Lori O'Donnell", "role": "Parish Staff / Website Admin", "permissions": "Parish Office", "email": "lorio@ststanislaus.com", "phone": "(215) 855-3133", "voicePart": "Staff", "approvalStatus": "Approved", "notes": "Parish Website & Communications Coordinator"}, {"name": "Phil Ricciardi", "role": "Parish Staff / Music Admin", "permissions": "Music Office", "email": "philr@ststanislaus.com", "phone": "(215) 855-3133", "voicePart": "Staff", "approvalStatus": "Approved", "notes": "Music Office & Breaking Bread Coordinator"}, {"name": "Fran Fiordimondo", "role": "Organist / Pianist", "permissions": "9:00am, special_liturgies, funerals", "email": "franfiordimondo@yahoo.com", "phone": "215-555-0188", "voicePart": "Organ / Piano", "approvalStatus": "Approved", "notes": "9:00 AM Choral Mass Organist & Special Liturgies"}, {"name": "Elaine Phillips", "role": "Organist / Pianist", "permissions": "4:30pm, 11:00am, 9:00am_sub, funerals", "email": "ephilliipsnyb@comcast.net", "phone": "215-555-0190", "voicePart": "Organ / Piano", "approvalStatus": "Approved", "notes": "4:30 PM & 11:00 AM Organist; 9:00 AM Sub"}, {"name": "Mark Thomas", "role": "Pianist / Keys (CMG)", "permissions": "11:00am Contemporary", "email": "mthomas@st-stanislaus.org", "phone": "215-555-0923", "voicePart": "Piano / Keys", "approvalStatus": "Approved", "notes": "Contemporary Music Group (CMG) Keys"}, {"name": "Katie Vaccarelli", "role": "Cantor", "permissions": "11:00am, 4:30pm", "email": "kvaccarelli@st-stanislaus.org", "phone": "215-555-0452", "voicePart": "Soprano", "approvalStatus": "Approved", "notes": "Cantor 11:00 AM & 4:30 PM Vigil"}, {"name": "Dianne Spotts", "role": "Ensemble Director / Cantor (CMG)", "email": "Dianspot@gmail.com", "phone": "215-555-0741", "permissions": "11:00am Contemporary", "voicePart": "Soprano", "approvalStatus": "Approved", "notes": "Contemporary Music Group Director & Lead Vocal"}, {"name": "Marie Hoffman", "role": "Cantor / Acoustic Guitar Duo", "permissions": "4:30pm Vigil", "email": "mhoffman@st-stanislaus.org", "phone": "215-555-0832", "voicePart": "Mezzo-Soprano", "approvalStatus": "Approved", "notes": "4:30 PM Vigil Cantor & Acoustic Guitar Duo"}, {"name": "Norm Berger", "role": "Cantor", "permissions": "9:00am", "email": "No Email", "phone": "215-555-0628", "voicePart": "Tenor", "approvalStatus": "Approved", "notes": "Cantor 9:00 AM Choral Mass (Phone Contact)"}, {"name": "Jim Flinchbaugh", "role": "Cantor", "permissions": "9:00am", "email": "No Email", "phone": "215-555-0143", "voicePart": "Baritone", "approvalStatus": "Approved", "notes": "Cantor 9:00 AM Solemn Choral Mass (Phone Contact)"}, {"name": "Ralph Kaye", "role": "Guest Instrumentalist (Violin)", "permissions": "Solemnities, 9:00am", "email": "rkaye.violin@st-stanislaus.org", "phone": "—", "voicePart": "Violin", "approvalStatus": "Approved", "notes": "Guest Violinist for Solemnities & 9:00 AM Mass"}, {"name": "Chris Bunn", "role": "Guest Instrumentalist (Trumpet)", "permissions": "Solemnities, Christ the King", "email": "cbunn.trumpet@st-stanislaus.org", "phone": "—", "voicePart": "Trumpet", "approvalStatus": "Approved", "notes": "Festival Brass Trumpet for Solemnities"}, {"name": "Margaret Gallagher", "role": "Choir Member", "permissions": "9:00am Choral", "email": "mgallagher@st-stanislaus.org", "phone": "215-555-0612", "voicePart": "Soprano", "approvalStatus": "Approved", "notes": "Parish Adult Choir — Soprano Section"}, {"name": "Teresa Kowalski", "role": "Choir Member", "permissions": "9:00am Choral", "email": "tkowalski@st-stanislaus.org", "phone": "215-555-0644", "voicePart": "Alto", "approvalStatus": "Approved", "notes": "Parish Adult Choir — Alto Section"}, {"name": "Juan Lastra", "role": "Choir Member", "permissions": "9:00am Choral", "email": "juanlansdale@aol.com", "phone": "215-555-0679", "voicePart": "Tenor", "approvalStatus": "Approved", "notes": "Parish Adult Choir — Tenor Section"}, {"name": "Ruth Lastra", "role": "Choir Member", "permissions": "9:00am Choral", "email": "rlastra@st-stanislaus.org", "phone": "215-555-0680", "voicePart": "Alto", "approvalStatus": "Approved", "notes": "Parish Adult Choir — Alto Section"}, {"name": "Robert Brennan", "role": "Choir Member", "permissions": "9:00am Choral", "email": "rbrennan@st-stanislaus.org", "phone": "215-555-0718", "voicePart": "Bass", "approvalStatus": "Approved", "notes": "Parish Adult Choir — Bass Section"}, {"name": "Elaine Phillips", "role": "Organist / Pianist", "permissions": "4:30pm, 11:00am, 9:00am_sub, funerals", "email": "ephillipsnyb@comcast.net", "phone": "215-555-0190", "voicePart": "Organ / Piano", "approvalStatus": "Approved", "notes": "4:30 PM & 11:00 AM Organist; 9:00 AM Sub"}, {"name": "Mary Beth Butler", "role": "Pianist / Accompanist", "permissions": "4:30pm, 11:00am", "email": "mbcb323@gmail.com", "phone": "215-555-0374", "voicePart": "Piano", "approvalStatus": "Approved", "notes": "4:30 PM Vigil & 11:00 AM Sanctuary Piano"}, {"name": "Anne Lewis", "role": "Cantor", "permissions": "4:30pm, 11:00am", "email": "aml111@comcast.net", "phone": "215-555-0219", "voicePart": "Soprano", "approvalStatus": "Approved", "notes": "Cantor 4:30 PM Vigil & 11:00 AM Mass"}, {"name": "Katie Vaccarelli", "role": "Cantor", "permissions": "11:00am, 4:30pm", "email": "kvaccarelli@materdeicatholic.com", "phone": "215-555-0452", "voicePart": "Soprano", "approvalStatus": "Approved", "notes": "Cantor 11:00 AM & 4:30 PM Vigil"}, {"name": "Dianne Spotts", "role": "Ensemble Director / Cantor (CMG)", "permissions": "11:00am Contemporary", "email": "dianspot@gmail.com", "phone": "215-555-0741", "voicePart": "Soprano", "approvalStatus": "Approved", "notes": "Contemporary Music Group Director & Lead Vocal"}, {"name": "Marie Hoffman", "role": "Cantor / Acoustic Guitar Duo", "permissions": "4:30pm Vigil", "email": "mwhoffman30@gmail.com", "phone": "215-555-0832", "voicePart": "Mezzo-Soprano", "approvalStatus": "Approved", "notes": "4:30 PM Vigil Cantor & Acoustic Guitar Duo"}, {"name": "Harry Herman", "role": "Cantor", "permissions": "9:00am, 11:00am", "email": "skyhawk04@hotmail.com", "phone": "215-555-0511", "voicePart": "Tenor/Baritone", "approvalStatus": "Approved", "notes": "Cantor 9:00 AM & 11:00 AM; Adult Choir"}, {"name": "Ralph Kaye", "role": "Guest Instrumentalist (Violin)", "permissions": "Solemnities, 9:00am", "email": "ralphkaye001@me.com", "phone": "—", "voicePart": "Violin", "approvalStatus": "Approved", "notes": "Guest Violinist for Solemnities & 9:00 AM Mass"}, {"name": "Chris Bunn", "role": "Guest Instrumentalist (Trumpet)", "permissions": "Solemnities, Christ the King", "email": "christopherdavidbunn@gmail.com", "phone": "—", "voicePart": "Trumpet", "approvalStatus": "Approved", "notes": "Festival Brass Trumpet for Solemnities"}, {"name": "Patricia Diehl", "role": "Choir Minister (Soprano)", "permissions": "9:00am", "email": "patricia.diehl2008@comcast.net", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "York Rode", "role": "Music Minister", "permissions": "all", "email": "york.rode5@gmail.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Angela Seong", "role": "Music Minister", "permissions": "all", "email": "seongangela@yahoo.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "M. Kaemmer", "role": "Music Minister", "permissions": "all", "email": "mckaemmer@gmail.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Cindy Y.", "role": "Music Minister", "permissions": "all", "email": "ycindy001@yahoo.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Terri Hesley", "role": "Music Minister", "permissions": "all", "email": "terrihesley@gmail.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Mary Gaus", "role": "Cantor (Soprano)", "permissions": "4:30pm, 11:00am", "email": "tgmg8@yahoo.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "E. M. R.", "role": "Music Minister", "permissions": "all", "email": "emr2229@msn.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Sylvia D.", "role": "Choir Minister", "permissions": "9:00am", "email": "syldonn22@gmail.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Anthony Sandone", "role": "Music Minister", "permissions": "all", "email": "anthonysandone2674@comcast.net", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Marbin", "role": "Music Minister", "permissions": "all", "email": "marbin8083@yahoo.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Ann Despirito", "role": "Music Minister", "permissions": "all", "email": "anndespirito97@gmail.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "J. Du", "role": "Music Minister", "permissions": "all", "email": "jdu001@yahoo.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Esme", "role": "Music Minister", "permissions": "all", "email": "esme152112@gmail.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Judy Sherman", "role": "Cantor / Contemporary / Funerals", "permissions": "all", "email": "judysherman737@gmail.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Sean Wynne", "role": "Cantor", "permissions": "4:30pm, 11:00am", "email": "sfwynne@gmail.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Nancy Boak", "role": "Music Minister", "permissions": "all", "email": "nancyboak@gmail.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Theresa Miller", "role": "Music Minister", "permissions": "all", "email": "theresamiller88@comcast.net", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Kathleen Groat", "role": "Music Minister", "permissions": "all", "email": "kathleengroat1@gmail.com", "phone": "—", "pref": "Email", "voice": "—", "notes": "St. Stanislaus Music Ministry"}, {"name": "Father Brady", "role": "Pastor / Parish Leadership", "permissions": "all", "email": "Fr.brady@ststanislaus.com", "phone": "(215) 855-3133", "pref": "Email", "voice": "—", "notes": "Parish Pastor — Read/View Access to Mass Schedule"}, {"name": "James Flinchbaugh", "role": "Cantor", "email": "flinchbaughjames222@gmail.com", "phone": "6107241807", "permissions": "All Masses", "voicePart": "Tenor", "approvalStatus": "Approved", "notes": ""}, {"name": "Trish Cunningham", "role": "Dir of Parish Services", "email": "trishc@ststanislaus.com", "phone": "2158967103", "permissions": "All Masses", "voicePart": "—", "approvalStatus": "Approved", "notes": ""}, {"name": "Trish", "role": "Director", "email": "Trishcunningham6@gmail.com", "phone": "—", "permissions": "All Masses", "voicePart": "—", "approvalStatus": "Approved", "notes": ""}];
+    const SEED_SCHEDULE = [{"id": 17, "date": "2026-12-06", "dateLabel": "Sun, Dec 6, 2026", "massTime": "11:00 AM Mass", "occasion": "Second Sunday of Advent", "cantor": "James Flinchbaugh", "cantorStatus": "Confirmed", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Cantor & Pipe Organ / Contemporary (No Gloria)", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 18, "date": "2026-12-06", "dateLabel": "Sun, Dec 6, 2026", "massTime": "9:00 AM Choral Mass", "occasion": "Second Sunday of Advent", "cantor": "Harry Herman", "cantorStatus": "Confirmed", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Parish Adult Choir (No Gloria)", "callTime": "8:00 AM", "attendance": [{"email": "patricia.diehl2008@comcast.net", "name": "Patricia Diehl", "role": "Choir Minister (Soprano)", "status": "Attending", "timestamp": "12/2/2026, 10:54:25 PM"}, {"email": "syldonn22@gmail.com", "name": "Sylvia D.", "role": "Choir Minister", "status": "Attending", "timestamp": "12/3/2026, 8:47:44 AM"}, {"email": "marbin8083@yahoo.com", "name": "Marbin", "role": "Music Minister", "status": "Attending", "timestamp": "12/3/2026, 3:31:30 PM"}], "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 19, "date": "2026-12-08", "dateLabel": "Tue, Dec 8, 2026", "massTime": "9:00 AM Holy Day Mass", "occasion": "Immaculate Conception of the Blessed Virgin Mary", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Cantor & Pipe Organ", "callTime": "8:15 AM", "attendance": [{"email": "marbin8083@yahoo.com", "name": "Marbin", "role": "Music Minister", "status": "Not Attending", "timestamp": "12/3/2026, 3:31:59 PM"}], "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 20, "date": "2026-12-12", "dateLabel": "Sat Dec 12, 2026", "massTime": "4:30 PM Vigil", "occasion": "Third Sunday of Advent (Gaudete Sunday)", "cantor": "OPEN — Sub Needed (Michael Phelps)", "cantorStatus": "Sub Needed", "organist": "Mary Beth Butler", "organistStatus": "Confirmed", "ensemble": "Cantor & Sanctuary Piano (No Gloria)", "callTime": "3:15 PM", "massPropers": "Heritage", "openingHymn": "O Come, O Come, Emmanuel", "responsorialPsalm": "My soul rejoices in my God", "alleluia": "The Spirit of the Lord", "offertoryHymn": "On Jordan's Bank the Baptist's Cry", "communionHymn": "Taste and See", "closingHymn": "O Come Divine Messiah", "pdfUrl": ""}, {"id": 21, "date": "2026-12-13", "dateLabel": "Sun, Dec 13, 2026", "massTime": "11:00 AM Mass", "occasion": "Third Sunday of Advent (Gaudete Sunday)", "cantor": "Contemporary Group", "cantorStatus": "Confirmed", "organist": "Contemporary Group", "organistStatus": "Confirmed", "ensemble": "Cantor & Pipe Organ / Contemporary (No Gloria)", "callTime": "10:15 AM", "attendance": [{"email": "syldonn22@gmail.com", "name": "Sylvia D.", "role": "Choir Minister", "status": "Not Attending", "timestamp": "12/3/2026, 8:48:46 AM"}, {"email": "marbin8083@yahoo.com", "name": "Marbin", "role": "Music Minister", "status": "Attending", "timestamp": "12/3/2026, 3:32:18 PM"}], "massPropers": "Heritage", "openingHymn": "O Come, O Come, Emmanuel", "responsorialPsalm": "My soul rejoices in my God", "alleluia": "The Spirit of the Lord", "offertoryHymn": "On Jordan's Bank the Baptist's Cry", "communionHymn": "Taste and See", "closingHymn": "O Come Divine Messiah", "pdfUrl": ""}, {"id": 22, "date": "2026-12-13", "dateLabel": "Sun Dec 13, 2026", "massTime": "9:00 AM Choral Mass", "occasion": "Third Sunday of Advent (Gaudete Sunday)", "cantor": "Harry Herman", "cantorStatus": "Confirmed", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Parish Adult Choir (No Gloria)", "callTime": "8:00 AM", "attendance": [{"email": "patricia.diehl2008@comcast.net", "name": "Patricia Diehl", "role": "Choir Minister (Soprano)", "status": "Attending", "timestamp": "12/2/2026, 10:55:34 PM"}, {"email": "emr2229@msn.com", "name": "E. M. R.", "role": "Music Minister", "status": "Attending", "timestamp": "12/4/2026, 4:12:09 PM"}], "massPropers": "Heritage", "openingHymn": "O Come, O Come, Emmanuel", "responsorialPsalm": "My soul rejoices in my God", "alleluia": "The Spirit of the Lord", "offertoryHymn": "On Jordan's Bank the Baptist's Cry", "communionHymn": "Taste and See", "closingHymn": "O Come Divine Messiah", "pdfUrl": ""}, {"id": 23, "date": "2026-12-19", "dateLabel": "Sat Dec 19, 2026", "massTime": "4:30 PM Vigil", "occasion": "Fourth Sunday of Advent", "cantor": "Katie Vaccarelli", "cantorStatus": "Confirmed", "organist": "Mary Beth Butler", "organistStatus": "Confirmed", "ensemble": "Cantor & Sanctuary Piano (No Gloria)", "callTime": "3:15 PM", "massPropers": "Heritage", "openingHymn": "O Come, O Come, Emmanuel", "responsorialPsalm": "Forever I Will Sing", "alleluia": "Behold I Am the Handmaid", "offertoryHymn": "People Look East", "communionHymn": "Lo, How a Rose E'er Blooming", "closingHymn": "Come, Thou Long-Expected Jesus", "pdfUrl": ""}, {"id": 24, "date": "2026-12-20", "dateLabel": "Sun Dec 20, 2026", "massTime": "11:00 AM Mass", "occasion": "Fourth Sunday of Advent", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "Elaine Phillips", "organistStatus": "Confirmed", "ensemble": "Cantor & Pipe Organ / Contemporary (No Gloria)", "callTime": "10:15 AM", "massPropers": "Heritage", "openingHymn": "O Come, O Come, Emmanuel", "responsorialPsalm": "Forever I Will Sing", "alleluia": "Behold I Am the Handmaid", "offertoryHymn": "People Look East", "communionHymn": "Lo, How a Rose E'er Blooming", "closingHymn": "Come, Thou Long-Expected Jesus", "pdfUrl": ""}, {"id": 25, "date": "2026-12-20", "dateLabel": "Sun Dec 20, 2026", "massTime": "9:00 AM Choral Mass", "occasion": "Fourth Sunday of Advent", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Parish Adult Choir (No Gloria)", "callTime": "8:00 AM", "attendance": [{"email": "patricia.diehl2008@comcast.net", "name": "Patricia Diehl", "role": "Choir Minister (Soprano)", "status": "Attending", "timestamp": "12/2/2026, 10:56:31 PM"}, {"email": "marbin8083@yahoo.com", "name": "Marbin", "role": "Music Minister", "status": "Attending", "timestamp": "12/3/2026, 3:33:25 PM"}, {"email": "emr2229@msn.com", "name": "E. M. R.", "role": "Music Minister", "status": "Attending", "timestamp": "12/4/2026, 10:19:42 PM"}], "massPropers": "Heritage", "openingHymn": "O Come, O Come, Emmanuel", "responsorialPsalm": "Forever I Will Sing", "alleluia": "Behold I Am the Handmaid", "offertoryHymn": "People Look East", "communionHymn": "Lo, How a Rose E'er Blooming", "closingHymn": "Come, Thou Long-Expected Jesus", "pdfUrl": ""}, {"id": 26, "date": "2026-12-24", "dateLabel": "Thu Dec 24, 2026", "massTime": "10:00 PM Solemn Mass", "occasion": "The Nativity of the Lord (Christmas Eve)", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Parish Adult Choir & Brass/Strings", "callTime": "9:00 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 27, "date": "2026-12-24", "dateLabel": "Thu Dec 24, 2026", "massTime": "4:30 PM Vigil Mass", "occasion": "The Nativity of the Lord (Christmas Eve)", "cantor": "Anne Lewis", "cantorStatus": "Confirmed", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Family Choir & Organ/Piano", "callTime": "3:45 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 28, "date": "2026-12-25", "dateLabel": "Fri Dec 25, 2026", "massTime": "11:00 AM Christmas Mass", "occasion": "The Nativity of the Lord (Christmas Day)", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "Elaine Phillips", "organistStatus": "Confirmed", "ensemble": "Cantor & Pipe Organ", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 29, "date": "2026-12-25", "dateLabel": "Fri Dec 25, 2026", "massTime": "9:00 AM Solemn Mass", "occasion": "The Nativity of the Lord (Christmas Day)", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Parish Adult Choir", "callTime": "8:15 AM", "attendance": [{"email": "marbin8083@yahoo.com", "name": "Marbin", "role": "Music Minister", "status": "Attending", "timestamp": "12/3/2026, 3:33:50 PM"}], "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 30, "date": "2026-12-26", "dateLabel": "Sat Dec 26, 2026", "massTime": "4:30 PM Vigil", "occasion": "The Holy Family of Jesus, Mary and Joseph", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Sanctuary Piano", "callTime": "3:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 31, "date": "2026-12-27", "dateLabel": "Sun, Dec 27, 2026", "massTime": "11:00 AM Mass", "occasion": "The Holy Family of Jesus, Mary and Joseph", "cantor": "Contemporary Group", "cantorStatus": "Confirmed", "organist": "Contemporary Group", "organistStatus": "Confirmed", "ensemble": "Cantor & Pipe Organ / Contemporary", "callTime": "10:15 AM", "attendance": [{"email": "marbin8083@yahoo.com", "name": "Marbin", "role": "Music Minister", "status": "Attending", "timestamp": "12/3/2026, 3:34:26 PM"}], "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 32, "date": "2026-12-27", "dateLabel": "Sun Dec 27, 2026", "massTime": "9:00 AM Choral Mass", "occasion": "The Holy Family of Jesus, Mary and Joseph", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Parish Adult Choir", "callTime": "8:00 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 33, "date": "2027-01-01", "dateLabel": "Fri Jan 1, 2027", "massTime": "9:00 AM Solemnity Mass", "occasion": "Solemnity of Mary, the Holy Mother of God", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Pipe Organ", "callTime": "8:15 AM", "attendance": [{"email": "marbin8083@yahoo.com", "name": "Marbin", "role": "Music Minister", "status": "Attending", "timestamp": "12/3/2026, 3:34:55 PM"}], "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 34, "date": "2027-01-02", "dateLabel": "Sat Jan 2, 2027", "massTime": "4:30 PM Vigil", "occasion": "The Epiphany of the Lord", "cantor": "Marie Hoffman", "cantorStatus": "Confirmed", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Sanctuary Piano", "callTime": "3:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 35, "date": "2027-01-03", "dateLabel": "Sun Jan 3, 2027", "massTime": "11:00 AM Mass", "occasion": "The Epiphany of the Lord", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Pipe Organ / Contemporary", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 36, "date": "2027-01-03", "dateLabel": "Sun Jan 3, 2027", "massTime": "9:00 AM Choral Mass", "occasion": "The Epiphany of the Lord", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Parish Adult Choir", "callTime": "8:00 AM", "attendance": [{"email": "marbin8083@yahoo.com", "name": "Marbin", "role": "Music Minister", "status": "Attending", "timestamp": "12/3/2026, 3:35:08 PM"}], "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 37, "date": "2027-01-09", "dateLabel": "Sat Jan 9, 2027", "massTime": "4:30 PM Vigil", "occasion": "The Baptism of the Lord", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Sanctuary Piano", "callTime": "3:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 38, "date": "2027-01-10", "dateLabel": "Sun, Jan 10, 2027", "massTime": "11:00 AM Mass", "occasion": "The Baptism of the Lord", "cantor": "Contemporary Group", "cantorStatus": "Confirmed", "organist": "Contemporary Group", "organistStatus": "Confirmed", "ensemble": "Cantor & Pipe Organ / Contemporary", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 39, "date": "2027-01-10", "dateLabel": "Sun Jan 10, 2027", "massTime": "9:00 AM Choral Mass", "occasion": "The Baptism of the Lord", "cantor": "Harry Herman", "cantorStatus": "Confirmed", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Parish Adult Choir", "callTime": "8:00 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 40, "date": "2027-01-16", "dateLabel": "Sat Jan 16, 2027", "massTime": "4:30 PM Vigil", "occasion": "Second Sunday in Ordinary Time", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Sanctuary Piano", "callTime": "3:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 41, "date": "2027-01-17", "dateLabel": "Sun Jan 17, 2027", "massTime": "11:00 AM Mass", "occasion": "Second Sunday in Ordinary Time", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Pipe Organ / Contemporary", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 42, "date": "2027-01-17", "dateLabel": "Sun Jan 17, 2027", "massTime": "9:00 AM Choral Mass", "occasion": "Second Sunday in Ordinary Time", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Parish Adult Choir", "callTime": "8:00 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 43, "date": "2027-01-23", "dateLabel": "Sat Jan 23, 2027", "massTime": "4:30 PM Vigil", "occasion": "Third Sunday in Ordinary Time", "cantor": "Harry Herman", "cantorStatus": "Confirmed", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Sanctuary Piano", "callTime": "3:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 44, "date": "2027-01-24", "dateLabel": "Sun, Jan 24, 2027", "massTime": "11:00 AM Mass", "occasion": "Third Sunday in Ordinary Time", "cantor": "Contemporary Group", "cantorStatus": "Confirmed", "organist": "Contemporary Group", "organistStatus": "Confirmed", "ensemble": "Cantor & Pipe Organ / Contemporary", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 45, "date": "2027-01-24", "dateLabel": "Sun Jan 24, 2027", "massTime": "9:00 AM Choral Mass", "occasion": "Third Sunday in Ordinary Time", "cantor": "Harry Herman", "cantorStatus": "Confirmed", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Parish Adult Choir", "callTime": "8:00 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 46, "date": "2027-01-30", "dateLabel": "Sat Jan 30, 2027", "massTime": "4:30 PM Vigil", "occasion": "Fourth Sunday in Ordinary Time", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Sanctuary Piano", "callTime": "3:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 47, "date": "2027-01-31", "dateLabel": "Sun Jan 31, 2027", "massTime": "11:00 AM Mass", "occasion": "Fourth Sunday in Ordinary Time", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Pipe Organ / Contemporary", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 48, "date": "2027-01-31", "dateLabel": "Sun Jan 31, 2027", "massTime": "9:00 AM Choral Mass", "occasion": "Fourth Sunday in Ordinary Time", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Parish Adult Choir", "callTime": "8:00 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 49, "date": "2027-02-06", "dateLabel": "Sat Feb 6, 2027", "massTime": "4:30 PM Vigil", "occasion": "Fifth Sunday in Ordinary Time", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Sanctuary Piano", "callTime": "3:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 50, "date": "2027-02-07", "dateLabel": "Sun Feb 7, 2027", "massTime": "11:00 AM Mass", "occasion": "Fifth Sunday in Ordinary Time", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Pipe Organ / Contemporary", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 51, "date": "2027-02-07", "dateLabel": "Sun Feb 7, 2027", "massTime": "9:00 AM Choral Mass", "occasion": "Fifth Sunday in Ordinary Time", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Parish Adult Choir", "callTime": "8:00 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 52, "date": "2027-02-13", "dateLabel": "Sat Feb 13, 2027", "massTime": "4:30 PM Vigil", "occasion": "Sixth Sunday in Ordinary Time", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Sanctuary Piano", "callTime": "3:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 53, "date": "2027-02-14", "dateLabel": "Sun Feb 14, 2027", "massTime": "11:00 AM Mass", "occasion": "Sixth Sunday in Ordinary Time", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Pipe Organ / Contemporary", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 54, "date": "2027-02-14", "dateLabel": "Sun Feb 14, 2027", "massTime": "9:00 AM Choral Mass", "occasion": "Sixth Sunday in Ordinary Time", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Parish Adult Choir", "callTime": "8:00 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 55, "date": "2027-02-17", "dateLabel": "Wed Feb 17, 2027", "massTime": "7:00 PM Evening Mass", "occasion": "Ash Wednesday", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Parish Adult Choir (No Gloria during Lent)", "callTime": "6:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 56, "date": "2027-02-20", "dateLabel": "Sat Feb 20, 2027", "massTime": "4:30 PM Vigil", "occasion": "First Sunday of Lent", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Sanctuary Piano (No Gloria)", "callTime": "3:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 57, "date": "2027-02-21", "dateLabel": "Sun Feb 21, 2027", "massTime": "11:00 AM Mass", "occasion": "First Sunday of Lent", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Pipe Organ / Contemporary (No Gloria)", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 58, "date": "2027-02-21", "dateLabel": "Sun Feb 21, 2027", "massTime": "9:00 AM Choral Mass", "occasion": "First Sunday of Lent", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Parish Adult Choir (No Gloria)", "callTime": "8:00 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 59, "date": "2027-02-27", "dateLabel": "Sat Feb 27, 2027", "massTime": "4:30 PM Vigil", "occasion": "Second Sunday of Lent", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Sanctuary Piano (No Gloria)", "callTime": "3:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 60, "date": "2027-02-28", "dateLabel": "Sun Feb 28, 2027", "massTime": "11:00 AM Mass", "occasion": "Second Sunday of Lent", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Pipe Organ / Contemporary (No Gloria)", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 61, "date": "2027-02-28", "dateLabel": "Sun Feb 28, 2027", "massTime": "9:00 AM Choral Mass", "occasion": "Second Sunday of Lent", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Parish Adult Choir (No Gloria)", "callTime": "8:00 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 62, "date": "2027-03-06", "dateLabel": "Sat Mar 6, 2027", "massTime": "4:30 PM Vigil", "occasion": "Third Sunday of Lent", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Sanctuary Piano (No Gloria)", "callTime": "3:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 63, "date": "2027-03-07", "dateLabel": "Sun Mar 7, 2027", "massTime": "11:00 AM Mass", "occasion": "Third Sunday of Lent", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Pipe Organ / Contemporary (No Gloria)", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 64, "date": "2027-03-07", "dateLabel": "Sun Mar 7, 2027", "massTime": "9:00 AM Choral Mass", "occasion": "Third Sunday of Lent", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Parish Adult Choir (No Gloria)", "callTime": "8:00 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 65, "date": "2027-03-13", "dateLabel": "Sat Mar 13, 2027", "massTime": "4:30 PM Vigil", "occasion": "Fourth Sunday of Lent (Laetare Sunday)", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Sanctuary Piano (No Gloria)", "callTime": "3:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 66, "date": "2027-03-14", "dateLabel": "Sun Mar 14, 2027", "massTime": "11:00 AM Mass", "occasion": "Fourth Sunday of Lent (Laetare Sunday)", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Pipe Organ / Contemporary (No Gloria)", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 67, "date": "2027-03-14", "dateLabel": "Sun Mar 14, 2027", "massTime": "9:00 AM Choral Mass", "occasion": "Fourth Sunday of Lent (Laetare Sunday)", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Parish Adult Choir (No Gloria)", "callTime": "8:00 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 68, "date": "2027-03-20", "dateLabel": "Sat Mar 20, 2027", "massTime": "4:30 PM Vigil", "occasion": "Palm Sunday of the Passion of the Lord", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Sanctuary Piano (No Gloria)", "callTime": "3:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 69, "date": "2027-03-21", "dateLabel": "Sun Mar 21, 2027", "massTime": "11:00 AM Mass", "occasion": "Palm Sunday of the Passion of the Lord", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Pipe Organ / Contemporary (No Gloria)", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 70, "date": "2027-03-21", "dateLabel": "Sun Mar 21, 2027", "massTime": "9:00 AM Choral Mass", "occasion": "Palm Sunday of the Passion of the Lord", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Parish Adult Choir (No Gloria)", "callTime": "8:00 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 71, "date": "2027-03-25", "dateLabel": "Thu Mar 25, 2027", "massTime": "7:00 PM Mass of the Lord's Supper", "occasion": "Holy Thursday", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Parish Adult Choir", "callTime": "6:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 72, "date": "2027-03-26", "dateLabel": "Fri Mar 26, 2027", "massTime": "3:00 PM Celebration of the Passion", "occasion": "Good Friday", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Parish Adult Choir (A Cappella / Chant)", "callTime": "2:15 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 73, "date": "2027-03-27", "dateLabel": "Sat Mar 27, 2027", "massTime": "8:00 PM The Easter Vigil", "occasion": "Holy Saturday — Easter Vigil", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "Fran Fiordimondo", "organistStatus": "Confirmed", "ensemble": "Parish Adult Choir & Brass", "callTime": "7:00 PM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 74, "date": "2027-03-28", "dateLabel": "Sun Mar 28, 2027", "massTime": "11:00 AM Easter Mass", "occasion": "Easter Sunday — The Resurrection of the Lord", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Cantor & Pipe Organ / Contemporary", "callTime": "10:15 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}, {"id": 75, "date": "2027-03-28", "dateLabel": "Sun Mar 28, 2027", "massTime": "9:00 AM Solemn Easter Mass", "occasion": "Easter Sunday — The Resurrection of the Lord", "cantor": "OPEN (Self-Schedule)", "cantorStatus": "Open", "organist": "OPEN (Self-Schedule)", "organistStatus": "Open", "ensemble": "Parish Adult Choir & Brass", "callTime": "8:00 AM", "massPropers": "", "openingHymn": "", "responsorialPsalm": "", "alleluia": "", "offertoryHymn": "", "communionHymn": "", "closingHymn": "", "pdfUrl": ""}];
+    const SEED_MUSIC = [{"liturgy": "Mass Ordinary — Mass of Christ the Savior", "part": "Gloria", "title": "Mass of Christ the Savior: Glory to God", "bb": "BB #915", "acc": "OCP Accompaniment Ed.", "composer": "Dan Schutte", "notes": "Cantor leads refrain, assembly echoes; Vigil & Contemporary"}, {"liturgy": "Mass Ordinary — Mass of Christ the Savior", "part": "Gospel Acclamation", "title": "Mass of Christ the Savior: Alleluia", "bb": "BB #916", "acc": "OCP Accompaniment Ed.", "composer": "Dan Schutte", "notes": "Rhythmic piano or acoustic guitar accompaniment"}, {"liturgy": "Mass Ordinary — Mass of Christ the Savior", "part": "Sanctus", "title": "Mass of Christ the Savior: Holy", "bb": "BB #918", "acc": "OCP Accompaniment Ed.", "composer": "Dan Schutte", "notes": "Standard piano or driving acoustic guitar/CMG pulse"}, {"liturgy": "Mass Ordinary — Mass of Christ the Savior", "part": "Memorial Acclamation", "title": "Mass of Christ the Savior: We Proclaim / When We Eat", "bb": "BB #919 / #920", "acc": "OCP Accompaniment Ed.", "composer": "Dan Schutte", "notes": "Flowing piano arpeggio or vocal harmony blend"}, {"liturgy": "Mass Ordinary — Mass of Christ the Savior", "part": "Great Amen", "title": "Mass of Christ the Savior: Amen", "bb": "BB #922", "acc": "OCP Accompaniment Ed.", "composer": "Dan Schutte", "notes": "Rhythmic and assertive final cadence"}, {"liturgy": "Mass Ordinary — Mass of Christ the Savior", "part": "Agnus Dei", "title": "Mass of Christ the Savior: Lamb of God", "bb": "BB #923", "acc": "OCP Accompaniment Ed.", "composer": "Dan Schutte", "notes": "Gentle piano underlay or fingerpicked acoustic guitar"}, {"liturgy": "Mass Ordinary — Heritage Mass", "part": "Gloria", "title": "Heritage Mass: Glory to God", "bb": "BB #890", "acc": "Heritage Mass Organ Acc.", "composer": "Owen Alstott", "notes": "9:00 AM & 11:00 AM Solemnities and Choral Masses; violin obbligato"}, {"liturgy": "Mass Ordinary — Heritage Mass", "part": "Sanctus", "title": "Heritage Mass: Holy, Holy, Holy", "bb": "BB #891", "acc": "Heritage Mass Organ Acc.", "composer": "Owen Alstott", "notes": "Traditional bells; full organ & choral accompaniment"}, {"liturgy": "Mass Ordinary — Heritage Mass", "part": "Memorial Acclamation", "title": "Heritage Mass: We Proclaim / Save Us, Savior", "bb": "BB #892 / #893", "acc": "Heritage Mass Organ Acc.", "composer": "Owen Alstott", "notes": "Steady tempo; brass accent on Christ the King"}, {"liturgy": "Mass Ordinary — Heritage Mass", "part": "Great Amen", "title": "Heritage Mass: Amen", "bb": "BB #894", "acc": "Heritage Mass Organ Acc.", "composer": "Owen Alstott", "notes": "Resounding choral triad with full organ principal chorus"}, {"liturgy": "Mass Ordinary — Heritage Mass", "part": "Agnus Dei", "title": "Heritage Mass: Lamb of God", "bb": "BB #895", "acc": "Heritage Mass Organ Acc.", "composer": "Owen Alstott", "notes": "Unison chant style or soft violin counterpoint"}, {"liturgy": "All Saints (Oct 31 / Nov 1)", "part": "Prelude", "title": "Placare Christe Servulis / Toccata in Seven", "bb": "Sheet Music", "acc": "Organ / Violin", "composer": "Marcel Dupré / John Rutter", "notes": "9:00 AM Dupré (Organ + Violin); 11:00 AM Rutter"}, {"liturgy": "All Saints (Oct 31 / Nov 1)", "part": "Gathering / Sending Forth", "title": "For All the Saints", "bb": "BB #709", "acc": "BB Acc / SINE NOMINE", "composer": "R. Vaughan Williams", "notes": "All stanzas; brass/organ fanfare; violin descant v. 5–6"}, {"liturgy": "All Saints (Oct 31 / Nov 1)", "part": "Gathering Hymn", "title": "By All Your Saints Still Striving", "bb": "BB #710", "acc": "BB Acc / ST. THEODULPH", "composer": "M. Teschner", "notes": "4:30 PM Vigil: Verses 1, 2 [All Saints insert], 3"}, {"liturgy": "All Saints (Oct 31 / Nov 1)", "part": "Gathering / Offertory", "title": "Sing with All the Saints in Glory", "bb": "BB #611", "acc": "BB Acc / HYMN TO JOY", "composer": "L. van Beethoven", "notes": "Adult Choir arr. with violin descant on v. 4"}, {"liturgy": "All Saints (Oct 31 / Nov 1)", "part": "Responsorial Psalm", "title": "Psalm 24: Lord, This Is the People", "bb": "Respond & Acclaim", "acc": "OCP Digital Portal", "composer": "Owen Alstott", "notes": "Refrain: Lord, this is the people that longs to see your face."}, {"liturgy": "All Saints (Oct 31 / Nov 1)", "part": "Offertory Hymn", "title": "Blest Are They", "bb": "BB #638", "acc": "BB Acc (Haas)", "composer": "David Haas", "notes": "4:30 PM Vigil: Cantor vs. 1–2 solo; assembly on refrain"}, {"liturgy": "All Saints (Oct 31 / Nov 1)", "part": "Offertory / Communion", "title": "Litany of the Saints", "bb": "BB #714", "acc": "BB Acc (Becker)", "composer": "Traditional Chant / Becker", "notes": "Cantor/choir alternating; congregation joins refrain"}, {"liturgy": "All Saints (Oct 31 / Nov 1)", "part": "Communion Procession", "title": "I Want to Walk as a Child of the Light", "bb": "BB #602", "acc": "BB Acc / HOUSTON", "composer": "Kathleen Thomerson", "notes": "4:30 PM Vigil: 4-part piano accompaniment; cantor leads"}, {"liturgy": "All Saints (Oct 31 / Nov 1)", "part": "Communion Procession", "title": "Behold the Lamb", "bb": "BB #339", "acc": "BB Acc (Willett)", "composer": "Martin Willett", "notes": "11:00 AM Mass: Verses 1–4; cantor leads refrain"}, {"liturgy": "All Saints (Oct 31 / Nov 1)", "part": "Meditation Anthem", "title": "O Quam Gloriosum / Pie Jesu (Requiem)", "bb": "Choral / Sheet", "acc": "Loft Choir / Organ", "composer": "T. L. de Victoria / Gabriel Fauré", "notes": "9:00 AM Victoria a cappella; 11:00 AM Fauré Cantor solo"}, {"liturgy": "All Saints (Oct 31 / Nov 1)", "part": "Sending Forth", "title": "Ye Watchers and Ye Holy Ones", "bb": "BB #720", "acc": "BB Acc / LASST UNS ERFREUEN", "composer": "Geistliche Kirchengesänge", "notes": "9:00 AM Choral Mass: Full organ plenum; violin descant final verse"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Gathering Hymn", "title": "All Are Welcome", "bb": "BB #415", "acc": "BB Acc / TWO OAKS", "composer": "Marty Haugen", "notes": "4:30 PM Vigil Guitar Duo: Verses 1, 2, 4 strummed"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Offertory Hymn", "title": "Whatsoever You Do", "bb": "BB #625", "acc": "BB Acc (Jabusch)", "composer": "Willard F. Jabusch", "notes": "4:30 PM Vigil: Two-part vocal harmony on verses"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Communion Procession", "title": "The Cry of the Poor", "bb": "BB #620", "acc": "BB Acc (Foley)", "composer": "John Foley, S.J.", "notes": "4:30 PM Vigil: Marie Hoffman solo verse; assembly refrain"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Meditation Anthem", "title": "These Alone Are Enough", "bb": "BB #397", "acc": "BB Acc (Schutte)", "composer": "Dan Schutte", "notes": "4:30 PM Vigil: Gentle acoustic duo reflection"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Sending Forth", "title": "City of God", "bb": "BB #388", "acc": "BB Acc (Schutte)", "composer": "Dan Schutte", "notes": "4:30 PM Vigil: Bright, energetic outro; Capo 2"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Gathering Hymn", "title": "O God, Our Help in Ages Past", "bb": "BB #443", "acc": "BB Acc / ST. ANNE", "composer": "William Croft", "notes": "9:00 AM Choral Mass: All stanzas; SATB harmony v. 3 & 5"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Offertory Hymn", "title": "Lord of All Hopefulness", "bb": "BB #404", "acc": "BB Acc / SLANE", "composer": "Trad. Irish / arr. Hal Hopson", "notes": "9:00 AM Choral Mass: Choir arr. Hal Hopson; a cappella v. 3"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Communion Procession", "title": "As Grains of Wheat", "bb": "BB #336", "acc": "BB Acc (Rosania)", "composer": "Laurence Rosania", "notes": "9:00 AM Choral Mass: Cantor leads; choir 4-part refrain"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Meditation Anthem", "title": "Verleih uns Frieden", "bb": "Choral Octavo", "acc": "Choir & Organ", "composer": "Felix Mendelssohn", "notes": "9:00 AM Choral Mass: Adult Choir with Fran Fiordimondo"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Sending Forth", "title": "God, Whose Giving Knows No Ending", "bb": "BB #633", "acc": "BB Acc / RUSTINGTON", "composer": "C. Hubert Parry", "notes": "9:00 AM Choral Mass: Full organ; choir unison v. 1 & 3, harmony v. 2"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Gathering Hymn", "title": "Rain Down", "bb": "BB #608", "acc": "BB Acc (Cortez)", "composer": "Jaime Cortez", "notes": "11:00 AM Piano Mass: Piano intro; cantor cues congregation"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Offertory Hymn", "title": "We Walk by Faith", "bb": "BB #505", "acc": "BB Acc / SHANTI", "composer": "Marty Haugen", "notes": "11:00 AM Piano Mass: Verses 1–4; flowing eighth notes"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Communion Procession", "title": "Taste and See", "bb": "BB #344", "acc": "BB Acc (Hurd)", "composer": "Bob Hurd", "notes": "11:00 AM Piano Mass: Cantor leads; assembly on refrain"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Meditation Anthem", "title": "Center of My Life", "bb": "BB #498", "acc": "BB Acc (Inwood)", "composer": "Paul Inwood", "notes": "11:00 AM Piano Mass: Cantor solo reflective meditation"}, {"liturgy": "32nd Sunday in Ordinary Time (Nov 7–8)", "part": "Sending Forth", "title": "Let There Be Peace on Earth", "bb": "BB #531", "acc": "BB Acc (Miller/Jackson)", "composer": "Sy Miller & Jill Jackson", "notes": "11:00 AM Piano Mass: Sung in unison; brisk closing tempo"}, {"liturgy": "33rd Sunday in Ordinary Time (Nov 15)", "part": "Prelude", "title": "10,000 Reasons (Bless the Lord)", "bb": "Sheet Music", "acc": "CMG Band", "composer": "Matt Redman / Jonas Myrin", "notes": "11:00 AM CMG Ensemble band prelude with keys, bass & cajon"}, {"liturgy": "33rd Sunday in Ordinary Time (Nov 15)", "part": "Gathering Hymn", "title": "Soon and Very Soon", "bb": "BB #576", "acc": "BB Acc (Crouch)", "composer": "Andraé Crouch", "notes": "11:00 AM CMG Mass: Full ensemble rhythm; verses 1–3"}, {"liturgy": "33rd Sunday in Ordinary Time (Nov 15)", "part": "Offertory Hymn", "title": "Eye Has Not Seen", "bb": "BB #462", "acc": "BB Acc (Haugen)", "composer": "Marty Haugen", "notes": "11:00 AM CMG Mass: Verses 1, 2, 4; vocal harmonies on refrain"}, {"liturgy": "33rd Sunday in Ordinary Time (Nov 15)", "part": "Communion Procession", "title": "Miracle of Grace", "bb": "BB #352", "acc": "BB Acc (Stephan)", "composer": "Curtis Stephan", "notes": "11:00 AM CMG Mass: Acoustic band lead; Dianne Spotts lead vocal"}, {"liturgy": "33rd Sunday in Ordinary Time (Nov 15)", "part": "Meditation Anthem", "title": "Oceans (Where Feet May Fail)", "bb": "Sheet Music", "acc": "CMG Vocal Trio", "composer": "Matt Crocker / Joel Houston", "notes": "11:00 AM CMG Vocal Trio with piano and bass"}, {"liturgy": "33rd Sunday in Ordinary Time (Nov 15)", "part": "Sending Forth", "title": "Sing a New Church", "bb": "BB #416", "acc": "BB Acc / NETTLETON", "composer": "Delores Dufner, OSB", "notes": "11:00 AM CMG Mass: Verses 1, 3, 5; upbeat gospel-contemporary feel"}, {"liturgy": "Solemnity of Christ the King (Nov 22)", "part": "Prelude", "title": "Rondeau (Masterpiece Theatre Fanfare)", "bb": "Sheet Music", "acc": "Trumpet & Organ", "composer": "J. J. Mouret", "notes": "9:00 AM Festival Mass: Chris Bunn (Trumpet) & Elaine Phillips (Organ)"}, {"liturgy": "Solemnity of Christ the King (Nov 22)", "part": "Gathering Hymn", "title": "Crown Him with Many Crowns", "bb": "BB #733", "acc": "BB Acc / DIADEMATA", "composer": "George J. Elvey", "notes": "9:00 AM Festival Mass: Full brass/violin; st. 1–4; choir descant st. 4"}, {"liturgy": "Solemnity of Christ the King (Nov 22)", "part": "Offertory Hymn", "title": "The King of Love My Shepherd Is", "bb": "BB #466", "acc": "BB Acc / ST. COLUMBA", "composer": "Trad. Irish / arr. Dan Forrest", "notes": "9:00 AM Festival Mass: Choir arr. Dan Forrest; Ralph Kaye violin solo"}, {"liturgy": "Solemnity of Christ the King (Nov 22)", "part": "Communion Procession", "title": "Worthy Is the Lamb", "bb": "BB #579", "acc": "BB Acc (Manalo)", "composer": "Ricky Manalo, CSP", "notes": "9:00 AM Festival Mass: Cantor leads; trumpet/violin interplay"}, {"liturgy": "Solemnity of Christ the King (Nov 22)", "part": "Meditation Anthem", "title": "Hallelujah Chorus (from Messiah)", "bb": "Choral Octavo", "acc": "Choir, Brass, Strings, Organ", "composer": "G. F. Handel", "notes": "9:00 AM Festival Mass: Full ensemble with organ plenum"}, {"liturgy": "Solemnity of Christ the King (Nov 22)", "part": "Sending Forth", "title": "To Jesus Christ, Our Sovereign King", "bb": "BB #736", "acc": "BB Acc / ICH GLAUB AN GOTT", "composer": "Mainz Gesangbuch", "notes": "9:00 AM Festival Mass: All verses; st. 3 trumpet descant; organ plenum"}, {"liturgy": "Solemnity of Christ the King (Nov 22)", "part": "Postlude", "title": "Toccata in F Major (Symphony No. 5)", "bb": "Sheet Music", "acc": "Organ & Trumpet", "composer": "C. M. Widor", "notes": "9:00 AM Festival Mass: Elaine Phillips organ solo with trumpet fanfare tags"}, {"liturgy": "First Sunday of Advent (Nov 29)", "part": "Prelude / Wreath Lighting", "title": "Veni, Veni Emmanuel & Advent Wreath Chant", "bb": "Sheet Music", "acc": "Organ / Chant", "composer": "Flor Peeters / Traditional", "notes": "9:00 AM Advent Liturgy: Quiet contemplative foundations; 1st violet candle"}, {"liturgy": "First Sunday of Advent (Nov 29)", "part": "Gathering Hymn", "title": "O Come, O Come, Emmanuel", "bb": "BB #39", "acc": "BB Acc / VENI EMMANUEL", "composer": "15th C. French Chant", "notes": "9:00 AM Advent Liturgy: Verses 1–2; choir unisons; NO GLORIA during Advent"}, {"liturgy": "First Sunday of Advent (Nov 29)", "part": "Offertory Hymn", "title": "Creator of the Stars of Night", "bb": "BB #59", "acc": "BB Acc / CONDITOR ALME", "composer": "9th C. Chant / arr. Paul Manz", "notes": "9:00 AM Advent Liturgy: Choral SATB arr. Paul Manz; st. 1 unison chant"}, {"liturgy": "First Sunday of Advent (Nov 29)", "part": "Sanctus / Acclamations", "title": "Mass of Creation (Advent Setting)", "bb": "BB #885–#889", "acc": "GIA Accompaniment Ed.", "composer": "Marty Haugen", "notes": "9:00 AM Advent Liturgy: Subdued organ registration per GIRM Advent norms"}, {"liturgy": "First Sunday of Advent (Nov 29)", "part": "Communion Procession", "title": "Waiting in Silence", "bb": "BB #41", "acc": "BB Acc (Landry)", "composer": "Carey Landry", "notes": "9:00 AM Advent Liturgy: Cantor and choir; flute stop on organ solo lines"}, {"liturgy": "First Sunday of Advent (Nov 29)", "part": "Meditation Anthem", "title": "People, Look East", "bb": "Choral Octavo", "acc": "Choir & Organ", "composer": "Besançon / arr. Ferguson", "notes": "9:00 AM Advent Liturgy: Adult Choir with Elaine Phillips"}, {"liturgy": "First Sunday of Advent (Nov 29)", "part": "Sending Forth", "title": "Come, Thou Long-Expected Jesus", "bb": "BB #40", "acc": "BB Acc / STUTTGART", "composer": "Christian F. Witt", "notes": "9:00 AM Advent Liturgy: Verses 1–3; restrained organ accompaniment"}];
+    const SEED_LOGS = [{"id": 1796578370715.9214, "timestamp": "12/6/2026, 12:32:50 PM", "actorName": "Fran Fiordimondo", "actorEmail": "franfiordimondo@yahoo.com", "action": "Sign-In", "details": "Signed in to portal (Organist / Pianist).", "emailStatus": "—"}, {"id": 1796499595817.81, "timestamp": "12/5/2026, 2:39:55 PM", "actorName": "James Flinchbaugh", "actorEmail": "flinchbaughjames222@gmail.com", "action": "Password Change", "details": "User replaced default password Ststan with a personal password.", "emailStatus": "—"}, {"id": 1796499554260.004, "timestamp": "12/5/2026, 2:39:14 PM", "actorName": "James Flinchbaugh", "actorEmail": "flinchbaughjames222@gmail.com", "action": "Sign-In", "details": "Signed in with default password Ststan (mandatory personal password reset triggered).", "emailStatus": "—"}, {"id": 1796489737351.9233, "timestamp": "12/5/2026, 11:55:37 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated musician profile for James Flinchbaugh (flinchbaughjames222@gmail.com).", "emailStatus": "—"}, {"id": 1796489282015.6248, "timestamp": "12/5/2026, 11:48:02 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 20, 2026 — 9:00 AM Choral Mass (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489278460.6077, "timestamp": "12/5/2026, 11:47:58 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 20, 2026 — 9:00 AM Choral Mass (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489275872.526, "timestamp": "12/5/2026, 11:47:55 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 20, 2026 — 9:00 AM Choral Mass (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489270593.5254, "timestamp": "12/5/2026, 11:47:50 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 20, 2026 — 11:00 AM Mass (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489269738.5452, "timestamp": "12/5/2026, 11:47:49 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 20, 2026 — 11:00 AM Mass (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489263675.8767, "timestamp": "12/5/2026, 11:47:43 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 20, 2026 — 11:00 AM Mass (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489263018.092, "timestamp": "12/5/2026, 11:47:43 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 20, 2026 — 11:00 AM Mass (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489254200.108, "timestamp": "12/5/2026, 11:47:34 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 20, 2026 — 11:00 AM Mass (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489236327.1248, "timestamp": "12/5/2026, 11:47:16 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 13, 2026 — 9:00 AM Choral Mass (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489235290.7866, "timestamp": "12/5/2026, 11:47:15 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 13, 2026 — 9:00 AM Choral Mass (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489235004.3655, "timestamp": "12/5/2026, 11:47:15 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 13, 2026 — 9:00 AM Choral Mass (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489233606.8457, "timestamp": "12/5/2026, 11:47:13 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 13, 2026 — 9:00 AM Choral Mass (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489233284.6614, "timestamp": "12/5/2026, 11:47:13 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 13, 2026 — 9:00 AM Choral Mass (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489232100.0684, "timestamp": "12/5/2026, 11:47:12 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 13, 2026 — 9:00 AM Choral Mass (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489223117.3242, "timestamp": "12/5/2026, 11:47:03 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun, Dec 13, 2026 — 11:00 AM Mass (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489222290.8845, "timestamp": "12/5/2026, 11:47:02 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun, Dec 13, 2026 — 11:00 AM Mass (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489221799.4912, "timestamp": "12/5/2026, 11:47:01 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun, Dec 13, 2026 — 11:00 AM Mass (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489221234.672, "timestamp": "12/5/2026, 11:47:01 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun, Dec 13, 2026 — 11:00 AM Mass (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489220355.0457, "timestamp": "12/5/2026, 11:47:00 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun, Dec 13, 2026 — 11:00 AM Mass (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489220219.2712, "timestamp": "12/5/2026, 11:47:00 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun, Dec 13, 2026 — 11:00 AM Mass (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489205855.8481, "timestamp": "12/5/2026, 11:46:45 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489204968.563, "timestamp": "12/5/2026, 11:46:44 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489203730.5244, "timestamp": "12/5/2026, 11:46:43 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796489203092.9556, "timestamp": "12/5/2026, 11:46:43 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488902012.044, "timestamp": "12/5/2026, 11:41:42 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Sign-In", "details": "Signed in to portal (Sole Administrator).", "emailStatus": "—"}, {"id": 1796488891758.076, "timestamp": "12/5/2026, 11:41:31 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796488587806.0884, "timestamp": "12/5/2026, 11:36:27 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 20, 2026 — 11:00 AM Mass (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488547493.7654, "timestamp": "12/5/2026, 11:35:47 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 19, 2026 — 4:30 PM Vigil (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488539306.0835, "timestamp": "12/5/2026, 11:35:39 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 19, 2026 — 4:30 PM Vigil (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488448282.2947, "timestamp": "12/5/2026, 11:34:08 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 19, 2026 — 4:30 PM Vigil (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488426281.663, "timestamp": "12/5/2026, 11:33:46 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 19, 2026 — 4:30 PM Vigil (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488405239.0964, "timestamp": "12/5/2026, 11:33:25 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 19, 2026 — 4:30 PM Vigil (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488389629.48, "timestamp": "12/5/2026, 11:33:09 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 19, 2026 — 4:30 PM Vigil (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488368510.9202, "timestamp": "12/5/2026, 11:32:48 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 19, 2026 — 4:30 PM Vigil (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488321248.6985, "timestamp": "12/5/2026, 11:32:01 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 19, 2026 — 4:30 PM Vigil (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488097439.995, "timestamp": "12/5/2026, 11:28:17 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488096797.7456, "timestamp": "12/5/2026, 11:28:16 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488095883.1367, "timestamp": "12/5/2026, 11:28:15 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488094597.417, "timestamp": "12/5/2026, 11:28:14 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488082815.1208, "timestamp": "12/5/2026, 11:28:02 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488082642.211, "timestamp": "12/5/2026, 11:28:02 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488082323.917, "timestamp": "12/5/2026, 11:28:02 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488081678.3518, "timestamp": "12/5/2026, 11:28:01 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488080510.76, "timestamp": "12/5/2026, 11:28:00 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488053619.197, "timestamp": "12/5/2026, 11:27:33 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796488026388.8027, "timestamp": "12/5/2026, 11:27:06 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 20, 2026 — 11:00 AM Mass (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796487885529.268, "timestamp": "12/5/2026, 11:24:45 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sun Dec 20, 2026 — 11:00 AM Mass (Fourth Sunday of Advent).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796487812078.547, "timestamp": "12/5/2026, 11:23:32 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796487608739.9702, "timestamp": "12/5/2026, 11:20:08 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796487530425.5322, "timestamp": "12/5/2026, 11:18:50 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Music & PDF order for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Synced to Google Sheet"}, {"id": 1796487345667.079, "timestamp": "12/5/2026, 11:15:45 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Sign-In", "details": "Signed in to portal (Sole Administrator).", "emailStatus": "—"}, {"id": 1796487337482.752, "timestamp": "12/5/2026, 11:15:37 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796487336471.3464, "timestamp": "12/5/2026, 11:15:36 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796486867060.7996, "timestamp": "12/5/2026, 11:07:47 AM", "actorName": "mbbutler@st-stanislaus.org", "actorEmail": "mbbutler@st-stanislaus.org", "action": "Password Change", "details": "User replaced default password Ststan with a personal password.", "emailStatus": "—"}, {"id": 1796486806278.994, "timestamp": "12/5/2026, 11:06:46 AM", "actorName": "mbbutler@st-stanislaus.org", "actorEmail": "mbbutler@st-stanislaus.org", "action": "Sign-In", "details": "Signed in with default password Ststan (mandatory personal password reset triggered).", "emailStatus": "—"}, {"id": 1796486797349.7026, "timestamp": "12/5/2026, 11:06:37 AM", "actorName": "mbbutler@st-stanislaus.org", "actorEmail": "mbbutler@st-stanislaus.org", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796486733449.1086, "timestamp": "12/5/2026, 11:05:33 AM", "actorName": "Katie Vaccarelli", "actorEmail": "kvaccarelli@materdeicatholic.com", "action": "Sign-In", "details": "Signed in to portal (Cantor).", "emailStatus": "—"}, {"id": 1796486033113.0315, "timestamp": "12/5/2026, 10:53:53 AM", "actorName": "James Flinchbaugh", "actorEmail": "flinchbaughjames222@gmail.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796484263626.1357, "timestamp": "12/5/2026, 10:24:23 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Administrator assigned Fran Fiordimondo as organist for Tue, Dec 8, 2026 — 9:00 AM Holy Day Mass (Immaculate Conception of the Blessed Virgin Mary).", "emailStatus": "Admin assigned"}, {"id": 1796484246798.5085, "timestamp": "12/5/2026, 10:24:06 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Administrator cleared organist slot for Fri Dec 25, 2026 — 9:00 AM Solemn Mass (The Nativity of the Lord (Christmas Day)).", "emailStatus": "Admin cleared"}, {"id": 1796484233665.7246, "timestamp": "12/5/2026, 10:23:53 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Administrator assigned Fran Fiordimondo as organist for Fri Dec 25, 2026 — 9:00 AM Solemn Mass (The Nativity of the Lord (Christmas Day)).", "emailStatus": "Admin assigned"}, {"id": 1796482467521.9944, "timestamp": "12/5/2026, 9:54:27 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Removed Anne Lewis (alewis@st-stanislaus.org) from Musicians Directory.", "emailStatus": "—"}, {"id": 1796482200826.9011, "timestamp": "12/5/2026, 9:50:00 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Removed Mary Beth Butler (mbbutler@st-stanislaus.org) from Musicians Directory.", "emailStatus": "—"}, {"id": 1796481480354.2842, "timestamp": "12/5/2026, 9:38:00 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Administrator assigned Mary Beth Butler as organist for Sat Dec 12, 2026 — 4:30 PM Vigil (Third Sunday of Advent (Gaudete Sunday)).", "emailStatus": "Admin assigned"}, {"id": 1796481426336.2603, "timestamp": "12/5/2026, 9:37:06 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Tue, Dec 8, 2026 (9:00 AM Holy Day Mass): Cantor=OPEN (Self-Schedule) [Open], Organist=OPEN (Self-Schedule) [Open].", "emailStatus": "—"}, {"id": 1796481404555.58, "timestamp": "12/5/2026, 9:36:44 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated Tue, Dec 8, 2026 (9:00 AM Holy Day Mass): Cantor=OPEN (Self-Schedule) [Open], Organist=OPEN (Self-Schedule) [Open].", "emailStatus": "—"}, {"id": 1796481109489.2837, "timestamp": "12/5/2026, 9:31:49 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Sign-In", "details": "Signed in to portal (Sole Administrator).", "emailStatus": "—"}, {"id": 1796480092735.7595, "timestamp": "12/5/2026, 9:14:52 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Sign-In", "details": "Signed in to portal (Sole Administrator).", "emailStatus": "—"}, {"id": 1796479347597.4697, "timestamp": "12/5/2026, 9:02:27 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Sign-In", "details": "Signed in to portal (Sole Administrator).", "emailStatus": "—"}, {"id": 1796479340252.468, "timestamp": "12/5/2026, 9:02:20 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796479340029.3845, "timestamp": "12/5/2026, 9:02:20 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796479339440.5132, "timestamp": "12/5/2026, 9:02:19 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796477971318.8425, "timestamp": "12/5/2026, 8:39:31 AM", "actorName": "Fran Fiordimondo", "actorEmail": "franfiordimondo@yahoo.com", "action": "Sign-In", "details": "Signed in to portal (Organist / Pianist).", "emailStatus": "—"}, {"id": 1796477210903.8337, "timestamp": "12/5/2026, 8:26:50 AM", "actorName": "Elaine Phillips", "actorEmail": "ephillipsnyb@comcast.net", "action": "Schedule Claim", "details": "Elaine Phillips claimed open organist slot for Sun Dec 20, 2026 — 11:00 AM Mass (Fourth Sunday of Advent) [was: OPEN (Self-Schedule)].", "emailStatus": "Email alert ready for michaelkphelps@mac.com"}, {"id": 1796477006815.2087, "timestamp": "12/5/2026, 8:23:26 AM", "actorName": "Elaine Phillips", "actorEmail": "ephillipsnyb@comcast.net", "action": "Sign-In", "details": "Signed in to portal (Organist / Pianist).", "emailStatus": "—"}, {"id": 1796476323385.896, "timestamp": "12/5/2026, 8:12:03 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Sign-In", "details": "Signed in to portal (Sole Administrator).", "emailStatus": "—"}, {"id": 1796475572439.1934, "timestamp": "12/5/2026, 7:59:32 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated musician profile for James Flinchbaugh (flinchbaughjames222@gmail.com).", "emailStatus": "—"}, {"id": 1796475543941.1213, "timestamp": "12/5/2026, 7:59:03 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Updated musician profile for James (flinchbaughjames222@gmail.com).", "emailStatus": "—"}, {"id": 1796472063385.9, "timestamp": "12/5/2026, 7:01:03 AM", "actorName": "Unrecognized User", "actorEmail": "flinchbaughjames222@gmail.com", "action": "Failed Sign-In", "details": "Unrecognized email attempted sign-in: flinchbaughjames222@gmail.com", "emailStatus": "—"}, {"id": 1796471228358.1387, "timestamp": "12/5/2026, 6:47:08 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Sign-In", "details": "Signed in to portal (Sole Administrator).", "emailStatus": "—"}, {"id": 1796470277493.3513, "timestamp": "12/5/2026, 6:31:17 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796470277318.3901, "timestamp": "12/5/2026, 6:31:17 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796470276256.3464, "timestamp": "12/5/2026, 6:31:16 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796470276081.4585, "timestamp": "12/5/2026, 6:31:16 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796470275058.8457, "timestamp": "12/5/2026, 6:31:15 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796470265529.713, "timestamp": "12/5/2026, 6:31:05 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796470265330.055, "timestamp": "12/5/2026, 6:31:05 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796470264187.9128, "timestamp": "12/5/2026, 6:31:04 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796470225389.274, "timestamp": "12/5/2026, 6:30:25 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796459860987.8936, "timestamp": "12/5/2026, 3:37:40 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Sign-In", "details": "Signed in to portal (Sole Administrator).", "emailStatus": "—"}, {"id": 1796459750330.1467, "timestamp": "12/5/2026, 3:35:50 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Reset password for Mary Beth Butler (mbbutler@st-stanislaus.org) back to default \"Ststan\".", "emailStatus": "—"}, {"id": 1796459742743.1233, "timestamp": "12/5/2026, 3:35:42 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Reset password for Mary Beth Butler (mbbutler@st-stanislaus.org) back to default \"Ststan\".", "emailStatus": "—"}, {"id": 1796459606398.7668, "timestamp": "12/5/2026, 3:33:26 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Admin Modification", "details": "Reset password for Mary Beth Butler (mbbutler@st-stanislaus.org) back to default \"Ststan\".", "emailStatus": "—"}, {"id": 1796457794683.8555, "timestamp": "12/5/2026, 3:03:14 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Sign-In", "details": "Signed in to portal (Sole Administrator).", "emailStatus": "—"}, {"id": 1796457787462.7214, "timestamp": "12/5/2026, 3:03:07 AM", "actorName": "Michael Phelps", "actorEmail": "michaelkphelps@mac.com", "action": "Failed Sign-In", "details": "Incorrect password entered.", "emailStatus": "—"}, {"id": 1796457494661.9482, "timestamp": "12/5/2026, 2:58:14 AM", "actorName": "Mary Beth Butler", "actorEmail": "mbcb323@gmail.com", "action": "Password Change", "details": "User replaced default password Ststan with a personal password.", "emailStatus": "—"}];
 
-    const DEFAULT_MASSES = [
-      {
-        id: '2026-12-06-0900',
-        date: '2026-12-06',
-        dateLabel: 'Sun Dec 6, 2026',
-        massTime: '9:00 AM Choral Mass',
-        occasion: 'Second Sunday of Advent',
-        color: 'Violet',
-        callTime: '8:15 AM',
-        cantor: 'OPEN (Self-Schedule)',
-        cantorStatus: 'Open',
-        organist: 'Fran Fiordimondo',
-        organistStatus: 'Confirmed',
-        ensemble: 'Parish Adult Choir',
-        massPropers: 'Mass of Creation (BB 885–889)',
-        openingHymn: 'O Come, O Come, Emmanuel (BB 39)',
-        responsorialPsalm: 'Psalm 85 (Lord, Let Us See Your Kindness)',
-        alleluia: 'Prepare the Way of the Lord',
-        offertoryHymn: 'Creator of the Stars of Night (BB 59)',
-        communionHymn: 'Waiting in Silence (BB 41)',
-        closingHymn: 'Come, Thou Long-Expected Jesus (BB 40)'
-      },
-      {
-        id: '2026-12-08-0900',
-        date: '2026-12-08',
-        dateLabel: 'Tue Dec 8, 2026',
-        massTime: '9:00 AM Holy Day Mass',
-        occasion: 'The Immaculate Conception of the Blessed Virgin Mary',
-        color: 'White',
-        callTime: '8:15 AM',
-        cantor: 'OPEN (Self-Schedule)',
-        cantorStatus: 'Open',
-        organist: 'Fran Fiordimondo',
-        organistStatus: 'Confirmed',
-        ensemble: 'Cantor & Organ',
-        massPropers: 'Heritage Mass (BB 890–895)',
-        openingHymn: 'Immaculate Mary (BB 201)',
-        responsorialPsalm: 'Psalm 98 (Sing to the Lord a New Song)',
-        alleluia: 'Hail, Mary, Full of Grace',
-        offertoryHymn: 'Hail, Holy Queen (BB 205)',
-        communionHymn: 'Ave Maria / Ubi Caritas',
-        closingHymn: 'Sing of Mary (BB 202)'
-      },
-      {
-        id: '2026-12-13-0900',
-        date: '2026-12-13',
-        dateLabel: 'Sun Dec 13, 2026',
-        massTime: '9:00 AM Choral Mass',
-        occasion: 'Third Sunday of Advent (Gaudete Sunday)',
-        color: 'Rose',
-        callTime: '8:15 AM',
-        cantor: 'Harry Herman',
-        cantorStatus: 'Confirmed',
-        organist: 'Fran Fiordimondo',
-        organistStatus: 'Confirmed',
-        ensemble: 'Parish Adult Choir',
-        massPropers: 'Mass of Creation (BB 885–889)',
-        openingHymn: 'Rejoice, the Lord Is King / Hark! A Herald Voice',
-        responsorialPsalm: 'Canticle of Isaiah (Cry Out with Joy and Gladness)',
-        alleluia: 'The Spirit of the Lord Is upon Me',
-        offertoryHymn: 'On Jordan’s Bank (BB 44)',
-        communionHymn: 'Taste and See (BB 344)',
-        closingHymn: 'O Come, Divine Messiah (BB 45)'
-      },
-      {
-        id: '2026-12-20-0900',
-        date: '2026-12-20',
-        dateLabel: 'Sun Dec 20, 2026',
-        massTime: '9:00 AM Choral Mass',
-        occasion: 'Fourth Sunday of Advent',
-        color: 'Violet',
-        callTime: '8:15 AM',
-        cantor: 'OPEN (Self-Schedule)',
-        cantorStatus: 'Open',
-        organist: 'Fran Fiordimondo',
-        organistStatus: 'Confirmed',
-        ensemble: 'Parish Adult Choir (No Gloria)',
-        massPropers: 'Mass of Creation (BB 885–889)',
-        openingHymn: 'O Come, O Come, Emmanuel (BB 39)',
-        responsorialPsalm: 'Psalm 89 (Forever I Will Sing)',
-        alleluia: 'Behold, I Am the Handmaid of the Lord',
-        offertoryHymn: 'People, Look East (BB 56)',
-        communionHymn: 'Lo, How a Rose E’er Blooming (BB 65)',
-        closingHymn: 'Come, Thou Long-Expected Jesus (BB 40)'
-      },
-      {
-        id: '2026-12-25-0900',
-        date: '2026-12-25',
-        dateLabel: 'Fri Dec 25, 2026',
-        massTime: '9:00 AM Solemn Mass',
-        occasion: 'The Nativity of the Lord (Christmas Day)',
-        color: 'White / Gold',
-        callTime: '8:15 AM',
-        cantor: 'OPEN (Self-Schedule)',
-        cantorStatus: 'Open',
-        organist: 'OPEN (Self-Schedule)',
-        organistStatus: 'Open',
-        ensemble: 'Parish Adult Choir',
-        massPropers: 'Heritage Mass (BB 890–895)',
-        openingHymn: 'O Come, All Ye Faithful (BB 67)',
-        responsorialPsalm: 'Psalm 98 (All the Ends of the Earth)',
-        alleluia: 'Today a Light Will Shine upon Us',
-        offertoryHymn: 'Hark! The Herald Angels Sing (BB 66)',
-        communionHymn: 'Silent Night (BB 74)',
-        closingHymn: 'Joy to the World (BB 68)'
-      }
-    ];
+    let state = {
+      credentials: JSON.parse(JSON.stringify(SEED_CREDENTIALS)),
+      musicians: JSON.parse(JSON.stringify(SEED_MUSICIANS)),
+      schedule: JSON.parse(JSON.stringify(SEED_SCHEDULE)),
+      music: JSON.parse(JSON.stringify(SEED_MUSIC)),
+      logs: JSON.parse(JSON.stringify(SEED_LOGS))
+    };
 
-    // Restored recent log entries from SignUpLog so Activity Log is never blank on load
-    const SEED_ACTIVITY_LOG = [
-      { timestamp: '12/5/2026, 11:48:04 AM', musician: 'Michael Phelps', email: 'michaelkphelps@mac.com', action: 'Admin Modification', details: 'Updated Music & PDF order for Sun Dec 20, 2026 — 9:00 AM Choral Mass (Fourth Sunday of Advent).' },
-      { timestamp: '12/5/2026, 11:47:52 AM', musician: 'Michael Phelps', email: 'michaelkphelps@mac.com', action: 'Admin Modification', details: 'Updated Music & PDF order for Sun Dec 20, 2026 — 11:00 AM Mass (Fourth Sunday of Advent).' },
-      { timestamp: '12/5/2026, 11:47:18 AM', musician: 'Michael Phelps', email: 'michaelkphelps@mac.com', action: 'Admin Modification', details: 'Updated Music & PDF order for Sun Dec 13, 2026 — 9:00 AM Choral Mass (Third Sunday of Advent (Gaudete Sunday)).' },
-      { timestamp: '12/3/2026, 3:34:27 PM', musician: 'Marbin', email: 'marbin8083@yahoo.com', action: 'Ensemble RSVP', details: 'Marbin (Music Minister) marked "Attending" for Sun Dec 27, 2026 — 11:00 AM Mass (The Holy Family).' },
-      { timestamp: '12/3/2026, 3:33:50 PM', musician: 'Marbin', email: 'marbin8083@yahoo.com', action: 'Ensemble RSVP', details: 'Marbin (Music Minister) marked "Attending" for Fri Dec 25, 2026 — 9:00 AM Solemn Mass (Christmas Day).' },
-      { timestamp: '12/3/2026, 12:53:07 PM', musician: 'Harry Herman', email: 'skyhawk04@hotmail.com', action: 'Schedule Claim', details: 'Harry Herman claimed cantor slot for Sun Dec 13, 2026 — 9:00 AM Choral Mass.' },
-      { timestamp: '12/2/2026, 3:52:42 PM', musician: 'Mary Beth Butler', email: 'mbbutler@st-stanislaus.org', action: 'Schedule Claim', details: 'Mary Beth Butler claimed organist slot for Sat Dec 19, 2026 — 4:30 PM Vigil.' }
-    ];
+    let currentUser = null;
+    let pendingResetEmail = null;
 
-    /**
-     * Normalizes and caps activityLog to prevent PortalState!A1 from exceeding
-     * Google Sheets' 50,000-character cell limit or reverting to an empty array.
-     */
-    function sanitizeActivityLog(logArray, fallbackToSeed = true) {
-      const cleaned = Array.isArray(logArray)
-        ? logArray.filter(entry => entry && typeof entry === 'object' && (entry.action || entry.details))
-        : [];
-      if (cleaned.length === 0 && fallbackToSeed) {
-        return [...SEED_ACTIVITY_LOG].slice(0, MAX_PORTAL_STATE_LOG_ENTRIES);
-      }
-      return cleaned.slice(0, MAX_PORTAL_STATE_LOG_ENTRIES);
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
     }
 
-    function loadPortalState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          return {
-            currentUser: null,
-            musicians: [...DEFAULT_MUSICIANS],
-            masses: [...DEFAULT_MASSES],
-            activityLog: sanitizeActivityLog([], true)
-          };
+    function showToast(msg, type = "info") {
+      const stack = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const colors = type === "error"
+        ? "bg-rose-900 text-white border-rose-700"
+        : type === "success"
+          ? "bg-emerald-900 text-white border-emerald-700"
+          : "bg-slate-900 text-white border-slate-700";
+      el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs font-semibold shadow-lg fade-in ${colors}`;
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), 4200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function mergeScheduleWithSeed(remoteSchedule) {
+      if (!Array.isArray(remoteSchedule) || remoteSchedule.length === 0) {
+        return JSON.parse(JSON.stringify(SEED_SCHEDULE));
+      }
+      const byKey = new Map();
+      SEED_SCHEDULE.forEach(m => byKey.set(`${m.date}|${m.massTime}`, JSON.parse(JSON.stringify(m))));
+      remoteSchedule.forEach(m => {
+        if (m && m.date && m.massTime) {
+          byKey.set(`${m.date}|${m.massTime}`, m);
         }
-        const parsed = JSON.parse(raw);
-        return {
-          currentUser: parsed.currentUser || null,
-          musicians: Array.isArray(parsed.musicians) && parsed.musicians.length ? parsed.musicians : [...DEFAULT_MUSICIANS],
-          masses: Array.isArray(parsed.masses) && parsed.masses.length ? parsed.masses : [...DEFAULT_MASSES],
-          activityLog: sanitizeActivityLog(parsed.activityLog, true)
-        };
-      } catch (err) {
-        // Fallback if stored JSON was truncated (e.g., past 50,000 chars)
-        return {
-          currentUser: null,
-          musicians: [...DEFAULT_MUSICIANS],
-          masses: [...DEFAULT_MASSES],
-          activityLog: sanitizeActivityLog([], true)
-        };
-      }
-    }
-
-    let state = loadPortalState();
-
-    function savePortalState() {
-      // Always cap activityLog before serializing so state never bloats or truncates
-      state.activityLog = sanitizeActivityLog(state.activityLog, false);
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('Storage save warning:', e);
-      }
-    }
-
-    function appendActivityLog(musicianName, email, action, details) {
-      const entry = {
-        timestamp: new Date().toLocaleString('en-US'),
-        musician: musicianName || 'System',
-        email: email || '',
-        action,
-        details
-      };
-      state.activityLog = sanitizeActivityLog([entry, ...(state.activityLog || [])], false);
-      savePortalState();
-      renderActivityLog();
-    }
-
-    function showToast(message) {
-      const container = document.getElementById('toast-container');
-      const div = document.createElement('div');
-      div.className = 'rounded-xl bg-slate-900 text-white text-xs font-semibold px-4 py-3 shadow-lg border border-amber-400/50 fade-in';
-      div.textContent = message;
-      container.appendChild(div);
-      setTimeout(() => div.remove(), 3200);
-    }
-
-    function isAdmin(user) {
-      return Boolean(user && ADMIN_EMAILS.includes((user.email || '').toLowerCase()));
-    }
-
-    // =========================================================================
-    // AUTHENTICATION & UI RENDERING
-    // =========================================================================
-    document.querySelectorAll('.demo-account-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const email = btn.getAttribute('data-demo-email');
-        document.getElementById('signin-email').value = email;
-        document.getElementById('signin-password').value = 'Ststan';
       });
-    });
+      return Array.from(byKey.values()).sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.id || 0) - (b.id || 0));
+    }
 
-    document.getElementById('signin-form').addEventListener('submit', e => {
-      e.preventDefault();
-      const email = document.getElementById('signin-email').value.trim().toLowerCase();
-      const password = document.getElementById('signin-password').value;
-      const errEl = document.getElementById('signin-error');
+    function saveLocal() {
+      try {
+        state.logs = (state.logs || []).slice(0, 100);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
 
-      if (!email || !password) {
-        errEl.textContent = 'Please enter your email address and password.';
-        errEl.classList.remove('hidden');
-        return;
+    async function syncToSheet(actionName = "Portal Sync Update", details = "") {
+      state.logs = (state.logs || []).slice(0, 100);
+      saveLocal();
+      const pill = document.getElementById("sync-status-pill");
+      if (pill) pill.textContent = "Syncing to Google Sheet...";
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "saveState",
+            state: state,
+            logEntry: details ? {
+              timestamp: new Date().toLocaleString(),
+              actorName: currentUser ? currentUser.name : "System",
+              actorEmail: currentUser ? currentUser.email : ADMIN_EMAIL,
+              action: actionName,
+              details: details
+            } : null
+          })
+        });
+        if (pill) pill.textContent = "Log Cap: Latest 100 in State • Full History in SignUpLog";
+      } catch (err) {
+        if (pill) pill.textContent = "Saved Locally (Sheet Sync Offline)";
       }
+    }
 
-      const found = state.musicians.find(m => m.email.toLowerCase() === email);
-      state.currentUser = found || {
-        name: email.split('@')[0],
-        role: 'Music Minister',
-        email,
-        phone: ''
-      };
-      errEl.classList.add('hidden');
-      appendActivityLog(state.currentUser.name, state.currentUser.email, 'Sign-In', `Signed in to Saint Stanislaus Music Portal.`);
-      savePortalState();
-      enterPortal();
-    });
+    async function loadStateFromBackend(showFeedback = false) {
+      try {
+        const cached = localStorage.getItem(STORAGE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && Array.isArray(parsed.schedule)) {
+            state.credentials = { ...SEED_CREDENTIALS, ...(parsed.credentials || {}) };
+            state.musicians = (parsed.musicians && parsed.musicians.length >= SEED_MUSICIANS.length) ? parsed.musicians : JSON.parse(JSON.stringify(SEED_MUSICIANS));
+            state.schedule = mergeScheduleWithSeed(parsed.schedule);
+            state.music = (parsed.music && parsed.music.length) ? parsed.music : JSON.parse(JSON.stringify(SEED_MUSIC));
+            state.logs = (parsed.logs && parsed.logs.length) ? parsed.logs.slice(0, 100) : JSON.parse(JSON.stringify(SEED_LOGS));
+          }
+        }
+      } catch (e) {}
 
-    document.getElementById('sign-out-btn').addEventListener('click', () => {
-      state.currentUser = null;
-      savePortalState();
-      document.getElementById('portal-app').classList.add('hidden');
-      document.getElementById('signin-page').classList.remove('hidden');
-    });
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 7000);
+        const resp = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`, { signal: controller.signal });
+        clearTimeout(timer);
+        if (resp.ok) {
+          const text = await resp.text();
+          const remote = JSON.parse(text);
+          if (remote && (remote.schedule || remote.musicians)) {
+            state.credentials = { ...SEED_CREDENTIALS, ...(remote.credentials || {}) };
+            if (Array.isArray(remote.musicians) && remote.musicians.length >= 15) {
+              state.musicians = remote.musicians;
+            }
+            state.schedule = mergeScheduleWithSeed(remote.schedule);
+            if (Array.isArray(remote.music) && remote.music.length) {
+              state.music = remote.music;
+            }
+            if (Array.isArray(remote.logs) && remote.logs.length) {
+              state.logs = remote.logs.slice(0, 100);
+            }
+            saveLocal();
+            if (showFeedback) showToast("Synced latest schedule and sign-ups from Google Sheet.", "success");
+          }
+        }
+      } catch (err) {
+        if (showFeedback) showToast("Using restored Dec 5 schedule (Sheet sync unavailable).", "info");
+      }
+      if (currentUser) renderAll();
+    }
 
-    function enterPortal() {
-      document.getElementById('signin-page').classList.add('hidden');
-      document.getElementById('portal-app').classList.remove('hidden');
+    function addLog(action, details) {
+      state.logs.unshift({
+        id: Date.now() + Math.random(),
+        timestamp: new Date().toLocaleString(),
+        actorName: currentUser ? currentUser.name : "System",
+        actorEmail: currentUser ? currentUser.email : ADMIN_EMAIL,
+        action,
+        details,
+        emailStatus: "—"
+      });
+      state.logs = state.logs.slice(0, 100);
+    }
 
-      document.getElementById('current-user-name').textContent = state.currentUser.name;
-      document.getElementById('current-user-role').textContent = state.currentUser.role;
-      document.getElementById('admin-schedule-controls').classList.toggle('hidden', !isAdmin(state.currentUser));
+    function findMusicianByEmail(email) {
+      const target = String(email || "").trim().toLowerCase();
+      return state.musicians.find(m => String(m.email || "").trim().toLowerCase() === target) || null;
+    }
 
+    function getPasswordForEmail(email) {
+      const target = String(email || "").trim().toLowerCase();
+      for (const [k, v] of Object.entries(state.credentials || {})) {
+        if (k.toLowerCase() === target) return v;
+      }
+      return DEFAULT_PASSWORD;
+    }
+
+    function setPasswordForEmail(email, pw) {
+      const target = String(email || "").trim().toLowerCase();
+      let found = false;
+      for (const k of Object.keys(state.credentials || {})) {
+        if (k.toLowerCase() === target) {
+          state.credentials[k] = pw;
+          found = true;
+        }
+      }
+      if (!found) state.credentials[target] = pw;
+    }
+
+    function isAdmin() {
+      return currentUser && String(currentUser.email || "").toLowerCase() === ADMIN_EMAIL;
+    }
+
+    function canViewAdminTabs() {
+      return isAdmin();
+    }
+
+    function isFatherBrady() {
+      return currentUser && String(currentUser.email || "").toLowerCase() === "fr.brady@ststanislaus.com";
+    }
+
+    function enterPortal(user) {
+      currentUser = user;
+      document.getElementById("signin-page").classList.add("hidden");
+      document.getElementById("password-reset-modal").classList.add("hidden");
+      document.getElementById("portal-shell").classList.remove("hidden");
+
+      document.getElementById("current-user-name").textContent = user.name;
+      document.getElementById("current-user-role").textContent = user.role;
+
+      const adminPill = document.getElementById("admin-role-pill");
+      adminPill.classList.toggle("hidden", !isAdmin());
+
+      document.querySelectorAll(".admin-only-tab, .admin-only-btn").forEach(el => {
+        el.classList.toggle("hidden", !canViewAdminTabs());
+      });
+
+      switchTab("schedule");
       renderAll();
     }
 
-    // Tab switching
-    document.querySelectorAll('.nav-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-tab');
-        document.querySelectorAll('.nav-tab').forEach(b => {
-          b.className = 'nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer';
-        });
-        btn.className = 'nav-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer';
-
-        document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
-        document.getElementById(`tab-${target}`).classList.remove('hidden');
+    function switchTab(tabName) {
+      if ((tabName === "roster" || tabName === "logs") && !canViewAdminTabs()) tabName = "schedule";
+      ["schedule", "liturgy", "roster", "logs"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
-    });
-
-    function getUpcomingMasses() {
-      const todayStr = new Date().toISOString().slice(0, 10);
-      return state.masses
-        .filter(m => m.date >= todayStr)
-        .sort((a, b) => a.date.localeCompare(b.date));
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? "tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white cursor-pointer"
+          : "tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer";
+        if (btn.classList.contains("admin-only-tab") && !canViewAdminTabs()) {
+          btn.classList.add("hidden");
+        }
+      });
     }
 
-    function claimSlot(massId, slotType) {
-      const mass = state.masses.find(m => m.id === massId);
-      if (!mass || !state.currentUser) return;
-      if (slotType === 'cantor') {
-        mass.cantor = state.currentUser.name;
-        mass.cantorStatus = 'Confirmed';
-        appendActivityLog(state.currentUser.name, state.currentUser.email, 'Schedule Claim', `${state.currentUser.name} claimed cantor slot for ${mass.dateLabel} — ${mass.massTime}.`);
-      } else {
-        mass.organist = state.currentUser.name;
-        mass.organistStatus = 'Confirmed';
-        appendActivityLog(state.currentUser.name, state.currentUser.email, 'Schedule Claim', `${state.currentUser.name} claimed organist slot for ${mass.dateLabel} — ${mass.massTime}.`);
-      }
-      savePortalState();
-      renderSchedule();
-      showToast(`Slot updated for ${mass.dateLabel}`);
+    function statusBadge(status) {
+      if (status === "Confirmed") return "bg-emerald-50 text-emerald-700 border-emerald-200";
+      if (status === "Sub Needed") return "bg-amber-50 text-amber-800 border-amber-200";
+      return "bg-sky-50 text-sky-700 border-sky-200";
     }
 
     function renderSchedule() {
-      const grid = document.getElementById('masses-grid');
-      const upcoming = getUpcomingMasses();
-      grid.innerHTML = upcoming.map(m => {
-        const cantorOpen = m.cantor.startsWith('OPEN');
-        const organistOpen = m.organist.startsWith('OPEN');
-        const bothFilled = !cantorOpen && !organistOpen;
-        return `
-          <div class="rounded-2xl border ${bothFilled ? 'bg-slate-100/90 border-slate-300' : 'bg-white border-slate-200'} p-5 shadow-sm flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">${m.dateLabel}</span>
-                <span class="text-[11px] font-semibold text-slate-500">${m.color}</span>
-              </div>
-              <h3 class="text-base font-extrabold text-slate-900 mt-2">${m.massTime}</h3>
-              <p class="text-xs text-slate-600 font-medium">${m.occasion}</p>
-              <p class="text-[11px] text-slate-500 mt-1">Call Time: <strong>${m.callTime}</strong> • ${m.ensemble}</p>
+      const grid = document.getElementById("schedule-grid");
+      const filter = document.getElementById("schedule-filter").value;
+      const today = todayISO();
 
-              <div class="mt-4 space-y-2 text-xs">
-                <div class="flex items-center justify-between p-2.5 rounded-xl ${cantorOpen ? 'bg-white border border-slate-200' : 'bg-emerald-50/70 border border-emerald-200'}">
-                  <div>
-                    <span class="text-[10px] font-bold uppercase text-slate-400 block">Cantor</span>
-                    <span class="font-bold text-slate-800">${m.cantor}</span>
-                  </div>
-                  ${cantorOpen ? `<button onclick="claimSlot('${m.id}', 'cantor')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold hover:bg-slate-800 cursor-pointer">Claim</button>` : ''}
+      let items = (state.schedule || []).filter(m => !m.date || m.date >= today);
+      if (filter === "open") {
+        items = items.filter(m => m.cantorStatus !== "Confirmed" || m.organistStatus !== "Confirmed");
+      } else if (filter === "mine" && currentUser) {
+        const myName = currentUser.name.toLowerCase();
+        items = items.filter(m =>
+          String(m.cantor || "").toLowerCase().includes(myName) ||
+          String(m.organist || "").toLowerCase().includes(myName)
+        );
+      }
+
+      document.getElementById("mass-count-label").textContent = `${items.length} Upcoming Masses Through Easter (Mar 28, 2027)`;
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No Masses match the current filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(m => {
+        const cantorOpen = m.cantorStatus !== "Confirmed";
+        const orgOpen = m.organistStatus !== "Confirmed";
+        const myName = currentUser ? currentUser.name.toLowerCase() : "";
+        const isMyCantor = myName && String(m.cantor || "").toLowerCase() === myName;
+        const isMyOrg = myName && String(m.organist || "").toLowerCase() === myName;
+        const canClaim = !isFatherBrady();
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3 hover:border-amber-300 transition">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">${escapeHtml(m.dateLabel || m.date)}</span>
+                  <h3 class="text-sm font-extrabold text-slate-900 mt-0.5">${escapeHtml(m.massTime)}</h3>
+                  <p class="text-xs text-slate-600 font-medium">${escapeHtml(m.occasion)}</p>
                 </div>
-                <div class="flex items-center justify-between p-2.5 rounded-xl ${organistOpen ? 'bg-white border border-slate-200' : 'bg-emerald-50/70 border border-emerald-200'}">
-                  <div>
-                    <span class="text-[10px] font-bold uppercase text-slate-400 block">Organist / Accompanist</span>
-                    <span class="font-bold text-slate-800">${m.organist}</span>
+                ${isAdmin() ? `<button type="button" data-edit-mass="${m.id}" class="edit-mass-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer">Edit</button>` : ""}
+              </div>
+              <div class="text-[11px] text-slate-500">${escapeHtml(m.ensemble || "")}${m.callTime ? ` • Call: ${escapeHtml(m.callTime)}` : ""}</div>
+
+              <div class="space-y-2 pt-2 border-t border-slate-100">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Cantor</span>
+                    <span class="font-semibold text-slate-800 truncate block">${escapeHtml(m.cantor)}</span>
                   </div>
-                  ${organistOpen ? `<button onclick="claimSlot('${m.id}', 'organist')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold hover:bg-slate-800 cursor-pointer">Claim</button>` : ''}
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusBadge(m.cantorStatus)}">${escapeHtml(m.cantorStatus)}</span>
+                    ${canClaim && cantorOpen ? `<button type="button" data-claim-id="${m.id}" data-slot="cantor" class="claim-btn px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold cursor-pointer">Claim</button>` : ""}
+                    ${canClaim && isMyCantor && m.cantorStatus === "Confirmed" ? `<button type="button" data-sub-id="${m.id}" data-slot="cantor" class="sub-btn px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold cursor-pointer">Sub</button>` : ""}
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Organist / Accompanist</span>
+                    <span class="font-semibold text-slate-800 truncate block">${escapeHtml(m.organist)}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusBadge(m.organistStatus)}">${escapeHtml(m.organistStatus)}</span>
+                    ${canClaim && orgOpen ? `<button type="button" data-claim-id="${m.id}" data-slot="organist" class="claim-btn px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold cursor-pointer">Claim</button>` : ""}
+                    ${canClaim && isMyOrg && m.organistStatus === "Confirmed" ? `<button type="button" data-sub-id="${m.id}" data-slot="organist" class="sub-btn px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold cursor-pointer">Sub</button>` : ""}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         `;
-      }).join('');
+      }).join("");
     }
 
-    function renderLiturgy() {
-      const container = document.getElementById('liturgy-cards');
-      const upcoming = getUpcomingMasses();
-      container.innerHTML = upcoming.map(m => `
-        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2 text-xs">
-          <div class="font-extrabold text-slate-900 text-sm">${m.dateLabel} — ${m.massTime}</div>
-          <div class="text-amber-900 font-semibold">${m.occasion} (${m.color})</div>
-          <ul class="space-y-1 text-slate-700 pt-1">
-            <li><strong>Mass Propers:</strong> ${m.massPropers}</li>
-            <li><strong>Opening Hymn:</strong> ${m.openingHymn}</li>
-            <li><strong>Responsorial Psalm:</strong> ${m.responsorialPsalm}</li>
-            <li><strong>Gospel Acclamation:</strong> ${m.alleluia}</li>
-            <li><strong>Offertory Hymn:</strong> ${m.offertoryHymn}</li>
-            <li><strong>Communion Hymn:</strong> ${m.communionHymn}</li>
-            <li><strong>Closing Hymn:</strong> ${m.closingHymn}</li>
-          </ul>
-        </div>
-      `).join('');
+    function renderMusic() {
+      const q = document.getElementById("music-search").value.trim().toLowerCase();
+      const body = document.getElementById("music-table-body");
+      const rows = (state.music || []).filter(item =>
+        !q || JSON.stringify(item).toLowerCase().includes(q)
+      );
+      body.innerHTML = rows.map(item => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-4 font-semibold text-slate-800">${escapeHtml(item.liturgy || item.date || "")}</td>
+          <td class="py-2.5 px-4 text-slate-600">${escapeHtml(item.part || "")}</td>
+          <td class="py-2.5 px-4 font-bold text-slate-900">${escapeHtml(item.title || "")}</td>
+          <td class="py-2.5 px-4 text-amber-800 font-semibold">${escapeHtml(item.bb || item.bbNumber || "")}</td>
+          <td class="py-2.5 px-4 text-slate-500">${escapeHtml(item.composer || "")} ${item.notes ? `• ${escapeHtml(item.notes)}` : ""}</td>
+        </tr>
+      `).join("");
     }
 
     function renderRoster() {
-      const tbody = document.getElementById('roster-tbody');
-      tbody.innerHTML = state.musicians.map(m => `
-        <tr>
-          <td class="py-2.5 pr-4 font-bold text-slate-900">${m.name}</td>
-          <td class="py-2.5 pr-4 text-slate-700">${m.role}</td>
-          <td class="py-2.5 pr-4 text-slate-600">${m.email}</td>
-          <td class="py-2.5 pr-4 text-slate-600">${m.phone}</td>
+      const q = document.getElementById("roster-search").value.trim().toLowerCase();
+      const body = document.getElementById("roster-table-body");
+      const datalist = document.getElementById("musician-datalist");
+      datalist.innerHTML = state.musicians.map(m => `<option value="${escapeHtml(m.name)}">`).join("");
+
+      const rows = state.musicians
+        .map((m, idx) => ({ ...m, _idx: idx }))
+        .filter(m => !q || JSON.stringify(m).toLowerCase().includes(q));
+
+      body.innerHTML = rows.map(m => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-4 font-bold text-slate-900">${escapeHtml(m.name)}</td>
+          <td class="py-2.5 px-4 text-slate-700">${escapeHtml(m.role)}</td>
+          <td class="py-2.5 px-4 text-slate-600">${escapeHtml(m.email)}</td>
+          <td class="py-2.5 px-4 text-slate-500">${escapeHtml(m.phone || "—")}</td>
+          <td class="py-2.5 px-4 text-slate-500">${escapeHtml(m.perms || "—")}</td>
+          <td class="py-2.5 px-4 text-right whitespace-nowrap space-x-1">
+            <button type="button" data-edit-mus="${m._idx}" class="edit-mus-btn px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer">Edit</button>
+            <button type="button" data-reset-pw="${m._idx}" class="reset-pw-btn px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold cursor-pointer">Reset PW</button>
+          </td>
         </tr>
-      `).join('');
+      `).join("");
     }
 
-    function renderActivityLog() {
-      const tbody = document.getElementById('activity-log-tbody');
-      const summary = document.getElementById('activity-log-summary');
-      const entries = sanitizeActivityLog(state.activityLog, true);
-      summary.textContent = `Showing ${entries.length} most recent entries (max ${MAX_PORTAL_STATE_LOG_ENTRIES} stored in PortalState; full archive in SignUpLog).`;
-      tbody.innerHTML = entries.map(e => `
-        <tr>
-          <td class="py-2.5 pr-4 whitespace-nowrap text-slate-600">${e.timestamp}</td>
-          <td class="py-2.5 pr-4 font-semibold text-slate-800">${e.musician}</td>
-          <td class="py-2.5 pr-4 text-slate-500">${e.email}</td>
-          <td class="py-2.5 pr-4"><span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 font-semibold">${e.action}</span></td>
-          <td class="py-2.5 text-slate-700">${e.details}</td>
+    function renderLogs() {
+      const body = document.getElementById("logs-table-body");
+      body.innerHTML = (state.logs || []).slice(0, 100).map(l => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-4 text-slate-500 whitespace-nowrap">${escapeHtml(l.timestamp)}</td>
+          <td class="py-2.5 px-4 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(l.actorName)}</td>
+          <td class="py-2.5 px-4 whitespace-nowrap">
+            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 whitespace-nowrap">${escapeHtml(l.action)}</span>
+          </td>
+          <td class="py-2.5 px-4 text-slate-600">${escapeHtml(l.details)}</td>
         </tr>
-      `).join('');
+      `).join("");
     }
-
-    document.getElementById('restore-log-from-seed-btn').addEventListener('click', () => {
-      state.activityLog = sanitizeActivityLog([...SEED_ACTIVITY_LOG, ...(state.activityLog || [])], true);
-      savePortalState();
-      renderActivityLog();
-      showToast('Restored recent activity log entries');
-    });
 
     function renderAll() {
       renderSchedule();
-      renderLiturgy();
+      renderMusic();
       renderRoster();
-      renderActivityLog();
+      renderLogs();
     }
 
-    if (state.currentUser) {
-      enterPortal();
-    } else {
-      renderActivityLog();
-    }
+    // Event Listeners
+    document.querySelectorAll(".demo-account-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("signin-email").value = btn.dataset.demoEmail;
+        document.getElementById("signin-password").focus();
+      });
+    });
+
+    document.getElementById("signin-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("signin-email").value.trim();
+      const pw = document.getElementById("signin-password").value;
+      const errEl = document.getElementById("signin-error");
+      const user = findMusicianByEmail(email);
+
+      if (!user) {
+        errEl.textContent = "Email address not found in the Saint Stanislaus Music Ministry roster.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const expected = getPasswordForEmail(email);
+      if (pw !== expected) {
+        errEl.textContent = "Incorrect password. If this is your first sign-in, use default password Ststan.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+      if (pw === DEFAULT_PASSWORD) {
+        pendingResetEmail = user.email;
+        document.getElementById("pw-reset-email").textContent = user.email;
+        document.getElementById("password-reset-modal").classList.remove("hidden");
+      } else {
+        addLog("Sign-In", `Signed in to portal (${user.role}).`);
+        saveLocal();
+        enterPortal(user);
+      }
+    });
+
+    document.getElementById("password-reset-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const pw1 = document.getElementById("pw-new").value;
+      const pw2 = document.getElementById("pw-confirm").value;
+      const errEl = document.getElementById("pw-reset-error");
+
+      if (pw1.length < 6 || pw1 === DEFAULT_PASSWORD) {
+        errEl.textContent = "Password must be at least 6 characters and cannot be Ststan.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (pw1 !== pw2) {
+        errEl.textContent = "Passwords do not match.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      errEl.classList.add("hidden");
+      setPasswordForEmail(pendingResetEmail, pw1);
+      const user = findMusicianByEmail(pendingResetEmail);
+      currentUser = user;
+      addLog("Password Change", "User replaced default password Ststan with a personal password.");
+      syncToSheet("Password Change", `Password updated for ${user.name}`);
+      enterPortal(user);
+    });
+
+    document.getElementById("signout-btn").addEventListener("click", () => {
+      currentUser = null;
+      document.getElementById("portal-shell").classList.add("hidden");
+      document.getElementById("signin-page").classList.remove("hidden");
+      document.getElementById("signin-password").value = "";
+    });
+
+    document.getElementById("sync-sheet-btn").addEventListener("click", () => {
+      loadStateFromBackend(true);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("schedule-filter").addEventListener("change", renderSchedule);
+    document.getElementById("music-search").addEventListener("input", renderMusic);
+    document.getElementById("roster-search").addEventListener("input", renderRoster);
+
+    document.getElementById("restore-seed-btn").addEventListener("click", () => {
+      state.schedule = JSON.parse(JSON.stringify(SEED_SCHEDULE));
+      addLog("Admin Modification", "Restored full Mass schedule through Easter 2027 (Dec 5 snapshot).");
+      syncToSheet("Admin Modification", "Restored full Mass schedule through Easter 2027.");
+      renderAll();
+      showToast("Restored all Masses and sign-ups through Easter 2027.", "success");
+    });
+
+    document.getElementById("schedule-grid").addEventListener("click", e => {
+      const claimBtn = e.target.closest(".claim-btn");
+      if (claimBtn && currentUser) {
+        const id = Number(claimBtn.dataset.claimId);
+        const slot = claimBtn.dataset.slot;
+        const m = state.schedule.find(x => x.id === id);
+        if (!m) return;
+        const prev = slot === "cantor" ? m.cantor : m.organist;
+        if (slot === "cantor") {
+          m.cantor = currentUser.name;
+          m.cantorStatus = "Confirmed";
+        } else {
+          m.organist = currentUser.name;
+          m.organistStatus = "Confirmed";
+        }
+        const detail = `${currentUser.name} claimed open ${slot} slot for ${m.dateLabel} — ${m.massTime} (${m.occasion}) [was: ${prev}].`;
+        addLog("Schedule Claim", detail);
+        syncToSheet("Schedule Claim", detail);
+        renderAll();
+        showToast(`Claimed ${slot} slot for ${m.dateLabel}!`, "success");
+        return;
+      }
+
+      const subBtn = e.target.closest(".sub-btn");
+      if (subBtn && currentUser) {
+        const id = Number(subBtn.dataset.subId);
+        const slot = subBtn.dataset.slot;
+        const m = state.schedule.find(x => x.id === id);
+        if (!m) return;
+        if (slot === "cantor") {
+          m.cantor = `OPEN — Sub Needed (${currentUser.name})`;
+          m.cantorStatus = "Sub Needed";
+        } else {
+          m.organist = `OPEN — Sub Needed (${currentUser.name})`;
+          m.organistStatus = "Sub Needed";
+        }
+        const detail = `${currentUser.name} flagged ${slot} slot as Sub Needed for ${m.dateLabel} — ${m.massTime}.`;
+        addLog("Sub Request", detail);
+        syncToSheet("Sub Request", detail);
+        renderAll();
+        showToast(`Sub request posted for ${m.dateLabel}.`, "info");
+        return;
+      }
+
+      const editBtn = e.target.closest(".edit-mass-btn");
+      if (editBtn && isAdmin()) {
+        const id = Number(editBtn.dataset.editMass);
+        const m = state.schedule.find(x => x.id === id);
+        if (!m) return;
+        document.getElementById("sched-modal-title").textContent = "Admin: Edit Mass Slot Assignment";
+        document.getElementById("sched-modal-subtitle").textContent = `${m.dateLabel} — ${m.massTime}`;
+        document.getElementById("edit-sched-id").value = m.id;
+        document.getElementById("edit-sched-date").value = m.date || "";
+        document.getElementById("edit-sched-time").value = m.massTime || "";
+        document.getElementById("edit-sched-occasion").value = m.occasion || "";
+        document.getElementById("edit-sched-calltime").value = m.callTime || "";
+        document.getElementById("edit-sched-ensemble").value = m.ensemble || "";
+        document.getElementById("edit-sched-cantor").value = m.cantor || "";
+        document.getElementById("edit-sched-cantor-status").value = m.cantorStatus || "Open";
+        document.getElementById("edit-sched-organist").value = m.organist || "";
+        document.getElementById("edit-sched-organist-status").value = m.organistStatus || "Open";
+        document.getElementById("delete-sched-btn").classList.remove("hidden");
+        document.getElementById("admin-schedule-modal").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("add-mass-btn").addEventListener("click", () => {
+      document.getElementById("sched-modal-title").textContent = "Admin: Add Mass Slot";
+      document.getElementById("sched-modal-subtitle").textContent = "Create a new liturgy slot";
+      document.getElementById("edit-sched-id").value = "";
+      document.getElementById("edit-sched-date").value = todayISO();
+      document.getElementById("edit-sched-time").value = "";
+      document.getElementById("edit-sched-occasion").value = "";
+      document.getElementById("edit-sched-calltime").value = "";
+      document.getElementById("edit-sched-ensemble").value = "";
+      document.getElementById("edit-sched-cantor").value = "OPEN (Self-Schedule)";
+      document.getElementById("edit-sched-cantor-status").value = "Open";
+      document.getElementById("edit-sched-organist").value = "OPEN (Self-Schedule)";
+      document.getElementById("edit-sched-organist-status").value = "Open";
+      document.getElementById("delete-sched-btn").classList.add("hidden");
+      document.getElementById("admin-schedule-modal").classList.remove("hidden");
+    });
+
+    ["sched-modal-close", "sched-cancel-btn"].forEach(id => {
+      document.getElementById(id).addEventListener("click", () => {
+        document.getElementById("admin-schedule-modal").classList.add("hidden");
+      });
+    });
+
+    document.getElementById("admin-schedule-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const rawId = document.getElementById("edit-sched-id").value;
+      const date = document.getElementById("edit-sched-date").value;
+      const dObj = new Date(date + "T12:00:00");
+      const dateLabel = dObj.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+      const payload = {
+        id: rawId ? Number(rawId) : Date.now(),
+        date,
+        dateLabel,
+        massTime: document.getElementById("edit-sched-time").value.trim(),
+        occasion: document.getElementById("edit-sched-occasion").value.trim(),
+        callTime: document.getElementById("edit-sched-calltime").value.trim(),
+        ensemble: document.getElementById("edit-sched-ensemble").value.trim(),
+        cantor: document.getElementById("edit-sched-cantor").value.trim() || "OPEN (Self-Schedule)",
+        cantorStatus: document.getElementById("edit-sched-cantor-status").value,
+        organist: document.getElementById("edit-sched-organist").value.trim() || "OPEN (Self-Schedule)",
+        organistStatus: document.getElementById("edit-sched-organist-status").value
+      };
+
+      if (rawId) {
+        const idx = state.schedule.findIndex(x => x.id === Number(rawId));
+        if (idx >= 0) state.schedule[idx] = { ...state.schedule[idx], ...payload };
+      } else {
+        state.schedule.push(payload);
+      }
+      state.schedule.sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.id || 0) - (b.id || 0));
+      const detail = `Updated ${dateLabel} (${payload.massTime}): Cantor=${payload.cantor} [${payload.cantorStatus}], Organist=${payload.organist} [${payload.organistStatus}].`;
+      addLog("Admin Modification", detail);
+      syncToSheet("Admin Modification", detail);
+      document.getElementById("admin-schedule-modal").classList.add("hidden");
+      renderAll();
+      showToast("Mass schedule updated.", "success");
+    });
+
+    document.getElementById("delete-sched-btn").addEventListener("click", () => {
+      const id = Number(document.getElementById("edit-sched-id").value);
+      const m = state.schedule.find(x => x.id === id);
+      state.schedule = state.schedule.filter(x => x.id !== id);
+      if (m) {
+        const detail = `Removed Mass slot: ${m.dateLabel} — ${m.massTime}.`;
+        addLog("Admin Modification", detail);
+        syncToSheet("Admin Modification", detail);
+      }
+      document.getElementById("admin-schedule-modal").classList.add("hidden");
+      renderAll();
+    });
+
+    document.getElementById("add-musician-btn").addEventListener("click", () => {
+      document.getElementById("mus-modal-title").textContent = "Admin: Add Musician to Directory";
+      document.getElementById("edit-mus-idx").value = "";
+      document.getElementById("mus-name").value = "";
+      document.getElementById("mus-role").value = "";
+      document.getElementById("mus-email").value = "";
+      document.getElementById("mus-phone").value = "";
+      document.getElementById("mus-perms").value = "";
+      document.getElementById("mus-voice").value = "";
+      document.getElementById("mus-notes").value = "";
+      document.getElementById("admin-musician-modal").classList.remove("hidden");
+    });
+
+    ["mus-modal-close", "mus-cancel-btn"].forEach(id => {
+      document.getElementById(id).addEventListener("click", () => {
+        document.getElementById("admin-musician-modal").classList.add("hidden");
+      });
+    });
+
+    document.getElementById("roster-table-body").addEventListener("click", e => {
+      const editBtn = e.target.closest(".edit-mus-btn");
+      if (editBtn) {
+        const idx = Number(editBtn.dataset.editMus);
+        const m = state.musicians[idx];
+        if (!m) return;
+        document.getElementById("mus-modal-title").textContent = "Admin: Edit Musician";
+        document.getElementById("edit-mus-idx").value = idx;
+        document.getElementById("mus-name").value = m.name || "";
+        document.getElementById("mus-role").value = m.role || "";
+        document.getElementById("mus-email").value = m.email || "";
+        document.getElementById("mus-phone").value = m.phone || "";
+        document.getElementById("mus-perms").value = m.perms || "";
+        document.getElementById("mus-voice").value = m.voice || "";
+        document.getElementById("mus-notes").value = m.notes || "";
+        document.getElementById("admin-musician-modal").classList.remove("hidden");
+        return;
+      }
+      const resetBtn = e.target.closest(".reset-pw-btn");
+      if (resetBtn) {
+        const idx = Number(resetBtn.dataset.resetPw);
+        const m = state.musicians[idx];
+        if (!m) return;
+        setPasswordForEmail(m.email, DEFAULT_PASSWORD);
+        const detail = `Reset password for ${m.name} (${m.email}) back to default "${DEFAULT_PASSWORD}".`;
+        addLog("Admin Modification", detail);
+        syncToSheet("Admin Modification", detail);
+        renderAll();
+        showToast(`Password reset to Ststan for ${m.name}.`, "success");
+      }
+    });
+
+    document.getElementById("admin-musician-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const idxRaw = document.getElementById("edit-mus-idx").value;
+      const entry = {
+        name: document.getElementById("mus-name").value.trim(),
+        role: document.getElementById("mus-role").value.trim(),
+        email: document.getElementById("mus-email").value.trim(),
+        phone: document.getElementById("mus-phone").value.trim(),
+        perms: document.getElementById("mus-perms").value.trim(),
+        voice: document.getElementById("mus-voice").value.trim(),
+        notes: document.getElementById("mus-notes").value.trim(),
+        approval: "Approved"
+      };
+      if (idxRaw !== "") {
+        state.musicians[Number(idxRaw)] = { ...state.musicians[Number(idxRaw)], ...entry };
+      } else {
+        state.musicians.push(entry);
+        setPasswordForEmail(entry.email, DEFAULT_PASSWORD);
+      }
+      const detail = `Updated musician profile for ${entry.name} (${entry.email}).`;
+      addLog("Admin Modification", detail);
+      syncToSheet("Admin Modification", detail);
+      document.getElementById("admin-musician-modal").classList.add("hidden");
+      renderAll();
+      showToast(`Saved ${entry.name}.`, "success");
+    });
+
+    // Initialize
+    loadStateFromBackend(false);
   </script>
 </body>
 </html>
