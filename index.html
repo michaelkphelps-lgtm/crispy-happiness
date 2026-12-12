@@ -765,6 +765,67 @@
       return Array.isArray(deletedKeys) && deletedKeys.includes(key);
     }
 
+        const WEEKEND_MUSIC_FIELDS = [
+      "massPropers", "openingHymn", "responsorialPsalm", "alleluia",
+      "offertoryHymn", "communionHymn", "closingHymn", "pdfUrl",
+      "kyrie", "gloria", "holyHoly", "weProclaim", "amen", "lambOfGod",
+      "otherMusic1", "otherMusic2", "otherMusic3", "otherMusic4"
+    ];
+
+    function nextDayIso(dateStr) {
+      const m = String(dateStr || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return "";
+      const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + 1));
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function isSaturdayDate(dateStr) {
+      const m = String(dateStr || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return false;
+      return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).getUTCDay() === 6;
+    }
+
+    function propagateSaturdayMusicToSunday(schedule, removedSlotKey = "") {
+      if (!Array.isArray(schedule)) return schedule;
+      const byDate = new Map();
+      schedule.forEach(item => {
+        if (item && item.date) {
+          if (!byDate.has(item.date)) byDate.set(item.date, []);
+          byDate.get(item.date).push(item);
+        }
+      });
+      byDate.forEach((items, satDate) => {
+        if (!isSaturdayDate(satDate)) return;
+        const sat = items.find(x => String(x.massTime || "").includes("4:30"));
+        if (!sat) return;
+        const sunDate = nextDayIso(satDate);
+        const sunItems = (byDate.get(sunDate) || []).filter(x => {
+          const mt = String(x.massTime || "");
+          return mt.includes("9:00") || mt.includes("11:00");
+        });
+        sunItems.forEach(sun => {
+          WEEKEND_MUSIC_FIELDS.forEach(fld => {
+            const val = sat[fld];
+            if (typeof val === "string" && val.trim()) {
+              sun[fld] = val;
+            }
+          });
+          if (sat.hymnPdfs && typeof sat.hymnPdfs === "object") {
+            if (!sun.hymnPdfs || typeof sun.hymnPdfs !== "object") sun.hymnPdfs = {};
+            Object.keys(sat.hymnPdfs).forEach(k => {
+              if (sat.hymnPdfs[k]) sun.hymnPdfs[k] = sat.hymnPdfs[k];
+            });
+          }
+          if (removedSlotKey === "__main__") {
+            sun.pdfUrl = "";
+          } else if (removedSlotKey && sun.hymnPdfs && sun.hymnPdfs[removedSlotKey]) {
+            delete sun.hymnPdfs[removedSlotKey];
+          }
+        });
+      });
+      return schedule;
+    }
+
     function mergeScheduleWithSeed(remoteSchedule, deletedKeys = (typeof state !== "undefined" && Array.isArray(state.deletedMassKeys) ? state.deletedMassKeys : [])) {
       const blocked = new Set([...REMOVED_DEFAULT_MASS_KEYS, ...(Array.isArray(deletedKeys) ? deletedKeys : [])]);
       if (!Array.isArray(remoteSchedule) || remoteSchedule.length === 0) {
@@ -789,7 +850,7 @@
       });
       const sorted = Array.from(byKey.values()).sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.id || 0) - (b.id || 0));
       const activeVault = mergeSignUpMaps(SEED_SIGNUPS, loadLocalSignUpVault(), (typeof state !== "undefined" ? state.signUps : null));
-      return applySignUpVaultToSchedule(sorted, activeVault);
+      return propagateSaturdayMusicToSunday(applySignUpVaultToSchedule(sorted, activeVault));
     }
 
     function saveLocal() {
@@ -800,6 +861,7 @@
     }
 
     async function syncToSheet(actionName = "Portal Sync Update", details = "") {
+      propagateSaturdayMusicToSunday(state.schedule);
       state.logs = (state.logs || []).slice(0, 50);
       saveLocal();
       const pill = document.getElementById("sync-status-pill");
@@ -1949,6 +2011,7 @@
           if (!m.hymnPdfs) m.hymnPdfs = {};
           if (cleanUrl) m.hymnPdfs[slotKey] = cleanUrl;
           else delete m.hymnPdfs[slotKey];
+          if (!cleanUrl && isSaturdayDate(m.date) && String(m.massTime || "").includes("4:30")) propagateSaturdayMusicToSunday(state.schedule, slotKey);
         }
       }
       const detail = cleanUrl
