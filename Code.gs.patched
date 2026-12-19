@@ -1,0 +1,934 @@
+/**
+ * Saint Stanislaus Music Portal — security replacement layer for Code.gs
+ * Prepared 2026-12-18. DO NOT deploy without reading README.md first.
+ *
+ * WHAT THIS REPLACES
+ * ------------------
+ * Replace the existing doGet()/doPost() entry points with the ones below
+ * (rename the old ones to doGet_OLD_DISABLED / doPost_OLD_DISABLED or delete
+ * them). Keep existing non-web functions (reminder triggers, worship-aid
+ * generation, etc.) unless they read/write state — those should call
+ * secLoadState_()/secSaveState_() or the existing helpers, never return
+ * state to a web caller.
+ *
+ * SECURITY PROPERTIES
+ * -------------------
+ * - Unauthenticated GET returns only a health object. No state, ever.
+ * - Passwords are verified server-side against salted, iterated
+ *   HMAC-SHA256 hashes stored in a private "AuthUsers" sheet tab.
+ * - Credentials/hashes/salts are never included in any response.
+ * - Roster email/phone are stripped for non-admin viewers (own record kept).
+ * - Sessions are signed, expiring tokens (HMAC, secret in Script Properties).
+ * - Every write/admin action requires a valid token; non-admin whole-state
+ *   saves are diff-checked so only own sign-up/RSVP/availability changes pass.
+ * - Login errors are generic; failed logins are rate-limited/locked out.
+ * - Because the old passwords were publicly readable, setup INVALIDATES
+ *   them by default: users regain access via emailed reset links, and the
+ *   owner bootstraps an admin temp password from the Apps Script editor.
+ *
+ * ASSUMPTIONS / TODO INTEGRATION POINTS (current Code.gs was unavailable)
+ * ----------------------------------------------------------------------
+ * A1. Live state is one JSON string in a "PortalState" sheet tab. The exact
+ *     cell is auto-detected by scanning A1:Z50 for a JSON object string.
+ *     TODO: if state is stored differently (multiple cells/rows), rewrite
+ *     secFindStateCell_() only.
+ * A2. state.credentials is either {email: "password"},
+ *     {email: {password, role, name}}, or an array of such user objects.
+ *     Migration handles all three; TODO: confirm and delete unused branches.
+ * A3. Roster lives in state.musicians / state.roster / state.users /
+ *     state.people (array of objects with email/name/phone). Used only to
+ *     find display names/roles. TODO: confirm the real key.
+ * A4. "SignUpLog" tab accepts appended rows. TODO: confirm column order;
+ *     secAppendLog_() writes [timestamp, email, action, detailsJson].
+ * A5. The script is bound to the backing spreadsheet OR SEC_SPREADSHEET_ID
+ *     below is correct. TODO: verify the ID before running setup.
+ * A6. Roles: "admin" is the only privileged role; anything else is a member.
+ *     TODO: map existing role names in secNormalizeRole_() if they differ.
+ */
+
+var SEC_CONFIG = {
+  // TODO(A5): verify. Leave '' if the script is bound to the spreadsheet.
+  SPREADSHEET_ID: '1h89H52D_5bzkYPPyMboyYjTW_bj9lP4EO5Z53p_k-m4',
+  STATE_SHEET: 'PortalState',
+  LOG_SHEET: 'SignUpLog',
+  AUTH_SHEET: 'AuthUsers',
+  PORTAL_URL: 'https://michaelkphelps-lgtm.github.io/crispy-happiness/',
+  // TODO: confirm admin email(s). Anyone listed here is treated as admin
+  // even if the migrated credential record had no role.
+  ADMIN_EMAILS: ['michaelkphelps@mac.com', 'mkentphelps@gmail.com'],
+  SESSION_TTL_SECONDS: 12 * 60 * 60, // 12 hours
+  RESET_TTL_SECONDS: 60 * 60, // 1 hour
+  HASH_ITERATIONS: 12000, // PBKDF2-style HMAC-SHA256; benchmark after deploy
+  MAX_LOGIN_FAILURES: 8,
+  LOGIN_LOCKOUT_SECONDS: 15 * 60,
+  MAX_RESET_REQUESTS_PER_HOUR: 3,
+  MIN_PASSWORD_LENGTH: 10,
+  // Exposed passwords must not keep working. Keep true.
+  INVALIDATE_EXPOSED_PASSWORDS: true
+};
+
+var SEC_AUTH_HEADERS = ['email', 'name', 'role', 'salt', 'hash', 'iterations',
+  'mustReset', 'disabled', 'pwdVersion', 'resetTokenHash', 'resetExpires',
+  'updatedAt'];
+
+/* ============================ Web entry points ============================ */
+
+/** Health check only. NEVER return state here. */
+function doGet(e) {
+  return secJson_({ ok: true, service: 'saint-stanislaus-portal', version: 2 });
+}
+
+function doPost(e) {
+  try {
+    var body = {};
+    if (e && e.postData && e.postData.contents) {
+      body = JSON.parse(e.postData.contents);
+    }
+    var action = String(body.action || '');
+    switch (action) {
+      case 'ping': return secJson_({ ok: true });
+      case 'login': return secJson_(secLogin_(body));
+      case 'requestReset': return secJson_(secRequestReset_(body));
+      case 'resetPassword': return secJson_(secResetPassword_(body));
+      case 'getState': return secJson_(secGetState_(body));
+      case 'saveState': return secJson_(secSaveStateAction_(body));
+      case 'changePassword': return secJson_(secChangePassword_(body));
+      case 'adminCreateUser': return secJson_(secAdminCreateUser_(body));
+      case 'adminSetRole': return secJson_(secAdminSetRole_(body));
+      case 'adminDisableUser': return secJson_(secAdminDisableUser_(body));
+      case 'adminResetUser': return secJson_(secAdminResetUser_(body));
+      case 'uploadPdf': return secJson_(secUploadPdf_(body));
+      case 'upsertSignUp': return secJson_(secUpsertSignUp_(body));
+      default: return secJson_({ ok: false, error: 'Unknown action.' });
+    }
+  } catch (err) {
+    // Generic error to clients; details only in the execution log.
+    console.error('doPost error: ' + (err && err.stack || err));
+    return secJson_({ ok: false, error: 'Request failed. Please try again.' });
+  }
+}
+
+function secJson_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ============================ One-time setup ============================ */
+
+/**
+ * Run ONCE from the Apps Script editor (as the owner) after pasting this
+ * code and BEFORE redeploying:
+ *  1. Creates AuthUsers tab, migrates state.credentials to salted hashes.
+ *  2. Invalidates the exposed passwords (mustReset + unusable hash) unless
+ *     SEC_CONFIG.INVALIDATE_EXPOSED_PASSWORDS is changed to false.
+ *  3. Deletes credentials from PortalState JSON.
+ *  4. Rotates the session secret (invalidates any old tokens).
+ * Safe to re-run: existing AuthUsers rows are not overwritten.
+ */
+function setupPortalSecurity() {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    secRotateSessionSecret_();
+    var authSheet = secAuthSheet_();
+    var existing = secReadAuthUsers_();
+    var state = secLoadState_();
+    var creds = secExtractCredentials_(state);
+    var roster = secRosterByEmail_(state);
+    var created = 0, skipped = 0;
+
+    creds.forEach(function (c) {
+      var email = secNormalizeEmail_(c.email);
+      if (!email) { skipped++; return; }
+      if (existing[email]) { skipped++; return; }
+      var person = roster[email] || {};
+      var role = secNormalizeRole_(c.role || person.role, email);
+      var name = c.name || person.name || '';
+      var salt = secRandomToken_();
+      var hash, mustReset;
+      if (SEC_CONFIG.INVALIDATE_EXPOSED_PASSWORDS || !c.password) {
+        // Unusable random hash: old (exposed) password cannot log in.
+        hash = secHashPassword_(secRandomToken_(), salt, SEC_CONFIG.HASH_ITERATIONS);
+        mustReset = true;
+      } else {
+        hash = secHashPassword_(String(c.password), salt, SEC_CONFIG.HASH_ITERATIONS);
+        mustReset = true; // still force a change at first login
+      }
+      authSheet.appendRow([email, name, role, salt, hash,
+        SEC_CONFIG.HASH_ITERATIONS, mustReset, false, 1, '', '',
+        new Date().toISOString()]);
+      created++;
+    });
+
+    // Ensure configured admins exist even if absent from credentials.
+    SEC_CONFIG.ADMIN_EMAILS.forEach(function (adminEmail) {
+      var email = secNormalizeEmail_(adminEmail);
+      if (email && !existing[email] &&
+          !creds.some(function (c) { return secNormalizeEmail_(c.email) === email; })) {
+        var salt = secRandomToken_();
+        authSheet.appendRow([email, '', 'admin', salt,
+          secHashPassword_(secRandomToken_(), salt, SEC_CONFIG.HASH_ITERATIONS),
+          SEC_CONFIG.HASH_ITERATIONS, true, false, 1, '', '',
+          new Date().toISOString()]);
+        created++;
+      }
+    });
+
+    if (state && Object.prototype.hasOwnProperty.call(state, 'credentials')) {
+      delete state.credentials;
+      secSaveState_(state);
+    }
+    secAppendLog_('system', 'setupPortalSecurity',
+      { created: created, skipped: skipped });
+    Logger.log('setupPortalSecurity complete. Auth users created: %s, skipped: %s. ' +
+      'Next: run adminBootstrapTempPassword("your-admin-email") OR use the ' +
+      'portal "Forgot password" link, then redeploy the Web App.', created, skipped);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Owner-only bootstrap, run from the Apps Script editor:
+ *   adminBootstrapTempPassword('mkentphelps@gmail.com')
+ * Logs a one-time temp password (shown once, in the execution log only).
+ * The account must change it at first login.
+ */
+function adminBootstrapTempPassword(email) {
+  email = secNormalizeEmail_(email);
+  var temp = secGenerateTempPassword_();
+  secSetPassword_(email, temp, true);
+  Logger.log('Temp password for %s (change at first login): %s', email, temp);
+  return 'Temp password logged. Change it at first login.';
+}
+
+/* ============================ Login / sessions ============================ */
+
+function secLogin_(body) {
+  var email = secNormalizeEmail_(body.email);
+  var password = String(body.password || '');
+  var generic = { ok: false, error: 'Invalid email or password.' };
+  if (!email || !password) return generic;
+  if (secLoginLockedOut_(email)) {
+    return { ok: false, error: 'Too many attempts. Try again in 15 minutes.' };
+  }
+  var user = secReadAuthUsers_()[email];
+  // Always run a hash so unknown emails take similar time.
+  var salt = user ? user.salt : 'no-such-user-salt';
+  var iterations = user ? Number(user.iterations) || SEC_CONFIG.HASH_ITERATIONS
+                        : SEC_CONFIG.HASH_ITERATIONS;
+  var candidate = secHashPassword_(password, salt, iterations);
+  if (!user || user.disabled || !secConstantTimeEqual_(candidate, user.hash)) {
+    secRecordLoginFailure_(email);
+    return generic;
+  }
+  secClearLoginFailures_(email);
+  var token = secIssueToken_(user);
+  var result = {
+    ok: true,
+    token: token,
+    user: { email: user.email, name: user.name, role: user.role,
+            mustReset: !!user.mustReset }
+  };
+  if (!user.mustReset) {
+    result.state = secSanitizeState_(secLoadState_(), user);
+  }
+  secAppendLog_(email, 'login', {});
+  return result;
+}
+
+function secGetState_(body) {
+  var user = secRequireUser_(body.token);
+  if (!user) return { ok: false, error: 'Session expired. Sign in again.' };
+  if (user.mustReset) return { ok: false, error: 'Password change required.', mustReset: true };
+  return { ok: true, state: secSanitizeState_(secLoadState_(), user),
+           user: { email: user.email, name: user.name, role: user.role } };
+}
+
+function secChangePassword_(body) {
+  var user = secRequireUser_(body.token);
+  if (!user) return { ok: false, error: 'Session expired. Sign in again.' };
+  var current = String(body.currentPassword || '');
+  var next = String(body.newPassword || '');
+  var candidate = secHashPassword_(current, user.salt,
+    Number(user.iterations) || SEC_CONFIG.HASH_ITERATIONS);
+  if (!secConstantTimeEqual_(candidate, user.hash)) {
+    return { ok: false, error: 'Current password is incorrect.' };
+  }
+  var problem = secPasswordProblem_(next, current);
+  if (problem) return { ok: false, error: problem };
+  secSetPassword_(user.email, next, false);
+  var fresh = secReadAuthUsers_()[user.email];
+  secAppendLog_(user.email, 'changePassword', {});
+  return { ok: true, token: secIssueToken_(fresh),
+           user: { email: fresh.email, name: fresh.name, role: fresh.role, mustReset: false },
+           state: secSanitizeState_(secLoadState_(), fresh) };
+}
+
+/** Generic response whether or not the account exists. */
+function secRequestReset_(body) {
+  var email = secNormalizeEmail_(body.email);
+  var generic = { ok: true, message: 'If that email has a portal account, a reset link is on its way.' };
+  if (!email) return generic;
+  if (!secResetRateOk_(email)) return generic;
+  var user = secReadAuthUsers_()[email];
+  if (!user || user.disabled) return generic;
+  var token = secRandomToken_() + secRandomToken_();
+  secUpdateAuthUser_(email, {
+    resetTokenHash: secSha256Hex_(token),
+    resetExpires: new Date(Date.now() + SEC_CONFIG.RESET_TTL_SECONDS * 1000).toISOString()
+  });
+  var link = SEC_CONFIG.PORTAL_URL + '?reset=' + encodeURIComponent(token);
+  MailApp.sendEmail({
+    to: email,
+    subject: 'Saint Stanislaus Music Portal — password reset',
+    body: 'Hello' + (user.name ? ' ' + user.name : '') + ',\n\n' +
+      'Use this link within 1 hour to set a new portal password:\n' + link +
+      '\n\nIf you did not request this, ignore this email.\n\n' +
+      'Saint Stanislaus Music Ministry'
+  });
+  secAppendLog_(email, 'requestReset', {});
+  return generic;
+}
+
+function secResetPassword_(body) {
+  var token = String(body.resetToken || '');
+  var next = String(body.newPassword || '');
+  var problem = secPasswordProblem_(next, '');
+  if (problem) return { ok: false, error: problem };
+  if (!token) return { ok: false, error: 'Reset link is invalid or expired.' };
+  var tokenHash = secSha256Hex_(token);
+  var users = secReadAuthUsers_();
+  var match = null;
+  Object.keys(users).forEach(function (email) {
+    var u = users[email];
+    if (u.resetTokenHash && secConstantTimeEqual_(u.resetTokenHash, tokenHash) &&
+        u.resetExpires && new Date(u.resetExpires).getTime() > Date.now() &&
+        !u.disabled) {
+      match = u;
+    }
+  });
+  if (!match) return { ok: false, error: 'Reset link is invalid or expired.' };
+  secSetPassword_(match.email, next, false);
+  secUpdateAuthUser_(match.email, { resetTokenHash: '', resetExpires: '' });
+  var fresh = secReadAuthUsers_()[match.email];
+  secAppendLog_(match.email, 'resetPassword', {});
+  return { ok: true, token: secIssueToken_(fresh),
+           user: { email: fresh.email, name: fresh.name, role: fresh.role, mustReset: false },
+           state: secSanitizeState_(secLoadState_(), fresh) };
+}
+
+function secPasswordProblem_(next, current) {
+  if (!next || next.length < SEC_CONFIG.MIN_PASSWORD_LENGTH) {
+    return 'Password must be at least ' + SEC_CONFIG.MIN_PASSWORD_LENGTH + ' characters.';
+  }
+  if (current && next === current) return 'New password must differ from the current one.';
+  return '';
+}
+
+/* ---- Signed expiring session tokens (HMAC-SHA256, secret in Script Properties) ---- */
+
+function secSessionSecret_() {
+  var props = PropertiesService.getScriptProperties();
+  var secret = props.getProperty('PORTAL_SESSION_SECRET');
+  if (!secret) {
+    secret = secRandomToken_() + secRandomToken_();
+    props.setProperty('PORTAL_SESSION_SECRET', secret);
+  }
+  return secret;
+}
+
+function secRotateSessionSecret_() {
+  PropertiesService.getScriptProperties().setProperty(
+    'PORTAL_SESSION_SECRET', secRandomToken_() + secRandomToken_());
+}
+
+function secIssueToken_(user) {
+  var now = Math.floor(Date.now() / 1000);
+  var payload = {
+    sub: user.email, role: user.role, iat: now,
+    exp: now + SEC_CONFIG.SESSION_TTL_SECONDS,
+    jti: Utilities.getUuid(), pwdv: Number(user.pwdVersion) || 1
+  };
+  var encoded = secBase64UrlEncode_(JSON.stringify(payload));
+  var sig = secHmacBase64Url_(encoded, secSessionSecret_());
+  return encoded + '.' + sig;
+}
+
+/** Returns the fresh AuthUsers record for a valid token, else null. */
+function secRequireUser_(token) {
+  if (!token || typeof token !== 'string') return null;
+  var parts = token.split('.');
+  if (parts.length !== 2) return null;
+  var expected = secHmacBase64Url_(parts[0], secSessionSecret_());
+  if (!secConstantTimeEqual_(expected, parts[1])) return null;
+  var payload;
+  try {
+    payload = JSON.parse(secBase64UrlDecode_(parts[0]));
+  } catch (err) { return null; }
+  if (!payload.sub || !payload.exp ||
+      payload.exp < Math.floor(Date.now() / 1000)) return null;
+  var user = secReadAuthUsers_()[secNormalizeEmail_(payload.sub)];
+  if (!user || user.disabled) return null;
+  // Password change/reset bumps pwdVersion, revoking older tokens.
+  if ((Number(user.pwdVersion) || 1) !== (Number(payload.pwdv) || 1)) return null;
+  return user;
+}
+
+function secRequireAdmin_(token) {
+  var user = secRequireUser_(token);
+  return (user && user.role === 'admin' && !user.mustReset) ? user : null;
+}
+
+/* ---- Hashing (PBKDF2-style iterated HMAC-SHA256 via Utilities) ---- */
+
+function secHashPassword_(password, salt, iterations) {
+  var block = Utilities.computeHmacSha256Signature(salt + ':1', password);
+  var result = block.slice();
+  for (var i = 1; i < iterations; i++) {
+    block = Utilities.computeHmacSha256Signature(block, password);
+    for (var j = 0; j < result.length; j++) result[j] = result[j] ^ block[j];
+  }
+  return Utilities.base64Encode(result);
+}
+
+function secSetPassword_(email, password, mustReset) {
+  var users = secReadAuthUsers_();
+  var user = users[email];
+  if (!user) throw new Error('No auth user for ' + email);
+  var salt = secRandomToken_();
+  secUpdateAuthUser_(email, {
+    salt: salt,
+    hash: secHashPassword_(password, salt, SEC_CONFIG.HASH_ITERATIONS),
+    iterations: SEC_CONFIG.HASH_ITERATIONS,
+    mustReset: !!mustReset,
+    pwdVersion: (Number(user.pwdVersion) || 1) + 1,
+    resetTokenHash: '', resetExpires: ''
+  });
+}
+
+function secSha256Hex_(text) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text);
+  return bytes.map(function (b) {
+    var v = (b < 0 ? b + 256 : b).toString(16);
+    return v.length === 1 ? '0' + v : v;
+  }).join('');
+}
+
+function secHmacBase64Url_(value, key) {
+  var bytes = Utilities.computeHmacSha256Signature(value, key);
+  return Utilities.base64EncodeWebSafe(bytes).replace(/=+$/, '');
+}
+
+function secBase64UrlEncode_(text) {
+  return Utilities.base64EncodeWebSafe(text).replace(/=+$/, '');
+}
+
+function secBase64UrlDecode_(encoded) {
+  var padded = encoded + '==='.slice((encoded.length + 3) % 4);
+  return Utilities.newBlob(Utilities.base64DecodeWebSafe(padded)).getDataAsString();
+}
+
+function secRandomToken_() {
+  return (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
+}
+
+function secGenerateTempPassword_() {
+  // Readable temp password; must be changed at first login.
+  return 'StStan-' + secRandomToken_().slice(0, 10);
+}
+
+function secConstantTimeEqual_(a, b) {
+  a = String(a || ''); b = String(b || '');
+  var diff = a.length ^ b.length;
+  var len = Math.max(a.length, b.length);
+  for (var i = 0; i < len; i++) {
+    diff |= (a.charCodeAt(i % (a.length || 1)) || 0) ^
+            (b.charCodeAt(i % (b.length || 1)) || 0);
+  }
+  return diff === 0 && a.length === b.length;
+}
+
+/* ---- Rate limiting (CacheService; Apps Script exposes no client IP) ---- */
+
+function secLoginLockedOut_(email) {
+  var cache = CacheService.getScriptCache();
+  var fails = Number(cache.get('loginfail:' + secSha256Hex_(email))) || 0;
+  return fails >= SEC_CONFIG.MAX_LOGIN_FAILURES;
+}
+
+function secRecordLoginFailure_(email) {
+  var cache = CacheService.getScriptCache();
+  var key = 'loginfail:' + secSha256Hex_(email);
+  var fails = (Number(cache.get(key)) || 0) + 1;
+  cache.put(key, String(fails), SEC_CONFIG.LOGIN_LOCKOUT_SECONDS);
+}
+
+function secClearLoginFailures_(email) {
+  CacheService.getScriptCache().remove('loginfail:' + secSha256Hex_(email));
+}
+
+function secResetRateOk_(email) {
+  var cache = CacheService.getScriptCache();
+  var key = 'resetreq:' + secSha256Hex_(email);
+  var count = Number(cache.get(key)) || 0;
+  if (count >= SEC_CONFIG.MAX_RESET_REQUESTS_PER_HOUR) return false;
+  cache.put(key, String(count + 1), 3600);
+  return true;
+}
+
+/* ============================ State access ============================ */
+
+function secSpreadsheet_() {
+  if (SEC_CONFIG.SPREADSHEET_ID) {
+    return SpreadsheetApp.openById(SEC_CONFIG.SPREADSHEET_ID);
+  }
+  return SpreadsheetApp.getActiveSpreadsheet();
+}
+
+function secFindStateCell_() {
+  var sheet = secSpreadsheet_().getSheetByName(SEC_CONFIG.STATE_SHEET);
+  if (!sheet) throw new Error('Missing sheet tab: ' + SEC_CONFIG.STATE_SHEET);
+  var props = PropertiesService.getScriptProperties();
+  var cached = props.getProperty('PORTAL_STATE_CELL');
+  if (cached) {
+    var cell = sheet.getRange(cached);
+    var value = cell.getValue();
+    if (typeof value === 'string' && value.trim().charAt(0) === '{') return cell;
+  }
+  // TODO(A1): auto-detect the JSON cell; pin PORTAL_STATE_CELL in Script
+  // Properties (e.g. "A1") once confirmed.
+  var values = sheet.getRange(1, 1, 50, 26).getValues();
+  for (var r = 0; r < values.length; r++) {
+    for (var c = 0; c < values[r].length; c++) {
+      var v = values[r][c];
+      if (typeof v === 'string' && v.trim().charAt(0) === '{') {
+        try {
+          JSON.parse(v);
+          var found = sheet.getRange(r + 1, c + 1);
+          props.setProperty('PORTAL_STATE_CELL', found.getA1Notation());
+          return found;
+        } catch (err) { /* keep scanning */ }
+      }
+    }
+  }
+  throw new Error('Could not find PortalState JSON cell (see TODO A1).');
+}
+
+function secLoadState_() {
+  var raw = secFindStateCell_().getValue();
+  var state = JSON.parse(raw);
+  return state && typeof state === 'object' ? state : {};
+}
+
+function secSaveState_(state) {
+  var clean = JSON.parse(JSON.stringify(state || {}));
+  delete clean.credentials; // credentials never live in PortalState again
+  secFindStateCell_().setValue(JSON.stringify(clean));
+}
+
+function secAppendLog_(email, action, details) {
+  try {
+    var sheet = secSpreadsheet_().getSheetByName(SEC_CONFIG.LOG_SHEET);
+    if (!sheet) return;
+    // TODO(A4): confirm SignUpLog column order.
+    sheet.appendRow([new Date().toISOString(), email || '', action,
+      JSON.stringify(details || {})]);
+  } catch (err) {
+    console.error('secAppendLog_ failed: ' + err);
+  }
+}
+
+/**
+ * Deep-sanitize state for a viewer:
+ * - Always remove credentials/password/hash/salt/reset-token fields.
+ * - Non-admins: remove other people's email/phone (own record kept).
+ */
+function secSanitizeState_(state, viewer) {
+  var clone = JSON.parse(JSON.stringify(state || {}));
+  delete clone.credentials;
+  var isAdmin = viewer && viewer.role === 'admin';
+  var viewerEmail = viewer ? secNormalizeEmail_(viewer.email) : '';
+  (function walk(node) {
+    if (Array.isArray(node)) { node.forEach(walk); return; }
+    if (!node || typeof node !== 'object') return;
+    var ownRecord = node.email &&
+      secNormalizeEmail_(node.email) === viewerEmail;
+    Object.keys(node).forEach(function (key) {
+      var lower = key.toLowerCase();
+      if (lower === 'credentials' || lower === 'password' || lower === 'pass' ||
+          lower === 'hash' || lower === 'salt' || lower === 'resettoken' ||
+          lower === 'resettokenhash') {
+        delete node[key];
+        return;
+      }
+      if (!isAdmin && !ownRecord &&
+          (lower === 'email' || lower === 'actoremail' || lower === 'updatedby' || lower === 'phone' || lower === 'mobile' ||
+           lower === 'telephone' || lower === 'cell')) {
+        delete node[key];
+        return;
+      }
+      walk(node[key]);
+    });
+  })(clone);
+  return clone;
+}
+
+/* ============================ Authorized writes ============================ */
+
+function secSaveStateAction_(body) {
+  var user = secRequireUser_(body.token);
+  if (!user) return { ok: false, error: 'Session expired. Sign in again.' };
+  if (user.mustReset) return { ok: false, error: 'Password change required.', mustReset: true };
+  if (!body.state || typeof body.state !== 'object') {
+    return { ok: false, error: 'Missing state.' };
+  }
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var current = secLoadState_();
+    var incoming = JSON.parse(JSON.stringify(body.state));
+    delete incoming.credentials;
+    if (user.role !== 'admin') {
+      // Protected sections always come from the server copy for members.
+      incoming.musicians = current.musicians;
+      incoming.music = current.music;
+      incoming.deletedMassKeys = current.deletedMassKeys;
+      incoming.logs = current.logs;
+      var problem = secValidateMemberSave_(current, incoming, user);
+      if (problem) {
+        secAppendLog_(user.email, 'saveStateRejected', { reason: problem });
+        return { ok: false, error: 'That change needs an admin. (' + problem + ')' };
+      }
+      // Members received a sanitized copy (contacts stripped). Restore
+      // server-only contact fields from current state so saving the
+      // sanitized copy cannot erase roster emails/phones.
+      incoming = secRestoreStrippedContacts_(current, incoming);
+    }
+    if (body.logEntry && typeof body.logEntry === 'object') {
+      if (!Array.isArray(incoming.logs)) incoming.logs = [];
+      incoming.logs.unshift({
+        id: Date.now() + Math.random(),
+        timestamp: String(body.logEntry.timestamp || new Date().toLocaleString()),
+        actorName: user.name || user.email,
+        actorEmail: user.email,
+        action: String(body.logEntry.action || 'Portal Update'),
+        details: String(body.logEntry.details || ''),
+        emailStatus: '—'
+      });
+      incoming.logs = incoming.logs.slice(0, 50);
+    }
+    secSaveState_(incoming);
+    secAppendLog_(user.email, 'saveState', { role: user.role });
+    return { ok: true, state: secSanitizeState_(secLoadState_(), user) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Non-admin whole-state saves may only change own sign-up / RSVP /
+ * availability entries. TODO: tune path keywords to the real state shape
+ * (assumption A3); when in doubt this rejects and an admin can make the edit.
+ */
+function secValidateMemberSave_(oldState, newState, user) {
+  var identities = [secNormalizeEmail_(user.email),
+    String(user.name || '').trim().toLowerCase()].filter(Boolean);
+  var denied = /(credential|roster|musician|people|users|music|liturgy|settings|admin|log)/i;
+  var allowed = /(schedule|signup|sign-up|rsvp|availability|assignment|slot|choir|instrumentalist|cantor|organist)/i;
+  var problem = '';
+
+  function isOwnValue(v) {
+    if (v === '' || v === null || v === undefined) return true;
+    if (typeof v === 'boolean' || typeof v === 'number') return true;
+    if (typeof v === 'object') {
+      // RSVP / sign-up entry objects: own if name or email matches.
+      var nm = String(v.name || '').trim().toLowerCase();
+      var em = secNormalizeEmail_(v.email || v.updatedBy || '');
+      return identities.indexOf(nm) !== -1 || identities.indexOf(em) !== -1 ||
+        nm.indexOf('open — sub needed (') === 0;
+    }
+    var s = String(v).trim().toLowerCase();
+    if (identities.indexOf(s) !== -1) return true;
+    if (s.indexOf('open — sub needed (') === 0) return true;
+    if (['confirmed','sub needed','open','pending','available','unavailable','yes','no','maybe'].indexOf(s) !== -1) return true;
+    return false;
+  }
+
+  function walk(oldNode, newNode, path) {
+    if (problem) return;
+    if (JSON.stringify(oldNode) === JSON.stringify(newNode)) return;
+    var pathStr = path.join('.');
+    if (denied.test(pathStr)) { problem = 'protected section: ' + pathStr; return; }
+    if (Array.isArray(oldNode) && Array.isArray(newNode)) {
+      if (oldNode.length !== newNode.length) {
+        // Allow adding/removing only own name/email in sign-up-like arrays.
+        if (!allowed.test(pathStr)) { problem = 'list size change: ' + pathStr; return; }
+        var oldSet = oldNode.map(function (v) { return JSON.stringify(v); });
+        var newSet = newNode.map(function (v) { return JSON.stringify(v); });
+        var changed = newNode.filter(function (v) {
+          return oldSet.indexOf(JSON.stringify(v)) === -1;
+        }).concat(oldNode.filter(function (v) {
+          return newSet.indexOf(JSON.stringify(v)) === -1;
+        }));
+        if (!changed.every(isOwnValue)) {
+          problem = 'list change for someone else: ' + pathStr;
+        }
+        return;
+      }
+      for (var i = 0; i < oldNode.length; i++) {
+        walk(oldNode[i], newNode[i], path.concat(String(i)));
+        if (problem) return;
+      }
+      return;
+    }
+    if (oldNode && newNode && typeof oldNode === 'object' &&
+        typeof newNode === 'object') {
+      var keys = {};
+      Object.keys(oldNode).forEach(function (k) { keys[k] = true; });
+      Object.keys(newNode).forEach(function (k) { keys[k] = true; });
+      Object.keys(keys).forEach(function (k) {
+        walk(oldNode[k], newNode[k], path.concat(k));
+      });
+      return;
+    }
+    // Leaf change.
+    if (!allowed.test(pathStr)) { problem = 'section not member-editable: ' + pathStr; return; }
+    if (!isOwnValue(newNode) &&
+        String(newNode).trim().toLowerCase() !==
+          String(oldNode || '').trim().toLowerCase()) {
+      problem = 'cannot assign someone else: ' + pathStr;
+    }
+  }
+
+  walk(oldState, newState, []);
+  return problem;
+}
+
+/** Copy email/phone from current state into incoming where sanitization removed them. */
+function secRestoreStrippedContacts_(current, incoming) {
+  (function walk(cur, inc) {
+    if (Array.isArray(cur) && Array.isArray(inc)) {
+      for (var i = 0; i < Math.min(cur.length, inc.length); i++) walk(cur[i], inc[i]);
+      return;
+    }
+    if (!cur || !inc || typeof cur !== 'object' || typeof inc !== 'object') return;
+    ['email', 'phone', 'mobile', 'telephone', 'cell'].forEach(function (k) {
+      if (cur[k] !== undefined && inc[k] === undefined) inc[k] = cur[k];
+    });
+    Object.keys(cur).forEach(function (k) { walk(cur[k], inc[k]); });
+  })(current, incoming);
+  return incoming;
+}
+
+/* ============================ Admin actions ============================ */
+
+function secAdminCreateUser_(body) {
+  var admin = secRequireAdmin_(body.token);
+  if (!admin) return { ok: false, error: 'Admin session required.' };
+  var email = secNormalizeEmail_(body.email);
+  if (!email) return { ok: false, error: 'Valid email required.' };
+  if (secReadAuthUsers_()[email]) return { ok: false, error: 'Account already exists.' };
+  var temp = secGenerateTempPassword_();
+  var salt = secRandomToken_();
+  secAuthSheet_().appendRow([email, String(body.name || ''),
+    secNormalizeRole_(body.role, email), salt,
+    secHashPassword_(temp, salt, SEC_CONFIG.HASH_ITERATIONS),
+    SEC_CONFIG.HASH_ITERATIONS, true, false, 1, '', '',
+    new Date().toISOString()]);
+  secAppendLog_(admin.email, 'adminCreateUser', { email: email });
+  // Temp password returned once to the authenticated admin only.
+  return { ok: true, email: email, tempPassword: temp };
+}
+
+function secAdminSetRole_(body) {
+  var admin = secRequireAdmin_(body.token);
+  if (!admin) return { ok: false, error: 'Admin session required.' };
+  var email = secNormalizeEmail_(body.email);
+  if (!secReadAuthUsers_()[email]) return { ok: false, error: 'No such account.' };
+  secUpdateAuthUser_(email, { role: secNormalizeRole_(body.role, email) });
+  secAppendLog_(admin.email, 'adminSetRole', { email: email, role: body.role });
+  return { ok: true };
+}
+
+function secAdminDisableUser_(body) {
+  var admin = secRequireAdmin_(body.token);
+  if (!admin) return { ok: false, error: 'Admin session required.' };
+  var email = secNormalizeEmail_(body.email);
+  if (email === admin.email) return { ok: false, error: 'You cannot disable your own account.' };
+  if (!secReadAuthUsers_()[email]) return { ok: false, error: 'No such account.' };
+  secUpdateAuthUser_(email, { disabled: body.disabled !== false });
+  secAppendLog_(admin.email, 'adminDisableUser', { email: email });
+  return { ok: true };
+}
+
+function secAdminResetUser_(body) {
+  var admin = secRequireAdmin_(body.token);
+  if (!admin) return { ok: false, error: 'Admin session required.' };
+  var email = secNormalizeEmail_(body.email);
+  if (!secReadAuthUsers_()[email]) return { ok: false, error: 'No such account.' };
+  var temp = secGenerateTempPassword_();
+  secSetPassword_(email, temp, true);
+  secAppendLog_(admin.email, 'adminResetUser', { email: email });
+  return { ok: true, email: email, tempPassword: temp };
+}
+
+/* ============================ AuthUsers storage ============================ */
+
+function secAuthSheet_() {
+  var ss = secSpreadsheet_();
+  var sheet = ss.getSheetByName(SEC_CONFIG.AUTH_SHEET);
+  if (!sheet) {
+    sheet = ss.insertSheet(SEC_CONFIG.AUTH_SHEET);
+    sheet.appendRow(SEC_AUTH_HEADERS);
+    sheet.setFrozenRows(1);
+    // Best effort: hide the tab. Real protection = spreadsheet sharing.
+    try { sheet.hideSheet(); } catch (err) { /* non-fatal */ }
+  }
+  return sheet;
+}
+
+/** Returns { normalizedEmail: {email,name,role,salt,hash,...} }. Server-only. */
+function secReadAuthUsers_() {
+  var sheet = secAuthSheet_();
+  var values = sheet.getDataRange().getValues();
+  var users = {};
+  if (values.length < 2) return users;
+  var headers = values[0].map(function (h) { return String(h).trim(); });
+  for (var r = 1; r < values.length; r++) {
+    var record = {};
+    headers.forEach(function (h, c) { record[h] = values[r][c]; });
+    var email = secNormalizeEmail_(record.email);
+    if (!email) continue;
+    record.email = email;
+    record.mustReset = record.mustReset === true || record.mustReset === 'TRUE';
+    record.disabled = record.disabled === true || record.disabled === 'TRUE';
+    record._row = r + 1;
+    users[email] = record;
+  }
+  return users;
+}
+
+function secUpdateAuthUser_(email, patch) {
+  var user = secReadAuthUsers_()[secNormalizeEmail_(email)];
+  if (!user) throw new Error('No auth user for ' + email);
+  var sheet = secAuthSheet_();
+  var headers = sheet.getRange(1, 1, 1, SEC_AUTH_HEADERS.length).getValues()[0]
+    .map(function (h) { return String(h).trim(); });
+  patch.updatedAt = new Date().toISOString();
+  Object.keys(patch).forEach(function (key) {
+    var col = headers.indexOf(key);
+    if (col !== -1) sheet.getRange(user._row, col + 1).setValue(patch[key]);
+  });
+}
+
+/* ============================ Migration helpers ============================ */
+
+/** Assumption A2: normalize state.credentials into [{email,password,role,name}]. */
+function secExtractCredentials_(state) {
+  var out = [];
+  var creds = state ? state.credentials : null;
+  if (!creds) return out;
+  if (Array.isArray(creds)) {
+    creds.forEach(function (entry) {
+      if (!entry || typeof entry !== 'object') return;
+      out.push({
+        email: entry.email || entry.username || '',
+        password: entry.password || entry.pass || '',
+        role: entry.role || (entry.admin ? 'admin' : ''),
+        name: entry.name || ''
+      });
+    });
+    return out;
+  }
+  Object.keys(creds).forEach(function (email) {
+    var value = creds[email];
+    if (typeof value === 'string') {
+      out.push({ email: email, password: value, role: '', name: '' });
+    } else if (value && typeof value === 'object') {
+      out.push({
+        email: value.email || email,
+        password: value.password || value.pass || '',
+        role: value.role || (value.admin ? 'admin' : ''),
+        name: value.name || ''
+      });
+    }
+  });
+  return out;
+}
+
+/** Assumption A3: roster arrays used for names/roles during migration. */
+function secRosterByEmail_(state) {
+  var byEmail = {};
+  ['musicians', 'roster', 'users', 'people'].forEach(function (key) {
+    var list = state ? state[key] : null;
+    if (!Array.isArray(list)) return;
+    list.forEach(function (person) {
+      if (person && person.email) {
+        byEmail[secNormalizeEmail_(person.email)] = person;
+      }
+    });
+  });
+  return byEmail;
+}
+
+function secNormalizeEmail_(email) {
+  return String(email || '').trim().toLowerCase();
+}
+
+function secNormalizeRole_(role, email) {
+  // TODO(A6): map existing role names here if they differ.
+  var normalized = String(role || '').trim().toLowerCase();
+  if (normalized === 'admin' || normalized === 'administrator' ||
+      normalized === 'owner') return 'admin';
+  if (SEC_CONFIG.ADMIN_EMAILS.map(secNormalizeEmail_)
+        .indexOf(secNormalizeEmail_(email)) !== -1) return 'admin';
+  return 'member';
+}
+
+
+/* ---- Authenticated legacy actions used by index.html ---- */
+
+function secUploadPdf_(body) {
+  var admin = secRequireAdmin_(body.token);
+  if (!admin) return { ok: false, error: 'Admin session required.' };
+  var folderId = String(body.folderId || '');
+  var fileName = String(body.fileName || 'upload.pdf');
+  var base64Data = String(body.base64Data || '');
+  if (!folderId || !base64Data) return { ok: false, error: 'Missing file.' };
+  var blob = Utilities.newBlob(Utilities.base64Decode(base64Data),
+    String(body.mimeType || 'application/pdf'), fileName);
+  var file = DriveApp.getFolderById(folderId).createFile(blob);
+  try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (err) {}
+  secAppendLog_(admin.email, 'uploadPdf', { fileName: fileName });
+  return { ok: true, url: file.getUrl(), id: file.getId() };
+}
+
+function secUpsertSignUp_(body) {
+  var user = secRequireUser_(body.token);
+  if (!user) return { ok: false, error: 'Session expired. Sign in again.' };
+  if (user.mustReset) return { ok: false, error: 'Password change required.', mustReset: true };
+  var key = String(body.signUpKey || '');
+  var entry = body.entry;
+  if (!key || !entry || typeof entry !== 'object') return { ok: false, error: 'Missing sign-up.' };
+  if (user.role !== 'admin') {
+    var nm = String(entry.name || '').trim().toLowerCase();
+    var own = nm === String(user.name || '').trim().toLowerCase() ||
+      nm.indexOf('open — sub needed (') === 0;
+    if (!own) return { ok: false, error: 'That change needs an admin.' };
+  }
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var state = secLoadState_();
+    if (!state.signUps || typeof state.signUps !== 'object') state.signUps = {};
+    entry.updatedBy = user.email;
+    state.signUps[key] = entry;
+    secSaveState_(state);
+    secAppendLog_(user.email, 'upsertSignUp', { key: key });
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
