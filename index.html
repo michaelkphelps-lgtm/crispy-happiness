@@ -980,8 +980,7 @@
 
       const rows = [
         ["Opening Hymn", m.openingHymn],
-        ["Responsorial Psalm", m.responsorialPsalm],
-        ["Gospel Acclamation", m.alleluia],
+        ["Responsorial Psalm and Gospel Acclamation", combinedPsalmAlleluiaTitle(m)],
         ["Offertory Hymn", m.offertoryHymn],
         ["Communion Hymn", m.communionHymn],
         ["Closing Hymn", m.closingHymn],
@@ -1039,6 +1038,18 @@
       a.click();
       a.remove();
       showToast(`Opening PDF${title ? ": " + title : ""}...`, "success");
+    }
+
+    function combinedPsalmAlleluiaTitle(m) {
+      const psalm = String((m && m.responsorialPsalm) || "").trim();
+      const alleluia = String((m && m.alleluia) || "").trim();
+      if (psalm && alleluia) return psalm + " \u2014 Alleluia: " + alleluia;
+      return psalm || alleluia;
+    }
+
+    function combinedPsalmAlleluiaPdf(m) {
+      const p = (m && m.hymnPdfs) || {};
+      return String(p.responsorialPsalm || "").trim() ? p.responsorialPsalm : (p.alleluia || "");
     }
 
     function renderHymnRowWithPdf(label, title, pdfUrl, targetType, targetId, slotKey, showEmpty = false) {
@@ -1244,8 +1255,7 @@
                 </summary>
                 <div class="mt-2 space-y-1 text-[11px] text-slate-600 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
                   ${renderHymnRowWithPdf("Opening", m.openingHymn, (m.hymnPdfs || {}).openingHymn, "schedule-hymn", m.id, "openingHymn", true)}
-                  ${renderHymnRowWithPdf("Psalm", m.responsorialPsalm, (m.hymnPdfs || {}).responsorialPsalm, "schedule-hymn", m.id, "responsorialPsalm", true)}
-                  ${renderHymnRowWithPdf("Alleluia", m.alleluia, (m.hymnPdfs || {}).alleluia, "schedule-hymn", m.id, "alleluia", true)}
+                  ${renderHymnRowWithPdf("Responsorial Psalm and Gospel Acclamation", combinedPsalmAlleluiaTitle(m), combinedPsalmAlleluiaPdf(m), "schedule-hymn", m.id, "responsorialPsalm", true)}
                   ${renderHymnRowWithPdf("Offertory", m.offertoryHymn, (m.hymnPdfs || {}).offertoryHymn, "schedule-hymn", m.id, "offertoryHymn", true)}
                   ${renderHymnRowWithPdf("Communion", m.communionHymn, (m.hymnPdfs || {}).communionHymn, "schedule-hymn", m.id, "communionHymn", true)}
                   ${renderHymnRowWithPdf("Closing", m.closingHymn, (m.hymnPdfs || {}).closingHymn, "schedule-hymn", m.id, "closingHymn", true)}
@@ -1309,8 +1319,7 @@
             </div>
             <div class="text-[11px] text-slate-600 space-y-1 pt-1 border-t border-slate-200/70">
               ${renderHymnRowWithPdf("Opening", m.openingHymn, (m.hymnPdfs || {}).openingHymn, "schedule-hymn", m.id, "openingHymn", true)}
-              ${renderHymnRowWithPdf("Psalm", m.responsorialPsalm, (m.hymnPdfs || {}).responsorialPsalm, "schedule-hymn", m.id, "responsorialPsalm", true)}
-              ${renderHymnRowWithPdf("Alleluia", m.alleluia, (m.hymnPdfs || {}).alleluia, "schedule-hymn", m.id, "alleluia", true)}
+              ${renderHymnRowWithPdf("Responsorial Psalm and Gospel Acclamation", combinedPsalmAlleluiaTitle(m), combinedPsalmAlleluiaPdf(m), "schedule-hymn", m.id, "responsorialPsalm", true)}
               ${renderHymnRowWithPdf("Offertory", m.offertoryHymn, (m.hymnPdfs || {}).offertoryHymn, "schedule-hymn", m.id, "offertoryHymn", true)}
               ${renderHymnRowWithPdf("Communion", m.communionHymn, (m.hymnPdfs || {}).communionHymn, "schedule-hymn", m.id, "communionHymn", true)}
               ${renderHymnRowWithPdf("Closing", m.closingHymn, (m.hymnPdfs || {}).closingHymn, "schedule-hymn", m.id, "closingHymn", true)}
